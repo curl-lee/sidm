@@ -1,0 +1,338 @@
+{
+  "units": {
+    "r": "GM/s^2",
+    "speed": "s",
+    "time": "1/(n_infty sigma_chi s)",
+    "N": "n_infty r_h^3",
+    "mass": "rho_infty r_h^3"
+  },
+  "geometry": {
+    "A": {
+      "wall": [
+        0.5,
+        4
+      ],
+      "alternate_inner_wall": 0.35,
+      "window": "full",
+      "bath": "filled"
+    },
+    "B": {
+      "window": [
+        0.35,
+        2
+      ],
+      "wall": null,
+      "grid_loss": "x<x_min",
+      "bath": "filled"
+    },
+    "C": {
+      "window": [
+        0.35,
+        2
+      ],
+      "absorbing": [
+        0.02,
+        8
+      ],
+      "free_outgoing_loss_cone": "empty in C_main; filled in C_iso"
+    },
+    "D": {
+      "outer_reflector": 4,
+      "center": "regular",
+      "core_rh": [
+        0.35,
+        0.7
+      ],
+      "window": "full",
+      "bath": "filled"
+    }
+  },
+  "runs": [
+    {
+      "model": "A",
+      "tag": "A_coarse",
+      "ne": 12,
+      "nj": 5,
+      "level": 18,
+      "seed": 3041,
+      "extras": false,
+      "inner": 0.5
+    },
+    {
+      "model": "A",
+      "tag": "A_deeper",
+      "ne": 18,
+      "nj": 7,
+      "level": 20,
+      "seed": 3041,
+      "extras": false,
+      "inner": 0.35
+    },
+    {
+      "model": "A",
+      "tag": "A_fine",
+      "ne": 32,
+      "nj": 12,
+      "level": 22,
+      "seed": 3041,
+      "extras": false,
+      "inner": 0.5
+    },
+    {
+      "model": "A",
+      "tag": "A_main",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 3041,
+      "extras": true,
+      "inner": 0.5
+    },
+    {
+      "model": "A",
+      "tag": "A_seed",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 77129,
+      "extras": false,
+      "inner": 0.5
+    },
+    {
+      "model": "B",
+      "tag": "B_coarse",
+      "ne": 12,
+      "nj": 5,
+      "level": 18,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 0.004
+    },
+    {
+      "model": "B",
+      "tag": "B_cut006",
+      "ne": 36,
+      "nj": 10,
+      "level": 23,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 6.25e-05
+    },
+    {
+      "model": "B",
+      "tag": "B_cut025",
+      "ne": 32,
+      "nj": 10,
+      "level": 22,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 0.00025
+    },
+    {
+      "model": "B",
+      "tag": "B_cutlarge",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 0.02
+    },
+    {
+      "model": "B",
+      "tag": "B_cutsmall",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 0.001
+    },
+    {
+      "model": "B",
+      "tag": "B_fine",
+      "ne": 32,
+      "nj": 12,
+      "level": 22,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 0.004
+    },
+    {
+      "model": "B",
+      "tag": "B_main",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 3041,
+      "extras": true,
+      "xmin": 0.004
+    },
+    {
+      "model": "B",
+      "tag": "B_match0016",
+      "ne": 36,
+      "nj": 10,
+      "level": 23,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 1.5625e-05
+    },
+    {
+      "model": "B",
+      "tag": "B_match025",
+      "ne": 36,
+      "nj": 10,
+      "level": 23,
+      "seed": 3041,
+      "extras": false,
+      "xmin": 0.00025
+    },
+    {
+      "model": "B",
+      "tag": "B_seed",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 77129,
+      "extras": false,
+      "xmin": 0.004
+    },
+    {
+      "model": "C",
+      "tag": "C_coarse",
+      "ne": 12,
+      "nj": 5,
+      "level": 18,
+      "seed": 3041,
+      "extras": false,
+      "losscone": true
+    },
+    {
+      "model": "C",
+      "tag": "C_fine",
+      "ne": 32,
+      "nj": 12,
+      "level": 22,
+      "seed": 3041,
+      "extras": false,
+      "losscone": true
+    },
+    {
+      "model": "C",
+      "tag": "C_iso",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 3041,
+      "extras": false,
+      "losscone": false
+    },
+    {
+      "model": "C",
+      "tag": "C_main",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 3041,
+      "extras": true,
+      "losscone": true
+    },
+    {
+      "model": "C",
+      "tag": "C_seed",
+      "ne": 24,
+      "nj": 9,
+      "level": 21,
+      "seed": 77129,
+      "extras": false,
+      "losscone": true
+    },
+    {
+      "model": "D",
+      "tag": "D035",
+      "ne": 16,
+      "nj": 6,
+      "level": 20,
+      "seed": 3041,
+      "extras": false,
+      "core": 0.35
+    },
+    {
+      "model": "D",
+      "tag": "D070",
+      "ne": 16,
+      "nj": 6,
+      "level": 20,
+      "seed": 3041,
+      "extras": false,
+      "core": 0.7
+    }
+  ],
+  "DSMC": {
+    "seeds": "2026+119*i, i=0..7, offset +2341 for fine",
+    "base": [
+      0.0125,
+      0.025,
+      18
+    ],
+    "fine": [
+      0.00625,
+      0.0125,
+      28
+    ],
+    "parameters": [
+      "dt",
+      "weight",
+      "shells"
+    ],
+    "ages": [
+      0.1,
+      0.3,
+      1,
+      3,
+      6
+    ]
+  },
+  "quadrature": {
+    "orbit_E_order": 14,
+    "orbit_angular_order": 7,
+    "radial_volume_order": 9,
+    "kernel_rule": "scrambled 9D Sobol, forward/inverse paired"
+  },
+  "integrator": {
+    "method": "SSPRK3",
+    "cfl": 0.68,
+    "max_step": 0.5
+  },
+  "snapshot_T": [
+    0.0,
+    0.0001,
+    0.00021544346900318845,
+    0.00046415888336127773,
+    0.001,
+    0.002154434690031882,
+    0.004641588833612777,
+    0.01,
+    0.021544346900318822,
+    0.046415888336127774,
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    7.0,
+    10.0,
+    15.0,
+    20.0,
+    30.0,
+    40.0,
+    60.0,
+    80.0,
+    100.0
+  ]
+}

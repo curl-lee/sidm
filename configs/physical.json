@@ -1,0 +1,9 @@
+{
+  "systems": [
+    ["Sun",1,0.4,150],["cluster",100000,10,20],["IMBH",10000,10,20],
+    ["SgrA",4300000,100,150],["dense",100000,1000,10]
+  ],
+  "columns":["name","M_solar","rho_GeV_c-2_cm-3","one_dimensional_s_km_s"],
+  "cross_section_cm2_g":[0.1,1,10],"ages_Gyr":[0.001,0.01,0.1,1,10],
+  "reference_model":"C_main","illustrative_lens_kpc":[4,8],"example_tracer_a_rh":1,"example_tracer_e":0.5
+}
