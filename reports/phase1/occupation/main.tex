@@ -1,0 +1,697 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=2.2cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption,fancyhdr,placeins}
+\usepackage[colorlinks=true,linkcolor=blue!35!black,citecolor=blue!35!black,urlcolor=blue!35!black]{hyperref}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={SIDM散射俘获后束缚轨道的能量—角动量相空间占据分布},pdfauthor={}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.23em}\setlength{\emergencystretch}{2em}\linespread{1.1}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small SIDM 散射俘获后的束缚轨道占据}\fancyhead[R]{\small 理论研究报告}\fancyfoot[C]{\thepage}
+\newcommand{\dd}{\mathrm d}\newcommand{\eps}{\varepsilon}\newcommand{\sig}{\sigma_{\chi\chi}}
+\newcommand{\Jcal}{\mathcal J}\newcommand{\fb}{\overline f_b}\newcommand{\Tr}{T_r}
+\newcommand{\fig}[4]{\begin{figure}[tbp]\centering\includegraphics[width=#3\linewidth]{../../../figures/phase1/occupation/#1.pdf}\caption{#4}\label{#2}\end{figure}}
+\title{\bfseries SIDM散射俘获后束缚轨道的\\能量—角动量相空间占据分布\\[.7em]\large Energy--Angular Momentum Phase-Space Occupation\\of Dark Matter Gravitationally Captured by Self-Scattering}
+\author{独立理论研究报告}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+两个初始未束缚的自相互作用暗物质粒子可通过弹性散射产生一个束缚粒子。本文研究其后续轨道占据，而非重新计算总俘获率。在透明固定 Kepler 势、各向同性麦克斯韦背景及常数各向同性截面下，首先用时间反演形式的碰撞增益积分独立核验束缚速度球内的均匀源项 $Q_0=n_\infty^2\sig/(\pi^2s^2)$。由六维相空间测度及作用量—角变量两种方法，得到轨道态密度 $g=8\pi^2j\Tr$。对有限散射源区 $R\le r\le L$，轨道注入谱为 $\Jcal=Q_0gD$，其中 $D$ 是轨道在源区内的时间比例。含源项无碰撞 Boltzmann 方程的特征线解通常依赖径向相位；其轨道平均严格满足 $\fb=Q_0tD=t\Jcal/g$，对任意积累时间成立，并不预设相位混合。给出有限时间解、周期性余项及其界，说明整数轨道周期时的相位抵消不能作为混合证据。有限源区使弱束缚轨道的注入谱趋于有限值，而平均占据按 $|\eps|^{3/2}$ 衰减。径向积分、独立牛顿轨道积分、六维相空间体积采样及有限时间积分共同验证这些结果。本文明确区分轨道注入、轨道数目、六维分布与源区内局部数密度，并讨论透明中心、吸收边界及远心点选择的不同物理含义。
+\end{abstract}
+\noindent\textbf{关键词：}自相互作用暗物质；相空间分布；轨道态密度；Boltzmann 方程；作用量—角变量；相位混合
+\par\medskip
+\noindent\textbf{Abstract.} We derive the occupation of bound Kepler orbits populated by elastic scattering of two initially unbound dark matter particles. The collision gain is independently shown to be uniform inside the bound velocity sphere. The whole-orbit density of states is $g=8\pi^2jT_r$, while a finite radial source gives an injection spectrum $\mathcal J=Q_0gD$. The exact characteristic solution retains orbital phase; its phase average is $\overline f_b=Q_0tD$ at every time, without assuming phase mixing. We quantify finite-time modulations, weak-binding limits, and boundary effects, and test the results by independent numerical methods.
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}\linespread{1}\selectfont\tableofcontents\endgroup
+\clearpage
+
+\section{引言：从产生粒子到占据相空间}
+自相互作用暗物质（Self-Interacting Dark Matter, SIDM）的弹性碰撞会重新分配粒子能量与动量\cite{Adhikari2025,Zier2026}。本研究限定于 $u+u\to b+u$：两个相对于中心势初始未束缚的粒子碰撞，一个落入负能量轨道，另一个携带更多能量离开。它与以已束缚粒子为靶的自俘获过程不同\cite{Gaidau2019,Zentner2009}。Ebadi 与 Tanin 的附录 D 已讨论初始空的束缚相空间如何由自由粒子碰撞填充，并给出 Boltzmann 增益的量级估计\cite{Ebadi2026}；本文处理固定稀薄背景下的精确源项及无碰撞轨道输运，不采用该文后续的详细平衡或引力热增长模型。
+
+散射时刻的负能量判定只确定新粒子所属轨道，并不确定它在以后时刻位于轨道何处。一个能量—角动量小区间内粒子较多，既可能因为六维分布函数较大，也可能因为该区间对应的相空间体积较大。本文的逻辑链为
+\begin{equation}
+ Q_b(\bm r,\bm v)\ \longrightarrow\ \Jcal(\eps,j)
+ \ \longrightarrow\ g(\eps,j)\ \longrightarrow\ f_b(\eps,j,\theta_r,t),\ \fb(\eps,j,t),
+ \label{eq:chain}
+\end{equation}
+其中 $\Jcal\equiv\dd^2\dot N_b/(\dd\eps\dd j)$ 是注入谱；$f_b$ 始终是\emph{单位六维相空间体积的数目分布}，而非对 $\dd\eps\dd j$ 定义的二维概率密度。
+
+经典恒星动力学为上述区分提供标准框架\cite{BT2008,Bovy2026}。但 Jeans 定理讨论无源定常解，不能直接替代本问题的含源初值解。本文从特征线出发，再定义轨道平均。动力学基本方程与作用量方法的文献依据见第\ref{sec:referencescope}节；具体的碰撞积分、源区占空比、有限时间解及其极限均在文中独立推导。
+
+\section{物理模型与 Kepler 轨道}
+\subsection{约定、源区与分布函数}
+写 $\mu=GM$，以单位质量机械能和角动量为坐标：
+\begin{equation}
+ \Phi(r)=-\frac\mu r,\qquad
+ \eps=\frac{v^2}{2}-\frac\mu r,\qquad j=|\bm r\times\bm v|.
+ \label{eq:def}
+\end{equation}
+总机械能与总角动量大小分别为 $m_\chi\eps$ 和 $m_\chi j$；下文不将它们与比量混用。固定势意味着中心无反冲，忽略暗物质自引力。粒子等质量，非相对论，质心系总截面满足 $\dd\sig/\dd\Omega=\sig/(4\pi)$，且与相对速率无关。
+
+无穷远的数目分布为 $f_\infty(\bm u)=F_0e^{-u^2/(2s^2)}$，其中 $F_0=n_\infty/(2\pi s^2)^{3/2}$，$s$ 为一维弥散。在透明、各向同性且无耗竭的背景中，Liouville 映射给出
+\begin{equation}
+ f_u(r,\bm w)=F_0e^{-(w^2-h)/(2s^2)}\Theta(w^2-h),\qquad h\equiv v_{\rm esc}^2=2\mu/r.
+ \label{eq:fu}
+\end{equation}
+此式为前期模型输入；本报告重新核验由它产生的六维束缚源，而不重复引力聚焦的全部推导。局部微观源仅在
+\begin{equation}
+ W(r)={\bf1}_{[R,L]}(r),\qquad L\equiv R_{\max},\quad 0<R<L
+ \label{eq:window}
+\end{equation}
+中开启。该截断限制\emph{散射发生位置}，不限制粒子碰撞后的运动范围。为使用整条 Kepler 轨道，将透明点质量势延拓到 $r>0$；$R$ 不是吸收面。严格径向点质量碰撞轨道具有中心奇点，作为 $j\to0^+$ 的零测度极限处理。
+
+\begin{table}[tb]\centering\caption{全文使用的数目归一化与量纲。长度、时间量纲用 $\mathsf L,\mathsf T$ 表示，粒子数无量纲。质量形式统一乘 $m_\chi$。}\label{tab:units}
+\begin{tabular}{lll}\toprule
+量 & 定义或积分 & 量纲\\\midrule
+$f_b$ & $N_b=\int f_b\dd^3r\dd^3v$ & $\mathsf T^3\mathsf L^{-6}$\\
+$Q_b$ & 每单位时间的六维增益 & $\mathsf T^2\mathsf L^{-6}$\\
+$\mathcal C_r$ & $\int Q_b\dd^3v$（源区内） & $\mathsf L^{-3}\mathsf T^{-1}$\\
+$\Jcal$ & $\dd^2\dot N_b/(\dd\eps\dd j)$ & $\mathsf T^2\mathsf L^{-4}$\\
+$g$ & $\dd\Gamma/(\dd\eps\dd j)$ & $\mathsf L^2$\\
+$\mathcal N$ & $\dd^2N_b/(\dd\eps\dd j)=g\fb$ & $\mathsf T^3\mathsf L^{-4}$\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{有效势、转折点与轨道允许区域}
+中心力满足 $\dot{\bm v}=-\mu\bm r/r^3$，故 $\dd(\bm r\times\bm v)/\dd t=0$，运动局限于固定轨道平面。在该平面取极角 $\varphi$，则 $j=r^2\dot\varphi$，且
+\begin{align}
+ v^2&=\dot r^2+r^2\dot\varphi^2=\dot r^2+j^2/r^2,\\
+ \frac12\dot r^2+\Phi_{\rm eff}(r)&=\eps,
+ &\Phi_{\rm eff}(r)&=-\frac\mu r+\frac{j^2}{2r^2},\label{eq:veff}\\
+ v_r^2&=2(\eps+\mu/r)-j^2/r^2.\label{eq:vr}
+\end{align}
+$j>0$ 时离心势在小 $r$ 阻挡运动；$\Phi_{\rm eff}'=0$ 给出 $r_c=j^2/\mu$，极小值 $-\mu^2/(2j^2)$。束缚轨道必须有 $\eps<0$，并能在有效势以上运动，因而
+\begin{equation}
+ -\frac{\mu^2}{2j^2}\le\eps<0
+ \quad\Longleftrightarrow\quad 0<j\le j_c(\eps)=\frac\mu{\sqrt{-2\eps}}.
+ \label{eq:domain}
+\end{equation}
+等号是圆轨道，内部为椭圆轨道。转折点满足 $2\eps r^2+2\mu r-j^2=0$。定义
+\begin{equation}
+ a=-\frac\mu{2\eps},\qquad e=\sqrt{1+\frac{2\eps j^2}{\mu^2}},\qquad
+ r_p=a(1-e),\quad r_a=a(1+e),\label{eq:elements}
+\end{equation}
+即得到两个正根。一般椭圆为 $0<e<1$；$e\to1$ 是径向极限；$e=0$ 是圆轨道。由 $u=1/r$ 的中心力方程 $u''+u=\mu/j^2$ 可得 $r=j^2/[\mu(1+e\cos\varphi)]$，其几何半长轴正是式\eqref{eq:elements}的 $a$。
+
+在\emph{给定散射半径} $r$ 还需 $v_r^2\ge0$，得到更小的区域
+\begin{equation}
+ -\frac\mu r<\eps<0,\qquad
+ 0<j<j_r(\eps)\equiv r\sqrt{2(\eps+\mu/r)}.\label{eq:localdomain}
+\end{equation}
+边界点不改变连续分布的积分；$j_r$ 只是该半径的转折条件，不是全局圆轨道包络。令 $x=\eps r/\mu$，$y=j/(r v_{\rm esc})$，局部边界为 $y^2=1+x$，全局包络为 $y_c^2=-1/(4x)$。二者差为 $-(2x+1)^2/(4x)\ge0$，仅在 $x=-1/2$ 相切。
+
+\fig{fig01_effective_potential}{fig:potential}{1}{有效势及真实 Kepler 椭圆。取 $\mu=L=1$、$R=0.1$、$a=0.7$、$e=0.7$。左图水平能量线与有效势的交点给出 $r_p=0.21$、$r_a=1.19$；浅灰区为源区。右图由椭圆参数方程计算，虚线圆与点线圆分别表示 $R$ 和 $L$。源区外的轨迹仍属于同一条透明中心轨道。}
+
+\subsection{由径向积分推导周期}
+将式\eqref{eq:vr}因式分解为
+\begin{equation}
+ |v_r|=\frac{\sqrt{-2\eps}}r\sqrt{(r-r_p)(r_a-r)}.
+ \label{eq:factor}
+\end{equation}
+在从近心点到远心点的支路取偏近点角 $\psi\in[0,\pi]$，$r=a(1-e\cos\psi)$。有
+\begin{equation}
+ \dd r=ae\sin\psi\dd\psi,\qquad
+ |v_r|=\sqrt{\mu/a}\frac{e\sin\psi}{1-e\cos\psi},\qquad
+ \frac{\dd r}{|v_r|}=\sqrt{\frac{a^3}{\mu}}(1-e\cos\psi)\dd\psi.
+ \label{eq:anomaly}
+\end{equation}
+来回两支路给出一个径向周期：
+\begin{align}
+ \Tr&=2\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}
+ =2\sqrt{\frac{a^3}\mu}\int_0^\pi(1-e\cos\psi)\dd\psi\notag\\
+ &=2\pi\sqrt{\frac{a^3}\mu}
+ =\frac{2\pi\mu}{(-2\eps)^{3/2}},\qquad
+ \Omega_r=\frac{2\pi}{\Tr}.\label{eq:period}
+\end{align}
+周期与 $j$ 无关是 Kepler 势的特殊性质。圆轨道没有有限幅径向振荡，此处 $\Tr$ 指近圆径向周期的连续极限，恰好等于圆周运动周期。定义均匀推进的径向角 $\theta_r=\psi-e\sin\psi$，在完整周期上按模 $2\pi$ 理解，则 $\dot\theta_r=\Omega_r$。角度 $\psi$ 本身\emph{不}均匀推进。
+
+\section{局部碰撞增益与轨道注入谱}
+\subsection{独立核验束缚速度球内的常数源}\label{sec:gain}
+令 $Q_b\dd^3r\dd^3v\dd t$ 是指定相空间元中产生的束缚粒子数。最直接的无序入射对表达式为
+\begin{align}
+ Q_b(r,\bm v)&=\frac12\int\dd^3v_1\dd^3v_2\,f_u(\bm v_1)f_u(\bm v_2)
+ \sig|\bm v_1-\bm v_2|\notag\\[-.4em]
+ &\quad\times\int\frac{\dd\Omega_{\bm n}}{4\pi}
+ \left[\delta^3(\bm v-\bm V-q\bm n)+\delta^3(\bm v-\bm V+q\bm n)\right],
+ \quad v^2<h,\label{eq:gainpair}
+\end{align}
+其中 $\bm V=(\bm v_1+\bm v_2)/2$、$q=|\bm v_1-\bm v_2|/2$。前面的 $1/2$ 避免入射对重复计数，方括号统计两个可能的出射标签。两个初始非负轨道能量之和不变，故在 $v^2<h$ 区域一次事件最多贡献一个束缚粒子。此处 $\sig$ 是无序物理粒子对的总截面，不能再加入一个末态 $1/2$。
+
+采用弹性散射的微观可逆性，将积分改写为固定出射速度 $\bm v$、另一个出射速度 $\bm w$，并反向平均所有入射相对方向。碰撞变换保持六维速度体积与相对速率，两项相同贡献抵消入射 $1/2$；这是标准 Boltzmann 增益算符的另一种表示\cite{Zier2026}。设置
+\begin{equation}
+ A=\frac{v^2+w^2}{2},\quad
+ B=\frac{|\bm v+\bm w|\,|\bm v-\bm w|}{2},\quad
+ \Delta=A-h.
+\end{equation}
+反向入射速率平方为 $A\pm B\zeta$，$\zeta$ 在 $[-1,1]$ 均匀。两个入射粒子均未束缚要求 $|\zeta|\le\Delta/B$。因为固定的出射粒子满足 $v^2<h$，在 $\Delta\ge0$ 的区域必有 $0\le\Delta<B$：两个出射速率的较小值至少为 $A-B$，而其中一个已经小于 $h$。于是允许的入射角比例为 $\Delta/B$，且必须有
+\begin{equation}
+ w\ge w_0=\sqrt{2h-v^2}>v.
+\end{equation}
+由能量守恒，两个入射分布乘积为 $F_0^2e^{-\Delta/s^2}$，因此
+\begin{align}
+ Q_b(r,\bm v)&=\sig F_0^2\int_{w\ge w_0}\dd^3w\,
+ |\bm v-\bm w|\frac{\Delta}{B}e^{-\Delta/s^2}\notag\\
+ &=2\sig F_0^2\int_{w_0}^\infty w^2\dd w\,\Delta e^{-\Delta/s^2}
+ \int\frac{\dd\Omega_w}{|\bm v+\bm w|}.\label{eq:gainreverse}
+\end{align}
+取极轴沿 $\bm v$，$z=\widehat{\bm v}\cdot\widehat{\bm w}$，显式角积分为
+\begin{equation}
+ \int\frac{\dd\Omega_w}{|\bm v+\bm w|}
+ =2\pi\int_{-1}^1\frac{\dd z}{\sqrt{v^2+w^2+2vwz}}
+ =\frac{2\pi}{vw}\bigl(w+v-|w-v|\bigr)=\frac{4\pi}{w}.
+\end{equation}
+$v=0$ 时取连续极限。再用 $\dd\Delta=w\dd w$，下限对应 $\Delta=0$，得到
+\begin{align}
+ Q_b(r,\bm v)&=8\pi\sig F_0^2\int_0^\infty\Delta e^{-\Delta/s^2}\dd\Delta
+ =8\pi\sig F_0^2s^4\notag\\
+ &=\boxed{Q_0=\frac{n_\infty^2\sig}{\pi^2s^2}},\qquad v<v_{\rm esc}.\label{eq:q0}
+\end{align}
+最后一步利用 $u=\Delta/s^2$ 后 $\int_0^\infty ue^{-u}\dd u=1$。由此\emph{独立}确认常数源，而不从总率反推其速度形状。它依赖等质量、各向同性入射储库、常数各向同性截面及完整未束缚角分布；不能外推到速度相关截面或吸收损失锥。有限源区的完整写法为
+\begin{equation}
+ \boxed{Q_b(\bm r,\bm v)=Q_0W(r)\Theta(-\eps).}\label{eq:qfull}
+\end{equation}
+在 $W=1$ 处积分束缚速度球，确实恢复 $\mathcal C_r=(4\pi/3)Q_0v_{\rm esc}^3$，与前期局部俘获率一致。该一致性是归一化检查，而不是式\eqref{eq:q0}的前提。
+
+\subsection{速度测度到能量—角动量测度}
+在固定 $r$，以径向为速度极轴，绕径向的速度方位角积分给出
+\begin{equation}
+ \dd^3v=2\pi v_\perp\dd v_\perp\dd v_r.
+\end{equation}
+由 $j=rv_\perp$、$\eps=(v_r^2+v_\perp^2)/2+\Phi$，有
+\begin{equation}
+ \det\frac{\partial(\eps,j)}{\partial(v_r,v_\perp)}
+ =\begin{vmatrix}v_r&v_\perp\\0&r\end{vmatrix}=rv_r.
+\end{equation}
+每一径向支路的绝对测度是 $2\pi j\dd\eps\dd j/(r^2|v_r|)$。对源项这种正负支路相同的标量，两个根相加得到
+\begin{equation}
+ \boxed{\dd^3v\ \longrightarrow\ \frac{4\pi j}{r^2|v_r|}\dd\eps\dd j.}\label{eq:jac}
+\end{equation}
+箭头强调已经积分速度方位角并求和径向两支路。若瞬时 $f_b(v_r)\ne f_b(-v_r)$，不能直接用单一的 $f_b$ 乘右侧；应分别使用 $2\pi j/(r^2|v_r|)$ 后求和。$j=0$ 的角方向退化带来一个因子 $j$，没有有限数目的奇异径向族。$v_r=0$ 的 $1/|v_r|$ 则是变量变换在转折点处的可积奇异性。
+
+源区内的局部轨道注入分布为
+\begin{equation}
+ \frac{\dd^2\mathcal C_r}{\dd\eps\dd j}
+ =\frac{4\pi Q_0j}{r^2\sqrt{2(\eps+\mu/r)-j^2/r^2}},
+ \quad (\eps,j)\text{ 位于式\eqref{eq:localdomain}内}.
+ \label{eq:localinject}
+\end{equation}
+使用 $\dd\eps\dd j=(\mu/r)(rv_{\rm esc})\dd x\dd y$ 并除以 $\mathcal C_r$，得到
+\begin{equation}
+ p(x,y\mid r)=\frac{3y}{2\sqrt{1+x-y^2}},\qquad -1<x<0,\quad 0<y<\sqrt{1+x}.
+\end{equation}
+归一化的全过程为
+\begin{align}
+ \int_{-1}^0\dd x\int_0^{\sqrt{1+x}}\frac{3y\dd y}{2\sqrt{1+x-y^2}}
+ &=\int_{-1}^0\frac32\sqrt{1+x}\dd x=1.
+\end{align}
+内积分采用 $u=1+x-y^2$、$\dd u=-2y\dd y$。边界的平方根奇异性可积，不能解释成无限注入。相应 $p(x)=3\sqrt{1+x}/2$、$p(y)=3y\sqrt{1-y^2}$ 仅描述\emph{一次局部注入}，不是后续轨道平均分布。
+
+\subsection{整个源区的轨道注入谱}
+位置方向积分为 $\dd^3r=4\pi r^2\dd r$，它与式\eqref{eq:jac}中的 $r^{-2}$ 抵消。令
+\begin{equation}
+ r_-=\max(R,r_p),\qquad r_+=\min(L,r_a),\qquad
+ I(\eps,j)=\begin{cases}\displaystyle\int_{r_-}^{r_+}\frac{\dd r}{|v_r|},&r_+>r_-,\\0,&r_+\le r_-,\end{cases}\label{eq:interval}
+\end{equation}
+则
+\begin{equation}
+ \boxed{\Jcal(\eps,j)=16\pi^2Q_0jI
+ =16\frac{n_\infty^2\sig}{s^2}jI.}\label{eq:globalinject}
+\end{equation}
+这里 $I$ 只含从近心点到远心点的一次通过时间；系数已包含径向两支路。候选表达式的数值系数由位置方向 $4\pi$、速度方位角 $2\pi$ 和两个径向根逐一确定。
+
+在 $r_+>r_-$ 且 $e>0$ 时，取
+\begin{equation}
+ \psi_\pm=\arccos\frac{1-r_\pm/a}{e},\qquad
+ I=\sqrt{\frac{a^3}\mu}\left[(\psi_+-\psi_-)-e(\sin\psi_+-\sin\psi_-)\right].\label{eq:closedI}
+\end{equation}
+源区覆盖全轨道时 $I=\Tr/2$；无交集时 $I=0$。圆轨道按源位置直接判断。源区内外边界的轨道曲线满足
+\begin{equation}
+ j_b^2=2\mu b+2\eps b^2,\quad b=R,L.
+ \label{eq:boundarycurve}
+\end{equation}
+在 $a\ge b$ 一侧该曲线对应 $r_p=b$，在 $a\le b$ 一侧对应 $r_a=b$，二者在 $a=b,e=0$ 汇合。正确的支路判定避免将所有跨越 $R$ 的轨道误删。
+
+\fig{fig02_allowed_region}{fig:allowed}{1}{全局轨道允许域与源区交叠。图中采用 $\mathcal E=-\eps L/\mu>0$ 和 $j/\sqrt{\mu L}$，$R/L=0.1$。白色区域不允许；灰色轨道存在但不经过源区；浅蓝色仅部分轨道经过源区；深色为整条轨道位于源区。黑线为圆轨道边界，$j=0$ 是图的下边界。红虚线与白点线分别是 $r=R$、$r=L$ 的转折曲线，其近、远心点支路按式\eqref{eq:boundarycurve}区分。横轴使用对数刻度，但不改变后续密度的积分测度。}
+
+\section{能量—角动量相空间态密度}\label{sec:dos}
+\subsection{Dirac delta 定义与两次方向积分}
+用 $\dd\Gamma=\dd^3r\dd^3v$ 表示单位质量哈密顿体系的经典相空间体积，不引入量子 $h^{-3}$ 因子。定义
+\begin{equation}
+ g(\eps,j)=\int\dd\Gamma\,
+ \delta\bigl(\eps-H(\bm r,\bm v)\bigr)
+ \delta\bigl(j-|\bm r\times\bm v|\bigr).\label{eq:gdef}
+\end{equation}
+相同的 $(\eps,j)$ 包含不同轨道平面、近心点方向、轨道相位及两个径向分支。式\eqref{eq:gdef}把这些自由度全部计入；它不是某一条几何椭圆的数目。
+
+位置方向给出 $4\pi$，速度在径向轴周围的方位角给出 $2\pi$。为避免混淆，用 $u\ge0$ 表示待积分的横向速率，则
+\begin{align}
+ g&=8\pi^2\int_0^\infty r^2\dd r\int_0^\infty u\dd u
+ \int_{-\infty}^\infty\dd v_r\,
+ \delta\left(\eps-\frac{v_r^2+u^2}{2}-\Phi(r)\right)\delta(j-ru).
+ \label{eq:gstep1}
+\end{align}
+首先积分 $u$。因 $\partial(j-ru)/\partial u=-r$，
+\begin{equation}
+ \int_0^\infty u\dd u\,\delta(j-ru)A(u)=\frac{j}{r^2}A(j/r),\qquad j>0.
+\end{equation}
+再令 $V_r^2=2(\eps-\Phi)-j^2/r^2$。当 $V_r^2>0$，能量 delta 有两个根 $v_r=\pm V_r$，且导数绝对值均为 $V_r$，所以
+\begin{equation}
+ \int_{-\infty}^\infty\dd v_r\,\delta\bigl((V_r^2-v_r^2)/2\bigr)=\frac{2}{V_r}.
+\end{equation}
+在两个转折点之外没有实根，不贡献体积。因此
+\begin{align}
+ g(\eps,j)&=16\pi^2j\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}
+ =\boxed{8\pi^2j\Tr(\eps,j)},\label{eq:gperiod}\\
+ g_{\rm Kep}(\eps,j)&=\boxed{\frac{16\pi^3\mu j}{(-2\eps)^{3/2}}},
+ \quad \eps<0,\quad 0<j<j_c.\label{eq:gkepler}
+\end{align}
+式\eqref{eq:gperiod}适用于固定球对称势中的闭合径向振荡；空间轨迹本身可以进动，并不要求是闭合椭圆。需对所有允许径向支段一致求和。对于本问题的 Kepler 势，式\eqref{eq:period}使 $g$ 的能量依赖显式可见。
+
+\subsection{作用量—角变量的独立核验}
+作用量—角变量是正则坐标，保持相空间体积\cite{BT2008,Bovy2026,Sanders2016}。对于单位质量球对称运动，标准作用量为
+\begin{equation}
+ J_r=\frac1\pi\int_{r_p}^{r_a}|v_r|\dd r,\qquad
+ J_\theta=j-|j_z|,\qquad J_\phi=j_z.
+ \label{eq:actions}
+\end{equation}
+在 $j_z>0$、$j_z<0$ 两个坐标片内，$(J_r,J_\theta,J_\phi)$ 到 $(J_r,j,j_z)$ 的变换行列式绝对值均为一；对应角变量也作正则变换，不能仅凭名称把任意方向角当作正则角。三个角各积分 $2\pi$，给出
+\begin{equation}
+ \dd\Gamma=(2\pi)^3\dd J_r\dd j\dd j_z,
+ \qquad -j\le j_z\le j.
+\end{equation}
+在固定 $j$ 下微分式\eqref{eq:actions}。端点项因为 $v_r=0$ 消失，而 $\partial|v_r|/\partial\eps=1/|v_r|$，故
+\begin{equation}
+ \left.\frac{\partial J_r}{\partial\eps}\right|_j
+ =\frac1\pi\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}
+ =\frac{\Tr}{2\pi}.
+\end{equation}
+于是
+\begin{equation}
+ \dd\Gamma=(2\pi)^3\frac{\Tr}{2\pi}\dd\eps\dd j
+ \int_{-j}^j\dd j_z
+ =8\pi^2j\Tr\dd\eps\dd j,\label{eq:actiong}
+\end{equation}
+与 delta 积分完全一致。积分角变量是计算整个积分面上的体积，并不假设单个 Kepler 轨道会遍历一个三维环面。Kepler 势的简并性和闭合性不破坏该体积等式。附录\ref{app:action}还直接计算 $J_r=\mu/\sqrt{-2\eps}-j$，核验 $\partial J_r/\partial\eps$。
+
+\subsection{态密度、占据与源区态密度的区别}
+对任意六维分布，定义积分面平均
+\begin{equation}
+ \fb(\eps,j,t)\equiv\frac1g\int\dd\Gamma\,f_b(\bm r,\bm v,t)
+ \delta(\eps-H)\delta(j-|\bm r\times\bm v|).\label{eq:faverage}
+\end{equation}
+因而
+\begin{equation}
+ \boxed{\mathcal N(\eps,j,t)\equiv\frac{\dd^2N_b}{\dd\eps\dd j}=g\fb.}\label{eq:Ngf}
+\end{equation}
+该关系作为平均量定义恒成立。若将右侧写为 $gf_b(\eps,j,t)$ 并将其解释成每个相点的实际分布，才额外要求 $f_b$ 在相同积分面上均匀。球对称源和空初始条件保证取向均匀，但不保证径向相位均匀。
+
+定义源区占空比
+\begin{equation}
+ D(\eps,j)=\frac{2I}{\Tr},\qquad 0\le D\le1.\label{eq:duty}
+\end{equation}
+仅计源区内相点的态密度是 $g_{\rm src}=gD$，故 $\Jcal=Q_0g_{\rm src}$。但是，轨道上的粒子可以离开源区；转换\emph{整个轨道的粒子数}时必须除以 $g$，不能除以 $g_{\rm src}$。否则会错误地消去停留比例，断言所有相交轨道都有相同占据。全轨道态密度不随人为源区截断而改变。
+
+\fig{fig03_density_of_states}{fig:dos}{1}{全轨道态密度 $g/L^2$。单位尺度为 $\mu$ 和 $L$；颜色采用对数标度，显示区间为 $0.1$ 至 $3\times10^4$，最低几个近径向网格值使用下限颜色。图覆盖全部展示范围内的允许轨道，包括不穿过源区的轨道。红虚线与白点线仅叠加源区边界以作比较，并不切除态密度。$g\propto j|\eps|^{-3/2}$ 的增长来源于相空间体积和径向周期，不能单独解释成较大的六维占据。}
+
+\section{含源项 Boltzmann 方程的精确初值解}\label{sec:cbe}
+\subsection{沿 Hamilton 特征线积分}
+用 $f_b(\bm r,\bm v,0)=0$，含源项无碰撞 Boltzmann 方程为
+\begin{equation}
+ \partial_t f_b+\bm v\cdot\nabla_r f_b-\nabla\Phi\cdot\nabla_v f_b=Q_b.
+ \label{eq:cbe}
+\end{equation}
+左侧的无碰撞输运形式来自 Hamilton 流与 Liouville 定理\cite{BT2008,Bovy2026}；右侧只保留从固定未束缚储库注入的增益。令 $Z_s=(\bm r_s,\bm v_s)$ 满足 $\dot{\bm r}_s=\bm v_s$、$\dot{\bm v}_s=-\nabla\Phi$，并使 $Z_t=Z$ 是待求的当前相点，则链式法则给出
+\begin{equation}
+ \frac{\dd}{\dd s}f_b(Z_s,s)=Q_b(Z_s).
+\end{equation}
+从 $s=0$ 积分至 $t$，再令 $\tau=t-s$，得到
+\begin{equation}
+ \boxed{f_b(\bm r,\bm v,t)=\int_0^t Q_b\bigl(Z_{-\tau}\bigr)\dd\tau.}\label{eq:characteristic}
+\end{equation}
+这里 $Z_{-\tau}$ 是从\emph{当前}相点沿同一轨道回溯 $\tau$。在碰撞之后，$\dd\eps/\dd t=\bm v\cdot\dot{\bm v}+\nabla\Phi\cdot\bm v=0$，且角动量守恒；然而 $r$、$v_r$ 和相位继续变化。固定轨道标签不等于固定空间位置。
+
+球对称性仅允许写成 $f_b(r,v_r,v_\perp,t)$，其中向内与向外分支可以不同。在本模型的取向均匀条件下，更合适的表示为
+\begin{equation}
+ f_b(\eps,j,\theta_r,t)=Q_0\int_0^t
+ S_{\eps j}(\theta_r-\Omega_r\tau)\dd\tau,\qquad
+ S_{\eps j}(\theta)=W(r(\theta)).\label{eq:phaseexact}
+\end{equation}
+$s$ 不再作为时间积分变量，以免与背景速度弥散混淆。$S$ 是周期 $2\pi$ 的源区指示函数。式\eqref{eq:phaseexact}保留了源的实际运动历史，因而适用于 $t\ll\Tr$、$t\sim\Tr$ 以及 $t\gg\Tr$。
+
+\subsection{有限源区的显式相位窗口与精确解}
+令 $\theta_\pm=\psi_\pm-e\sin\psi_\pm\in[0,\pi]$，见式\eqref{eq:closedI}。非退化相交轨道在一周期内有两个源窗口：
+\begin{equation}
+ S(\theta)=1\quad\text{当}\quad
+ \theta\in[\theta_-,\theta_+]\ \cup\ [2\pi-\theta_+,2\pi-\theta_-].
+ \label{eq:windows}
+\end{equation}
+因此 $D=(\theta_+-\theta_-)/\pi$。完整轨道取 $(\theta_-,\theta_+)=(0,\pi)$，无交集取相同端点，圆轨道直接令 $S=W(a)$。
+
+为给出不依赖数值时间步长的解，定义 $[x]_0^w=\min(w,\max(0,x))$，$w=\theta_+-\theta_-$。对于任意实数 $z$，令 $k=\lfloor z/(2\pi)\rfloor$、$u=z-2\pi k\in[0,2\pi)$，周期原函数为
+\begin{equation}
+ A(z)=2kw+[u-\theta_-]_0^w+[u-(2\pi-\theta_+)]_0^w.
+\end{equation}
+几乎处处 $A'=S$，且 $A(z+2\pi)=A(z)+2\pi D$。故
+\begin{equation}
+ \boxed{f_b(\eps,j,\theta_r,t)
+ =\frac{Q_0}{\Omega_r}\bigl[A(\theta_r)-A(\theta_r-\Omega_rt)\bigr].}\label{eq:primitive}
+\end{equation}
+这也是可直接用于有限时间计算的解析表达式。窗口端点处 $f_b$ 连续而一阶导数可跳变；理想阶跃源下应将输运方程按弱解理解。
+
+\section{轨道平均、时间增长与相位混合}\label{sec:average}
+\subsection{任意时刻的严格轨道平均}
+同一轨道上的均匀相位测度是 $\dd\theta_r/(2\pi)=\dd t_{\rm orb}/\Tr$，不是均匀的 $\dd r$ 或 $\dd\psi$。取向均匀时，式\eqref{eq:faverage}等于
+\begin{align}
+ \fb(\eps,j,t)
+ &=\frac1{2\pi}\int_0^{2\pi}f_b(\eps,j,\theta,t)\dd\theta\notag\\
+ &=Q_0\int_0^t\dd\tau\frac1{2\pi}\int_0^{2\pi}
+ S(\theta-\Omega_r\tau)\dd\theta\notag\\
+ &=Q_0tD.
+ \label{eq:averageexact}
+\end{align}
+第二行交换有界非负积分，第三行利用周期积分在相位平移下不变。结合 $\Jcal=16\pi^2Q_0jI$ 与 $g=8\pi^2j\Tr$，最终得到
+\begin{equation}
+ \boxed{\fb(\eps,j,t)=\frac{t\Jcal(\eps,j)}{g(\eps,j)}
+ =Q_0t\frac{2}{\Tr}\int_{r_-}^{r_+}\frac{\dd r}{|v_r|}.}\label{eq:main}
+\end{equation}
+所有空交集均约定积分为零。这不是 $t\gg\Tr$ 的近似；在静止源、固定势、空初始束缚区且无任何损失的条件下，它对所有 $t\ge0$ 严格成立。积分面粒子数也严格线性增长：
+\begin{equation}
+ \mathcal N(\eps,j,t)=t\Jcal(\eps,j),\qquad
+ N_b(t)=t\int\Jcal\dd\eps\dd j.\label{eq:linear}
+\end{equation}
+这些等式计算的是全轨道数目，尚未说明粒子已经遍历整条轨道。若初始分布非零或源随时间改变，分别增加输运后的初始项，或将 $t\overline Q$ 改成 $\int_0^t\overline Q(t')\dd t'$。
+
+\subsection{三类轨道与完整轨道极限}
+对 $r_p\ge R$ 且 $r_a\le L$ 的轨道，沿途始终 $S=1$，因此不仅平均分布，而且精确分布也有
+\begin{equation}
+ f_b(\eps,j,\theta,t)=\fb(\eps,j,t)=Q_0t.\label{eq:full}
+\end{equation}
+与此同时 $\Jcal=Q_0g=8\pi^2Q_0j\Tr$ 可以显著依赖 $(\eps,j)$。原因是每一单位六维体积以相同速率被填充，但不同轨道标签区间包含不同体积。除以态密度后依赖抵消，没有矛盾。
+
+部分相交轨道满足 $0<D<1$，平均分布为 $Q_0tD$，精确分布通常保留相位调制。完全不相交轨道 $D=0$，在空初始条件下始终没有粒子。中心内侧的无源区 $r<R$ 和外侧的无源区 $r>L$ 都可以含有\emph{经过源区的}束缚粒子；不能将 $W=0$ 误解成这些位置永远 $f_b=0$。
+
+\fig{fig04_injection_and_occupation}{fig:compare}{1}{在相同 $(\mathcal E,j)$ 网格中并列比较轨道注入谱与平均分布。左：$\Jcal/(Q_0L^2)$，零注入区域留白，颜色采用对数标度 $0.1$--$400$，低于下限的非零值使用下限颜色。右：$\fb/(Q_0t)=D$，线性标度 $0$--$1$，允许但无注入的轨道显示为零。圆轨道及 $R,L$ 转折边界与图\ref{fig:allowed}相同。左图保留态密度权重 $g$；右图只保留源区停留比例。横轴是对数刻度，但左图仍表示每 $\dd\eps\dd j$ 的密度，未乘对数坐标的 Jacobian。}
+
+\subsection{有限时间余项与整数周期抵消}
+令 $t=n\Tr+\delta t$，其中 $n$ 为非负整数、$0\le\delta t<\Tr$。每一完整周期均贡献 $Q_0D\Tr$，因此
+\begin{equation}
+ f_b=Q_0nD\Tr+Q_0\int_0^{\delta t}S(\theta_r-\Omega_r\tau)\dd\tau.
+ \label{eq:cycles}
+\end{equation}
+把 $\alpha=\delta t/\Tr$，并令最后一段与源窗口的重叠时间为 $\Tr\ell$。在单位周期上，两个集合的测度分别为 $\alpha,D$，故
+\begin{equation}
+ \max(0,\alpha+D-1)\le\ell\le\min(\alpha,D).
+\end{equation}
+于是 $|\ell-\alpha D|\le D(1-D)$，从而得到一个对所有相位适用的界：
+\begin{equation}
+ \boxed{|f_b-Q_0tD|\le Q_0\Tr D(1-D).}\label{eq:errorbound}
+\end{equation}
+对于 $D>0$，相对平均值的偏差不超过 $(1-D)\Tr/t$；对 $D=0$ 或 $1$，精确余项本就为零。界可以不是最优，但明确显示每条固定轨道上的相对误差在 $t\gg\Tr$ 时变小。
+
+若 $t=n\Tr$，$\delta t=0$，因此\emph{所有相位}恰好满足 $f_b=Q_0tD$。这源于静止周期源的积分抵消，并不需要任何相位混合。为避免整数时刻掩盖问题，图\ref{fig:finite}在指定 $0.1,1,10,100$ 个周期之外，另画 $1.37,10.37,100.37$ 个周期。
+
+\subsection{轨道平均与物理相位混合不是同一个操作}
+在远离窗口跳点且 $t$ 小于到达窗口边界的飞行时间时，式\eqref{eq:phaseexact}局部简化为 $f_b=Q_0tS(\theta_r)$：源区内已积累，源区外尚未收到该支路的输运。$t\sim\Tr$ 时必须保留角变量。$t\gg\Tr$ 时式\eqref{eq:errorbound}保证归一化占据接近轨道平均，但未归一化的相位余项一般仍周期振荡。
+
+这可用 Fourier 模直接看出。令 $S(\theta)=\sum_kS_ke^{ik\theta}$，则
+\begin{equation}
+ f_b=Q_0Dt+Q_0\sum_{k\ne0}S_ke^{ik\theta_r}
+ \frac{1-e^{-ik\Omega_rt}}{ik\Omega_r},\qquad S_0=D.
+ \label{eq:fourier}
+\end{equation}
+非零模被连续注入维持而非不可逆消失；它们有界，零模持续增长。通常所说的相位混合，是不同轨道频率的差异在粗粒化后削弱相干结构。窄能量区间的判据为 $|\Delta\Omega_r|t\gg1$，其中
+\begin{equation}
+ |\Delta\Omega_r|\simeq\frac{3\Omega_r}{2|\eps|}|\Delta\eps|.
+\end{equation}
+Kepler 势在固定 $\eps$ 下的 $\Omega_r$ 与 $j$ 无关，因此仅有角动量展宽不能产生径向频率剪切。轨道平均是一个数学投影，计算它不需要等待混合；将它用作瞬时局部分布的近似，才需要检查时间尺度、频率展宽及观测的相位分辨率。Jeans 定理不能将带源的增长解自动变成无源平衡解。
+
+\section{实际二维占据结构与能量、角动量极限}
+\subsection{不同坐标测度下的轨道数目}
+$\fb$ 是六维密度，$\mathcal N=g\fb$ 是每 $\dd\eps\dd j$ 的二维数目；两者通常有不同峰值。改变变量也会改变二维数目密度，例如每 $\dd\eps\dd(j^2)$ 的谱为 $\Jcal/(2j)$，每 $\dd\ln|\eps|\dd j$ 的谱为 $|\eps|\Jcal$。不能仅凭热图颜色比较哪类轨道更常见。
+
+在理想完整源极限，固定 $\eps$ 的数目密度正比于 $j$。归一化后
+\begin{equation}
+ p(j\mid\eps)=\frac{2j}{j_c^2},\qquad
+ p(j^2\mid\eps)=\frac1{j_c^2},\qquad p(e\mid\eps)=2e.\label{eq:thermal}
+\end{equation}
+最后一个等式利用 $j=j_c\sqrt{1-e^2}$ 和 $|\dd j/\dd e|=j_ce/\sqrt{1-e^2}$。常被称为“热”偏心率形状的 $2e$ 在这里仅来自相空间测度，不表示发生了热化。有限源区则有
+\begin{equation}
+ p(j\mid\eps)=\frac{jD(\eps,j)}{\int_0^{j_c}j'D(\eps,j')\dd j'},\qquad
+ p(e\mid\eps)=\frac{eD(\eps,j(e))}{\int_0^1e'D(\eps,j(e'))\dd e'},\label{eq:conditional}
+\end{equation}
+前提是分母非零。图\ref{fig:cuts}给出这种测度差异。
+
+在 $j\to0^+$ 且轨道与源区相交时，$D$ 通常趋于有限值，$g$ 与 $\Jcal$ 却正比于 $j$ 趋零。因此不存在对\emph{恰好径向轨道}的有限概率集中。源区几何可以偏好某些较小角动量，但不能从局部 Jacobian 的颜色峰值推断“径向俘获率发散”。在 $j\to j_c$ 时，$g$ 的极限有限，$D\to W(a)$（圆轨道位于截断面上时极限依路径而异）；全局积分消除了局部转折点的 $1/|v_r|$ 奇异性。圆轨道本身同样是连续分布中的零测度边界。
+
+\fig{fig05_orbit_comparisons}{fig:cuts}{1}{不同轨道的占据比较，$R/L=0.1$。(a) 固定能量的停留比例 $D$；(b) 同一组能量的归一化注入谱，形状为 $(j/j_c)D$，与 (a) 不同；(c) 固定圆度 $j/j_c$ 的能量截面；(d) $\mathcal E=0.7$ 时按偏心率测度归一化的数目分布，与完整源极限 $2e$ 比较。该图说明较大 $D$、较大每 $\dd j$ 数目和较大每 $\dd e$ 数目是不同问题。}
+
+\subsection{有限源区的弱束缚极限}\label{sec:weak}
+固定 $j$，令 $\eps\to0^-$。此时 $a,r_a,\Tr\to\infty$，但 $r_p\to j^2/(2\mu)$。若 $j<\sqrt{2\mu L}$，有限源区中的单程时间趋于
+\begin{align}
+ I_0(j)&=\int_{\max(R,j^2/(2\mu))}^{L}\frac{r\dd r}{\sqrt{2\mu r-j^2}},\label{eq:parabolicI}\\
+ F(r;j)&=\frac{(2\mu r-j^2)^{3/2}/3+j^2\sqrt{2\mu r-j^2}}{2\mu^2},\notag\\
+ I_0(j)&=F(L;j)-F(\max(R,j^2/(2\mu));j).
+\end{align}
+这里使用 $u=\sqrt{2\mu r-j^2}$，把原积分化为 $\int(u^2+j^2)\dd u/(2\mu^2)$。若下限不小于 $L$，取 $I_0=0$。由此
+\begin{equation}
+ \Jcal\longrightarrow16\pi^2Q_0jI_0(j),\qquad
+ D\sim\frac{I_0(j)}{\pi\mu}(-2\eps)^{3/2},\qquad
+ \fb\propto t|\eps|^{3/2}.\label{eq:weaklimit}
+\end{equation}
+所以有限源区并不在零能量处制造无限注入。长周期轨道的全轨道态密度很大，但只在源区停留有限时间；除以 $g$ 后出现占据稀释。
+
+上述极限明确保持 $j$ 固定。若保持 $\lambda=j/j_c>0$ 固定，则
+$r_p=a(1-\sqrt{1-\lambda^2})$ 随 $a$ 发散，最终轨道完全不经过源区。由有限半径产生的极弱束缚轨道因而具有 $j/j_c\to0$、$e\to1$，但这不意味着其绝对角动量 $j$ 必为零，也不消除 $\dd j$ 测度中的 $j$ 权重。
+
+进一步从局部源按角动量积分，得到全局能量谱的另一个表达：
+\begin{equation}
+ \frac{\dd\dot N_b}{\dd\eps}
+ =16\pi^2Q_0\int_R^{\min(L,\mu/|\eps|)}
+ r^2\sqrt{2(\eps+\mu/r)}\dd r,\label{eq:energymarginal}
+\end{equation}
+空区间为零。因为 $\int_0^{rv}j\dd j/\sqrt{v^2-j^2/r^2}=r^2v$，该式与 $\int\Jcal\dd j$ 一致。在零能量端
+\begin{equation}
+ \left.\frac{\dd\dot N_b}{\dd\eps}\right|_{0^-}
+ =\frac{32\pi^2}{5}Q_0\sqrt{2\mu}\,(L^{5/2}-R^{5/2})<\infty.
+ \label{eq:energyfinite}
+\end{equation}
+相反，如果先取理想源 $R=0,L=\infty$，所有轨道 $D=1$，则
+\begin{equation}
+ \frac{\dd\dot N_b}{\dd\eps}
+ =\int_0^{j_c}Q_0g\dd j
+ =\frac{8\pi^3Q_0\mu^3}{(-2\eps)^{5/2}},\label{eq:infinite}
+\end{equation}
+在弱束缚端不可积。有限源区与完整无限源的极限不可交换。
+
+\subsection{深束缚端与有限时间的限制}
+源区内必须 $\eps\ge-\mu/r\ge-\mu/R$。因此 $\eps<-\mu/R$ 的深束缚轨道虽在理想点质量势中存在，却不被本源填充。接近 $-\mu/R$ 时，只有接近 $R$ 的小空间和小速率区间贡献，轨道注入连续消失。
+
+弱束缚端还意味着 $\Tr\to\infty$：对任意有限积累时间，总有一些轨道不满足 $t\gg\Tr$。不能在整个允许域上统一宣布已经相位混合。$\fb$ 仍是严格的积分面平均，但它对整轨道作了相位平滑，可能在粒子尚未抵达的远心点附近给出非零平滑密度。求有限时间的实际外部空间分布必须返回式\eqref{eq:characteristic}；$t\to\infty$ 与 $\eps\to0^-$ 的相位均匀近似并非一致极限。
+
+\fig{fig06_residence_fraction}{fig:residence}{1}{源区的轨道时间比例。横轴为均匀时间相位 $\theta_r/(2\pi)$，曲线由 Kepler 方程计算；阴影是 $0.1\le r/L\le1$。四个例子分别为完整覆盖、跨越内边界、同时跨越两边界和完全不相交。两个部分覆盖例子的 $D$ 约为 $0.84630$ 与 $0.39479$。应按横轴时间长度计算占比，不能按椭圆弧长、半径区间长度或偏近点角区间长度计算。}
+
+\fig{fig07_finite_time}{fig:finite}{1}{有限时间精确占据 $f_b/(Q_0t)$。固定 $a/L=0.7,e=0.9,R/L=0.1$，轨道同时穿越两边界，$D=0.394793614$。实线分别对应 $t/T_r=0.1,1,10,100$；后三幅的虚线补充非整数时刻 $1.37,10.37,100.37$。点线为恒定轨道平均。整数周期的实线与平均值重合是式\eqref{eq:cycles}的精确抵消。各子图纵轴范围不同，以便解析非整数时刻残存的相位变化；其相对幅度随积累时间下降。}
+
+\section{边界条件、轨道选择与空间密度}\label{sec:boundary}
+\subsection{有限源区与总数归一化}
+由局部源直接积分得到
+\begin{align}
+ \dot N_b&=4\pi\int_R^Lr^2\dd r\frac{4\pi Q_0}{3}(2\mu/r)^{3/2}\notag\\
+ &=\frac{32\pi^2}{9}Q_0(2\mu)^{3/2}(L^{3/2}-R^{3/2})
+ =\int\Jcal\dd\eps\dd j.\label{eq:total}
+\end{align}
+因此全系统质量为 $M_b(t)=m_\chi t\dot N_b$，在规定的固定背景与无损失假设下线性增长。有限 $L$ 限制\emph{注入总数}，不等于把所有轨道远心点限制在 $L$；大量被注入轨道可以伸展到 $L$ 之外。
+
+相位均匀近似下，空间数密度应由分布函数重新积分：
+\begin{equation}
+ \overline n_b(r,t)=\frac{4\pi}{r^2}
+ \int_{-\mu/r}^0\dd\eps\int_0^{j_r(\eps)}
+ \frac{j\fb(\eps,j,t)}{|v_r|}\dd j.\label{eq:spatial}
+\end{equation}
+有限时间精确密度则必须保留正负径向支路各自的相位。在理想完整无限源中 $f_b=Q_0t$，式\eqref{eq:spatial}才简化为 $(4\pi/3)Q_0t v_{\rm esc}^3$；不能把这一局部 $r^{-3/2}$ 形式直接用于有限源区。进一步，平滑后位于源区的粒子总数是 $Q_0t\int gD^2\dd\eps\dd j$，全轨道总数则是 $Q_0t\int gD\dd\eps\dd j$。两者再次显示“出生于源区”和“当前位于源区”的区别。
+
+\subsection{透明中心与吸收面}
+基准模型中 $r_p<R$ 的轨道继续穿越内侧无源区，再回到外侧；$D$ 与 $g$ 必须包含这些轨道。若中心有吸收表面，则穿过 $R$ 的轨道在首次入射表面时失去粒子，不再是无损失周期积累问题。真正的损失锥条件是 $r_p<R$；对于 $a\ge R$ 的轨道，其边界可写成
+\begin{equation}
+ j_{\rm lc}^2(\eps)=2\mu R+2\eps R^2,
+ \qquad j<j_{\rm lc}\ \Rightarrow\ r_p<R.
+\end{equation}
+其他能量范围应直接检查转折点，避免把 $r_a=R$ 支路误当成 $r_p=R$。吸收模型的出表面边界条件是无再发射，回溯特征线在首次遇到该边界时终止；不能继续沿完整周期无限累计。即使暂时人为保持同一 $Q_b$，损失锥内 $\mathcal N=t\Jcal$ 也不再成立。
+
+更严格地，吸收还会改变未束缚背景的出射低角动量支路，使式\eqref{eq:fu}不再局部各向同性。因此把最终 $\fb$ 乘一个幸存轨道指示函数只能是一个附加选择示例，不能当作完整吸收恒星模型。真实恒星内部势也改变穿星轨道的周期与态密度，需用实际势重新计算；一般式 $g=8\pi^2jT_r$ 仍可用于无吸收的球对称束缚轨道。
+
+\subsection{真正的有限远心点轨道选择}
+若只计远心点 $r_a\le R_h$ 的粒子，定义守恒的轨道选择函数 $\chi_h(\eps,j)={\bf1}_{r_a\le R_h}$。该选择是对\emph{轨道集合}的限制，因而
+\begin{equation}
+ \Jcal_h=\chi_h\Jcal,\qquad \overline{f}_{b,h}=\chi_h Q_0tD,
+ \qquad N_h=t\int\chi_h\Jcal\dd\eps\dd j.\label{eq:apocut}
+\end{equation}
+保留轨道的全轨道态密度仍是 $g$；若把态密度也写成 $g\chi_h$，应仅在保留域内取比值。
+
+由 $a(1+e)\le R_h$ 可得精确分段条件：
+\begin{equation}
+ \begin{cases}
+ \eps\le-\mu/R_h: &\text{所有允许 }j\text{ 都满足},\\
+ -\mu/R_h<\eps\le-\mu/(2R_h):
+ &j^2\ge2\mu R_h+2\eps R_h^2,\\
+ -\mu/(2R_h)<\eps<0: &\text{无允许轨道满足}.
+ \end{cases}\label{eq:apodomain}
+\end{equation}
+推导时先要求 $a\le R_h$，再对 $e\le R_h/a-1$ 平方；该先决条件不可省略。因此单纯 $\eps<-\mu/R_h$ 是充分而非必要条件，会遗漏中间能量区间中的高角动量轨道。此轨道条件与 $r\le L$ 的出生位置条件彼此独立。图\ref{fig:selection}在 $R_h=L$ 时作直接比较。
+
+\fig{fig09_weak_binding}{fig:weak}{1}{有限源区的弱束缚端，$R/L=0.1$。(a) 固定 $j/\sqrt{\mu L}=0.5$，注入谱趋于由式\eqref{eq:parabolicI}给出的有限值；(b) 相同轨道序列的 $D$ 按 $\mathcal E^{3/2}$ 下降；(c) 按式\eqref{eq:energymarginal}独立积分的能量边缘谱，在 $\mathcal E\to0$ 时趋于式\eqref{eq:energyfinite}的常数，在 $\mathcal E\to L/R=10$ 时消失。对数横轴本身不把密度改为每对数能量区间的谱。}
+
+\fig{fig10_orbit_selection}{fig:selection}{1}{远心点选择与充分能量选择的区别。取 $R_h=L$，颜色均为所选轨道的 $D\chi_h=\overline{f}_{b,h}/(Q_0t)$。左图按真实 $r_a\le L$ 选择；右图只按 $\eps\le-\mu/L$ 选择。左图额外保留 $1/2\le\mathcal E<1$ 中的部分高角动量轨道。中心仍透明，两个图均未附加穿越 $R$ 即吸收的规则。}
+
+\section{独立数值验证}\label{sec:numerical}
+所有数值以 $\mu=L=Q_0=1$、$R/L=0.1$ 为轨道示例单位；碰撞增益检验另取 $n_\infty=s=\sig=1$，从而 $Q_0=1/\pi^2$。无量纲化不改变物理归一化。以下实验分别检验碰撞源、态密度、源区边界、特征线与全局积分；不以同一最终公式的重复计算充当独立验证。
+
+\subsection{碰撞增益与态密度}
+对式\eqref{eq:gainreverse}在\emph{尚未完成伴随出射方向积分}的形式下数值求积。用 $x=\Delta/s^2$ 的96点 Gauss--Laguerre 积分，以及 $z\in[-1,1]$ 的 Gauss--Legendre 积分。取 $v_{\rm esc}/s=0.3,1,3,10$，$v/v_{\rm esc}=0,0.2,0.6,0.9,0.99$。增加角节点数得到表\ref{tab:gain}。靠近束缚边界且势深很大时，角核尖锐，低阶积分会有可见偏差；提高分辨率后全部20个组合收敛到同一 $Q_0$。
+\begin{table}[tb]\centering\caption{反向碰撞积分的角分辨率收敛；每列误差为20个参数组合中最大的相对误差，径向节点数固定为96。}\label{tab:gain}
+\begin{tabular}{rrrrrr}\toprule
+角节点数 &24&48&96&192&384\\\midrule
+最大相对误差 &$5.49\times10^{-3}$&$8.16\times10^{-4}$&$3.76\times10^{-5}$&$2.05\times10^{-7}$&$2.02\times10^{-11}$\\\bottomrule
+\end{tabular}\end{table}
+
+态密度检验直接数值积分 delta 化简后的径向测度，而不使用偏近点角原函数。对每个实际区间 $[l,h]$ 作 $r=l+(h-l)\sin^2u$、$u\in[0,\pi/2]$，用式\eqref{eq:factor}计算速度，消除端点根式。选取 $a/L=0.06,0.2,0.5,0.7,1.8,5$ 与 $e=0.05,0.5,0.9,0.98$ 的24个组合。全轨道积分与 $g=8\pi^2jT_r$ 的最大相对差为 $3.4\times10^{-16}$；源区 $D$ 的最大绝对差为 $4.5\times10^{-16}$。这些已接近浮点舍入，只能说明该简单积分的数值一致性，不能表述为真实天体模型的物理精度。
+
+再用六维相空间体积采样验证其\emph{测度}。在 $0<r<r_s=2L$、$v<v_{\rm esc}(r)$ 内均匀采样 $\dd\Gamma$：径向概率为 $p(r)\propto r^{1/2}$，速度在当地三维球内均匀，两组方向均匀。于是可取独立均匀随机数 $U,V$，使 $r=r_sU^{2/3}$、$v=v_{\rm esc}V^{1/3}$。在 $0.5\le\mathcal E\le1.2$、$0\le j/\sqrt{\mu L}\le0.6$ 内设置12个矩形格；这些轨道全都包含于采样半径范围且不触及圆轨道禁区。比较格体积与 $\int_{\rm cell}g\dd\eps\dd j$，共12批、每批 $10^5$ 点，固定种子6172026。12格最大标准化偏差为 $1.82$，区间按批间方差和11自由度 Student 系数构造。格之间相关，不能将各格看成独立的12次显著性检验。
+
+\subsection{源区边界、轨道积分与全局归一化}
+独立积分平面牛顿方程 $\ddot{\bm r}=-\bm r/r^3$，以源区表面交叉作为事件，累加真实时间区间长度。使用完整覆盖、跨越 $R$、跨越 $L$、同时跨越两边界及两个不相交例子；表\ref{tab:ode}给出结果。轨道能量的最大相对漂移约为 $6.0\times10^{-11}$。这一检验没有使用式\eqref{eq:closedI}来决定停留时间。
+\begin{table}[tb]\centering\caption{牛顿轨道积分检验。$D_{\rm ODE}$ 来自轨道与 $R,L$ 的真实交叉事件，最后一列为绝对偏差。}\label{tab:ode}
+\begin{tabular}{rrrrr}\toprule
+$a/L$&$e$&$D_{\rm analytic}$&$D_{\rm ODE}$&$|\Delta D|$\\\midrule
+0.06&0.5&0&0&0\\
+0.30&0.3&1&1&0\\
+0.15&0.6&0.846295253&0.846295253&$2.3\times10^{-13}$\\
+0.70&0.9&0.394793614&0.394793614&$2.5\times10^{-12}$\\
+1.80&0.7&0.108889477&0.108889477&$5.3\times10^{-12}$\\
+2.00&0.2&0&0&0\\\bottomrule
+\end{tabular}\end{table}
+
+对 $(\eps,j)$ 注入谱另外进行自适应二维积分，能量支持为 $-\mu/R<\eps<0$，角动量端点及分段点包括 $j_c$ 和式\eqref{eq:boundarycurve}。结果为
+\begin{equation}
+ \int\Jcal\dd\eps\dd j=96.1162401585,
+ \qquad \dot N_b\big|_{\rm spatial}=96.1162401582,
+\end{equation}
+相对差为 $3.44\times10^{-12}$。这一比较核验位置积分与轨道积分的全部系数和边界，不把前者直接作为后者的实现。
+
+\subsection{有限时间输运与平均量}
+固定 $a/L=0.7,e=0.9$，在96个不同当前相位上，将沿轨道回溯的 $W(r)$ 按均匀时间中点直接积分，与式\eqref{eq:primitive}比较。Kepler 方程在每个时间样本独立求解。采样数从4096增加至65536，并测试指定的 $t/T_r=0.1,1,10,100$ 及非整数补充时刻。在最高采样数下，四个指定时刻的 $f_b/(Q_0t)$ 最大绝对差分别约为
+\begin{equation}
+ 6.47\times10^{-6},\quad2.97\times10^{-6},\quad1.83\times10^{-5},\quad1.04\times10^{-4}.
+\end{equation}
+这里直接时间积分面对不连续窗口，固定总样本量覆盖更多周期时每次穿越的分辨率更低，误差不必单调随 $t$ 减小。解析整数周期恒等式另用直接原函数检验，达到浮点精度。
+
+对16384个等距相位求平均，全部测试时刻的平均值与 $D$ 的最大绝对差为 $1.8\times10^{-8}$。独立的分段自适应相位积分也确认 $t\ll T_r$ 时平均关系成立。附加检验包括有限差分代回 $\partial_tf+\Omega_r\partial_{\theta_r}f=Q_0S$、短时间尚未到达源区的支路为零、圆轨道与空区间边界以及式\eqref{eq:errorbound}的普适界；8项物理测试全部通过。
+
+\fig{fig08_verification}{fig:validation}{1}{独立数值验证。(a) 未解析完成角积分的碰撞增益随角节点数收敛；不同曲线覆盖不同势深，误差取全部测试出射速率的最大值。(b) 24条轨道的径向测度和源区时间积分误差，低于 $10^{-16}$ 的结果仅按图示下限显示。(c) 120万个六维体积样本对12格态密度积分的验证，误差棒为12批估计的单格95\%区间。(d) 指定四个积累时刻的直接回溯时间积分误差，比较对象为精确相位原函数。图中的机器精度结果只表征算式和数值实现的一致性。}
+
+\section{讨论：占据的含义与近似的有效范围}
+本模型最直接的结论是 $\fb/(Q_0t)=D$。相同的源项并不意味着所有轨道具有相同平均分布，因为轨道可以在无源空间度过绝大部分周期；也不意味着高态密度处的六维分布较高。注入谱、总轨道数目、轨道平均六维分布与当前空间密度之间的转换必须保留各自测度。
+
+均匀取向由球对称源及空初始条件保证，而相位均匀需要单独判断。整条轨道均在源区时，它是源项自身带来的精确性质；部分覆盖时，数学平均虽然始终可算，瞬时分布却通常保留相位信息。对于很长周期的弱束缚轨道，应以有限时间解为优先；把轨道平均外推到所有相点会提前抹去传播时间。
+
+固定未束缚储库是碰撞截面的一阶近似。相关入射路径应处于光学薄极限，即 $\int n_u\sig\langle v_{\rm rel}\rangle\dd t_{\rm path}\ll1$，以避免多次散射与背景耗竭。对已经束缚的粒子，还需在所研究积累时间内满足
+\begin{equation}
+ \int_0^t\Gamma_b(r(t'),v(t'))\dd t'\ll1,
+ \qquad \Gamma_b=\sig\int f_u(r,\bm w)|\bm v-\bm w|\dd^3w.
+\end{equation}
+同时要求积累暗物质对中心势的影响可忽略，束缚粒子之间的碰撞概率也保持很小。超过这些条件后，应加入损失、再散射及自洽势演化；本文没有由无损失线性解推断热平衡或长期非线性增长。上述条件用于界定同一物理模型，不改变已推导的初始注入及无碰撞输运解。
+
+\subsection{文献依据与本报告推导的范围}\label{sec:referencescope}
+SIDM 碰撞与截面定义以文献\cite{Adhikari2025,Zier2026}为背景；未束缚—已束缚自俘获文献\cite{Gaidau2019,Zentner2009}仅用于机制区分，不导入其率。文献\cite{Ebadi2026}附录 D 是自由粒子填充空束缚相空间的直接经典背景，但其后续损失和平衡不在本文范围内。
+
+经典球对称轨道、无碰撞 Boltzmann 方程、Jeans 定理与作用量方法可参见 Binney 与 Tremaine 第二版的第3、4章\cite{BT2008}。公开可逐节核对的来源是 Bovy 第4.4、5.3、5.5节\cite{Bovy2026}；其径向作用量和正则变换与 Sanders、Binney 第2.1节式(1)、(2)一致\cite{Sanders2016}。本文的态密度数值系数由 delta 和正则测度分别重算；碰撞增益的常数性、$D$、有限时间解及弱束缚渐近均给出自身推导。这里“独立推导”表示可由本文步骤复核，不声称证明了文献范围内的首创性。
+
+\section{结论}
+可逆碰撞增益积分独立确认了束缚速度球内的均匀源。其幅度由式\eqref{eq:q0}给出，有限源区内的完整形式是 $Q_b=Q_0W(r)\Theta(-\eps)$。这一结论是随后轨道占据推导的物理输入。
+
+全轨道态密度与轨道注入谱分别为
+\begin{equation}
+ g=8\pi^2jT_r,\qquad
+ \Jcal=16\pi^2Q_0j\int_{\max(R,r_p)}^{\min(L,r_a)}\frac{\dd r}{|v_r|}=Q_0gD.
+\end{equation}
+因此，在固定源和零初始占据下，严格的轨道平均分布为 $\fb=Q_0tD=t\Jcal/g$，全轨道数目谱为 $\mathcal N=t\Jcal$。二者不能互相替代。整条轨道均位于源区时，精确六维分布也为常数 $Q_0t$，而非仅有平均量如此。
+
+有限时间完整解是沿过去轨道的源项积分。它通常依赖径向相位；整数周期处的精确抵消与长时间下相对调制减小，都不应被误称为动力学相位混合。有限外源边界使固定 $j$ 的弱束缚注入有限，平均占据则因长周期稀释而按 $|\eps|^{3/2}$ 下降。透明中心、吸收损失锥和远心点选择属于不同边界问题，不能在转换态密度时暗中混用。
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}\bibliography{references}
+\clearpage\appendix
+\section{径向作用量的显式计算}\label{app:action}
+由式\eqref{eq:anomaly}可得
+\begin{equation}
+ J_r=\frac{\sqrt{\mu a}}\pi\int_0^\pi
+ \frac{e^2\sin^2\psi}{1-e\cos\psi}\dd\psi.
+\end{equation}
+代数恒等式
+\begin{equation}
+ \frac{e^2\sin^2\psi}{1-e\cos\psi}
+ =1+e\cos\psi-\frac{1-e^2}{1-e\cos\psi}
+\end{equation}
+将积分化为三项。前两项积分分别为 $\pi$ 和零；最后一项使用 $u=\tan(\psi/2)$，上下限为 $0\to\infty$：
+\begin{equation}
+ \int_0^\pi\frac{\dd\psi}{1-e\cos\psi}
+ =2\int_0^\infty\frac{\dd u}{(1-e)+(1+e)u^2}
+ =\frac\pi{\sqrt{1-e^2}}.
+\end{equation}
+于是
+\begin{equation}
+ J_r=\sqrt{\mu a}(1-\sqrt{1-e^2})
+ =\frac\mu{\sqrt{-2\eps}}-j,\qquad
+ H=-\frac{\mu^2}{2(J_r+j)^2}.
+\end{equation}
+直接微分得到 $\partial J_r/\partial\eps=\mu(-2\eps)^{-3/2}=T_r/(2\pi)$，$\partial H/\partial J_r=\Omega_r$。这同时核验周期、作用量归一化与式\eqref{eq:actiong}中的 $2\pi$ 因子。
+
+\section{相位测度、奇异边界与坐标转换}
+\subsection{两个径向分支如何组成平均}
+对于可能依赖相位的球对称分布，固定 $(\eps,j)$ 的轨道数目为
+\begin{equation}
+ \mathcal N=8\pi^2j\int_{r_p}^{r_a}
+ \frac{f_b^+(r,t)+f_b^-(r,t)}{|v_r|}\dd r.
+\end{equation}
+除以 $g=8\pi^2jT_r$，正好得到
+\begin{equation}
+ \fb=\frac1{T_r}\int_{r_p}^{r_a}
+ \frac{f_b^++f_b^-}{|v_r|}\dd r
+ =\frac1{2\pi}\int_0^{2\pi}f_b(\theta_r,t)\dd\theta_r.
+\end{equation}
+因此全轨道态密度的使用并不要求在每个半径的向内、向外分布相等；只有将局部速度积分写成单个分布乘 $4\pi j/(r^2|v_r|)$ 时才需要此对称性。
+
+靠近非简并转折点，$v_r^2\propto|r-r_{p,a}|$，所以径向积分行为为 $\int\dd r/\sqrt{|r-r_{p,a}|}$，有限。圆轨道极限两转折点合并，区间宽度与速度幅度同时趋零；必须保留整体积分再取极限，不能把零区间乘以发散核单独解释。源区边界与恰好圆轨道重合时，阶跃 $W$ 在边界的取值属于零测度约定，邻近椭圆的极限可以依路径不同。
+
+\subsection{改用半长轴和偏心率}
+令 $\eps=-\mu/(2a)$、$j=\sqrt{\mu a(1-e^2)}$。变量变换为
+\begin{equation}
+ \left|\frac{\partial(\eps,j)}{\partial(a,e)}\right|
+ =\frac{\mu^{3/2}e}{2a^{3/2}\sqrt{1-e^2}}.
+\end{equation}
+与 $g=16\pi^3a^2\sqrt{1-e^2}$ 相乘后，得到
+\begin{equation}
+ \frac{\dd^2\dot N_b}{\dd a\dd e}
+ =8\pi^3Q_0\mu^{3/2}a^{1/2}eD(a,e),\qquad
+ \frac{\dd^2N_b}{\dd a\dd e}=t\frac{\dd^2\dot N_b}{\dd a\dd e}.
+\end{equation}
+$e\to1$ 时坐标 Jacobian 单独发散，但与态密度中的相应零点抵消。该例说明坐标边界不能单独作为物理发散的证据。
+
+\section{有限时间余项的 Fourier 系数与数值实现要点}
+对于式\eqref{eq:windows}的两个对称窗口，直接积分得到
+\begin{equation}
+ S_0=D,\qquad S_k=\frac{\sin(k\theta_+)-\sin(k\theta_-)}{\pi k},\quad k\ne0.
+\end{equation}
+代入式\eqref{eq:fourier}可重建精确相位解。由于阶跃源的 Fourier 截断在边界附近可能振铃，实际有限时间图采用原函数式\eqref{eq:primitive}，而不是将振铃当作物理负占据。该解严格非负且不超过 $Q_0t$。
+
+径向数值积分采用 $r=l+(h-l)\sin^2u$，并将两个根分别写成
+\begin{equation}
+ r-r_p=(l-r_p)+(h-l)\sin^2u,\qquad
+ r_a-r=(r_a-h)+(h-l)\cos^2u,
+\end{equation}
+避免直接相减造成转折点附近的数值丢失。偏近点角表达式在端点取精确的 $0,\pi$；对于弱束缚轨道的小 $\psi$，使用
+\begin{equation}
+ \psi-e\sin\psi=(1-e)\psi+e\left(\frac{\psi^3}{6}-\frac{\psi^5}{120}
+ +\frac{\psi^7}{5040}-\frac{\psi^9}{362880}+\cdots\right)
+\end{equation}
+避免两个近似相等量的相减。有限时间直接积分、径向积分和牛顿轨道事件积分使用不同的实现，分别检验相位、测度和边界。计算方法与误差范围在第\ref{sec:numerical}节给出；全部结果保持固定种子与原始统计波动。
+\end{document}

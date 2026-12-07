@@ -1,0 +1,164 @@
+\nextp
+\section{物理模型与引力聚焦}\label{s:model}
+中心质量 $M$ 静止，$\mu=GM$，比能量 $\eps=v^2/2+\Phi$。本文在全部轨道上使用 $\Phi=-\mu/r$。半径 $R$、$L=R_{\max}$ 只限定散射窗口 $W(r)=\one_{R\le r\le L}$。粒子在 $W=0$ 的区域仍沿其完整轨道运动。在任意 $r>0$ 可定义观测球壳。可选条件 $\chi=\one_{r_a\le H}$（$H=R_h$）筛选整个轨道族，默认 $\chi=1$。严格径向的碰撞轨道为连续相空间中的零测集。透明的真实恒星须给出内部势，例如均匀密度球的 $\Phi_{\rm in}=-\mu(3-r^2/R^2)/(2R)$。该模型的穿星段和完整周期应以这个势重算。吸收表面还会改变出射背景的角域。
+\par
+无穷远背景定常、各向同性且无流，$s$ 为一维弥散，$\rho_\infty=m_\chi n_\infty$。散射各向同性，$\dd\sigma/\dd\Omega=\sig/(4\pi)$。一个无序粒子对的总截面为 $\sig$。只计 $u+u\to b+u$。初始 $f_b=0$，源开始后背景固定，粒子受中心力，忽略已束缚粒子再次散射、蒸发、湮灭、自引力与外界摄动。这里的增长是开放注入系统的演化。
+\begin{center}\small
+\captionof{table}{主要量采用比能量、比角动量及数分布。$\ell,\tau$ 表示长度、时间的量纲。}\label{tab:units}
+\begin{tabular}{@{}llll@{}}\toprule
+量&量纲&量&量纲\\\midrule
+$r,R,L,H$&$\ell$&$s,v$&$\ell/\tau$\\
+$\eps,E=-\eps$&$\ell^2/\tau^2$&$j$&$\ell^2/\tau$\\
+$f_u,f_b$&$\tau^3/\ell^6$&$Q_b=\text{每六维体积的产生率}$&$\tau^2/\ell^6$\\
+$\mathcal C_{\rm cap},\,\Gamma=\pd_t n_b$&$1/(\ell^3\tau)$&$g=\dd^2V_6/(\dd\eps\,\dd j)$&$\ell^2$\\
+$S=\dd^2\dot N/(\dd\eps\,\dd j)$&$\tau^2/\ell^4$&$p_r,\,p_V$&$\ell^{-1},\,\ell^{-3}$\\\bottomrule
+\end{tabular}\end{center}
+\fig{01_capture}{.9}{fig:mechanism}{一次可行的散射与两步运动。左为在碰撞点衔接的牛顿轨迹，右为允许末态速度圆与逃逸速度圆。长度单位为碰撞半径 $r_0$，速度单位为 $\sqrt{\mu/r_0}$。两末态比能量分别为 $-0.84$ 与 $1.56$，初态之和为 $0.72$。}
+图 \ref{fig:mechanism} 的椭圆给出同一个粒子的许多观测半径。一条椭圆进入系综的频率取决于出生条件，而它在各个半径占多大权重还取决于出生相位与飞行时间。
+
+\nextp
+\subsection{从无穷远的数分布到局部速度球外的分布}
+设 $f_\infty(\bm u)=F_0e^{-u^2/(2s^2)}$。一维正态积分可由平面极坐标求出，令 $I=\int_{\mathbb R}e^{-x^2/2}\dd x$，
+\begin{equation}
+ I^2=\int_0^{2\pi}\dd\phi\int_0^\infty \lambda e^{-\lambda^2/2}\dd\lambda=2\pi,\quad
+ \int f_\infty\dd^3u=F_0(\sqrt{2\pi}s)^3=n_\infty .
+ \label{m:max}
+\end{equation}
+取 $F_0=n_\infty/(2\pi s^2)^{3/2}$。来自无穷远的轨道有 $u^2/2=w^2/2-\mu/r\ge0$，从而 $w^2=u^2+h,\ h=\ve^2=2\mu/r$。流的相空间散度 $\nabla_r\cdot\bm v+\nabla_v\cdot(-\nabla\Phi)=0$，无碰撞轨道上 $\dd f_u/\dd t=0$。无穷远的所有冲量参数均有背景粒子，透明势允许入射和出射两支。相同 $w$ 对应同一 $u$，不依赖方向，因此
+\begin{equation}
+ f_u(r,\bm w)=F_0\exp[-(w^2-h)/(2s^2)]\,\one_{w\ge\sqrt h}.
+ \label{m:fu}
+\end{equation}
+此式是每 $\dd^3w$ 的密度。只对速率变换时 $w\dd w=u\dd u$，故 $4\pi w^2 f_u\dd w=(w/u)4\pi u^2 f_\infty\dd u$。没有把局部速度分布额外归一化成远处的数密度。
+\subsection{径向积分、误差函数与极限}
+置 $z=w/(\sqrt2s)$、$\alpha=\ve/(\sqrt2s)$。球坐标角积分为 $4\pi$，$w^2\dd w=(\sqrt2s)^3 z^2\dd z$。再作分部积分，
+\begin{align}
+ \frac{n_u}{n_\infty}&=\frac4{\sqrt\pi}e^{\alpha^2}\int_\alpha^\infty z^2 e^{-z^2}\dd z,\nonumber\\
+ \int_\alpha^\infty z^2 e^{-z^2}\dd z
+ &=-\tfrac12[z e^{-z^2}]_\alpha^\infty+\tfrac12\int_\alpha^\infty e^{-z^2}\dd z
+ =\tfrac12\alpha e^{-\alpha^2}+\tfrac{\sqrt\pi}{4}\operatorname{erfc}\alpha, \nonumber\\
+ \frac{n_u}{n_\infty}&=e^{\alpha^2}\operatorname{erfc}\alpha+2\alpha/\sqrt\pi .
+ \label{m:focus}
+\end{align}
+$\operatorname{erfc}\alpha=(2/\sqrt\pi)\int_\alpha^\infty e^{-z^2}\dd z$。小 $\alpha$ 将 $e^{-z^2}$ 在 $[0,\alpha]$ 展开，得 $n_u/n_\infty=1+\alpha^2-4\alpha^3/(3\sqrt\pi)+O(\alpha^4)$，故 $r\to\infty$ 时回到 1。大 $\alpha$ 以 $\dd e^{-z^2}=-2ze^{-z^2}\dd z$ 对余积分再分部，得 $n_u/n_\infty=2\alpha/\sqrt\pi+(1-1/(2\alpha^2)+O(\alpha^{-4}))/(\sqrt\pi\alpha)$。
+\fig{focus}{.88}{fig:focus}{左为引力聚焦增强，圆点直接积分局部速度测度。右为逃逸阈值以上的每单位速率数密度，曲线下面积给出左图纵坐标。}
+
+\nextp
+\section{弹性散射运动学与俘获概率}\label{s:kin}
+碰撞时间远小于中心轨道时间，在一次碰撞内固定 $r$。定义 $\bm V=(\bm v_1+\bm v_2)/2,\ \bm q=(\bm v_1-\bm v_2)/2$。等质量动量为 $2m_\chi\bm V$，两粒子总动能为
+\begin{equation}
+ \tfrac12m_\chi(|\bm V+\bm q|^2+|\bm V-\bm q|^2)=m_\chi(V^2+q^2).
+ \label{m:cons}
+\end{equation}
+动量守恒固定 $\bm V$，式 \eqref{m:cons} 随即固定散射后的相对速率 $2q$。以 $\hat{\bm n}$ 表示末态半相对速度的方向，则 $\bm v'_\pm=\bm V\pm q\hat{\bm n}$。记
+\begin{equation}
+ A=V^2+q^2,\quad B=2Vq,\quad \Delta=A-h,\quad
+ \zeta=\hat{\bm V}\cdot\hat{\bm q},\quad \xi=\hat{\bm V}\cdot\hat{\bm n}.
+ \label{m:ab}
+\end{equation}
+初态、末态平方速率分别为 $A\pm B\zeta$、$A\pm B\xi$。单粒子比能量等于 $(\Delta\pm B\xi)/2$，可随相对方向改变。两粒子的比能量之和始终为 $\Delta$。要求两初态未束缚，相当于
+\begin{equation}
+ A+B\zeta\ge h,\ A-B\zeta\ge h
+ \quad\Longleftrightarrow\quad
+ \Delta\ge0,\quad |\zeta|\le\min(1,\Delta/B)\quad (B>0).
+ \label{m:inangles}
+\end{equation}
+若 $\Delta<0$ 则没有这种入射对。对符合条件的给定入射对，先让较慢末态低于任意速度阈值 $b$，取 $0<b\le\sqrt h$，保持式 \eqref{m:inangles} 不变。较慢者的平方速率为 $A-B|\xi|$。在质心系各向同性使 $\dd P=\dd\phi\,\dd\xi/(4\pi)$，故
+\begin{align}
+ P_b&=\tfrac12\int_{-1}^1\one_{|\xi|>(A-b^2)/B}\,\dd\xi
+   =\int_0^1\one_{\xi>(A-b^2)/B}\,\dd\xi \nonumber\\
+ &=\begin{cases}1-(A-b^2)/B,&0\le A-b^2<B,\\0,&A-b^2\ge B.\end{cases}
+ \qquad P_{\rm cap}=P_{\sqrt h}.
+ \label{m:prob}
+\end{align}
+绝对值的两段分别表示正号或负号标签成为慢粒子，立体角已经包含二者。若 $B=0$，两个末态的速率相同且 $\sqrt A\ge\sqrt h$，俘获概率为零。$q=0$ 时相对通量也为零。若 $\Delta=0,B>0$，除 $\xi=0$ 外均有一个负能末态，不过此初态位于零测能量边界。若 $\Delta\ge B$，任意方向都不能俘获。严格负能的两末态不可能同时出现，因为其能量之和非负。$\eps'=0$ 的抛物轨道不作束缚态计。
+\shead{一次带量纲的判别}
+将图 \ref{fig:mechanism} 的速度乘 $\sqrt{\mu/r_0}$。两初态取 $(-1.6,0.4),(-0.4,1.6)$，得 $A=2.72,\ B=2.40,\ h=2$（均以 $\mu/r_0$ 为单位），因此成功立体角分数为 $0.70$。图示两末态 $(-0.4,0.4),(-1.6,1.6)$ 位于同一能量守恒圆上。这个概率以指定入射对为条件，下一节还要按实际相遇通量积分所有入射对。
+
+\nextp
+\section{从入射对到局部产生率与六维源}\label{s:gain}
+\subsection{质心变量、无序配对与两个角积分}
+对两个小速度元，单位体积单位时间的碰撞率为 $f_1 f_2\dd^3v_1\dd^3v_2\,\sig|\bm v_1-\bm v_2|$。全空间积分每对同时出现为 $(1,2)$ 和 $(2,1)$。在一个有源位置，较慢末态速率小于 $b$ 的粒子产生率因而是
+\begin{equation}
+ {\cal C}_r(<b)=\tfrac12\sig\int\dd^3v_1\dd^3v_2\,f_u(r,\bm v_1)f_u(r,\bm v_2)\,2q\,P_b .
+ \label{m:pair}
+\end{equation}
+六个笛卡尔分量可重排为三对。对每一对，
+\begin{equation}
+ \binom{v_{1i}}{v_{2i}}=
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix}\binom{V_i}{q_i},
+ \quad |\det|=2,\qquad
+ \dd^3v_1\dd^3v_2=2^3 V^2q^2\dd V\dd q\,\dd\Omega_V\dd\phi_q\dd\zeta .
+ \label{m:jac8}
+\end{equation}
+$V,q\ge0$。整体转动保持式 \eqref{m:pair} 的被积量，故 $\int\dd\Omega_V=4\pi$。以 $\bm V$ 为极轴时，初态的另一个方位角 $\phi_q$ 遍历 $[0,2\pi)$。由式 \eqref{m:prob}，非零贡献要求 $B>A-b^2\ge A-h=\Delta$。结合式 \eqref{m:inangles} 得到初态开角长度 $2\Delta/B$，而 $f_1 f_2=F_0^2e^{-\Delta/s^2}$。把初、末两种不同的角权与相对速度一同保留，
+\begin{align}
+ {\cal C}_r(<b)
+ &=\tfrac12\,8(4\pi)(2\pi)\sig F_0^2
+ \int_{\cal D}\dd V\dd q\, V^2 q^2(2q)
+ \frac{2\Delta}{B}\frac{B-A+b^2}{B}e^{-\Delta/s^2}\nonumber\\
+ &=32\pi^2\sig F_0^2\int_{\cal D}\dd V\dd q\,q\Delta
+                  [b^2-(V-q)^2]e^{-\Delta/s^2}.
+ \label{m:double}
+\end{align}
+第二行使用 $B^2=4V^2q^2$。积分域是第一象限中 $V^2+q^2\ge h$ 与带 $|V-q|<b$ 的交集。两入射速度的逃逸阈值一直是 $\sqrt h$。
+\subsection{将两维径向积分解耦}
+令 $x=V-q$、$z=V+q$，则 $V=(z+x)/2,\ q=(z-x)/2$。$(V,q)$ 对 $(x,z)$ 的行列式绝对值为 $1/2$。第一象限要求 $z\ge|x|$，能量条件要求 $z^2\ge2h-x^2$。由于 $|x|\le b\le\sqrt h$，后者已经保证前者。式 \eqref{m:double} 单独的积分部分可写成
+\begin{equation}
+ I=\tfrac14\int_{-b}^{b}(b^2-x^2)\dd x
+ \int_{\sqrt{2h-x^2}}^\infty(z-x)
+ \left[(z^2+x^2)/2-h\right] e^{-[(z^2+x^2)/2-h]/s^2}\dd z .
+ \label{m:rad}
+\end{equation}
+含 $-x$ 的项关于 $x$ 为奇，因其余因子及内积分下限只依赖 $x^2$，这一项积分为零。这个消去只在保留完整有向区间 $[-b,b]$ 时成立。
+
+\nextp
+\subsection{绝对系数与束缚球内部的速度壳}
+在式 \eqref{m:rad} 中固定 $x$，以 $\Delta=(z^2+x^2)/2-h$ 换元，$z\dd z=\dd\Delta$，下限恰为 $0$。置 $u=\Delta/s^2$，得到
+\begin{align}
+ \int_0^\infty \Delta e^{-\Delta/s^2}\dd\Delta
+ &=s^4\left([-ue^{-u}]_0^\infty+\int_0^\infty e^{-u}\dd u\right)=s^4,\nonumber\\
+ I&=\tfrac14[b^2x-x^3/3]_{-b}^{b}\,s^4=b^3s^4/3,\nonumber\\
+ {\cal C}_r(<b)&=\frac{32\pi^2}{3}\sig\frac{n_\infty^2}{(2\pi s^2)^3}b^3s^4
+ =\boxed{\frac{4}{3\pi}\frac{n_\infty^2\sig}{s^2}b^3}.
+ \label{m:cumb}
+\end{align}
+令 $b=\ve$ 得到有源位置的 $\Cz(r)={4n_\infty^2\sig\ve^3}/(3\pi s^2)$。一般半径的出生源为 $\mathcal C_{\rm cap}(r)=W(r)\Cz(r)$。它量纲为 $1/(\ell^3\tau)$，当 $n_\infty$ 或 $\ve$ 趋于零时消失。所有阈值的式 \eqref{m:cumb} 还给出在速度球壳 $[v,v+\dd v]$ 内的产生率。旋转对称使得壳内每个方向等权，因此
+\begin{equation}
+ \frac{1}{4\pi v^2}\frac{\dd{\cal C}_r(<v)}{\dd v}
+  =\frac{1}{4\pi v^2}\frac4\pi\frac{n_\infty^2\sig}{s^2}v^2
+  =Q_0,\quad Q_0=\frac{n_\infty^2\sig}{\pi^2s^2},\qquad
+ Q_b=Q_0 W(r)\one_{\eps<0}.
+ \label{m:q0}
+\end{equation}
+$Q_b\dd^3r\,\dd^3v\,\dd t$ 给出新生数。$v=0$ 由连续延拓定义。积分速度球返回 $\Cz=(4\pi/3)Q_0\ve^3$。这一推理用到了每个 $b$ 的产生率，仅测总率不足以固定六维源的形状。
+\fig{02_birth}{.9}{fig:birth}{太阳质量中心的局部数产生率与每单位出生半径的产生率。后者为 $4\pi r^2\mathcal C_{\rm cap}$，换成每 AU 时乘以 $1\,{\rm AU}$ 的厘米数。两种外界内重合的部分对应同一物理背景。}
+\par
+在源区内，每单位体积产生数正比于 $r^{-3/2}$，每单位径向长度产生数正比于 $r^{1/2}$。将后者在 $[R,L]$ 积分含 $\int r^{1/2}\dd r=2r^{3/2}/3$，得到
+\begin{equation}
+ \dot N_{\rm all}=\frac{32\pi^2}{9}Q_0(2\mu)^{3/2}(L^{3/2}-R^{3/2}) .
+ \label{m:total}
+\end{equation}
+这个总量的独立轨道与密度检验见第 \ref{s:validation} 节。
+
+\nextp
+\subsection{独立地固定一个末态速度}
+现不使用式 \eqref{m:cumb}。固定 $\bm v$ 且 $v<\ve$，设另一末态为 $\bm w$。碰撞前、后的半相对速度大小相同。由式 \eqref{m:jac8}，对入射轴和出射轴的联合积分含 $8\dd^3V\,q^2\dd q\,\dd\Omega_{\rm in}\dd\Omega_{\rm out}/(4\pi)$，交换两轴保持测度和相对通量不变。两末态标签均可能是指定的束缚粒子，这里的标签和抵消无序对的 $1/2$。此时
+\begin{align}
+ \Delta&=(v^2+w^2)/2-h,\quad B=|\bm v+\bm w|\,|\bm v-\bm w|/2,\nonumber\\
+ \Delta\ge0&\ \Longleftrightarrow\ w\ge w_0=\sqrt{2h-v^2}>v .
+ \label{m:reverse}
+\end{align}
+既有一个速度低于阈值，故该末态构型有 $\Delta<B$。反演的入射轴必须满足式 \eqref{m:inangles}，归一化后允许分数为 $\Delta/B$。乘 $|\bm v-\bm w|$ 消去 $B$ 的一因子。于是末态每单位速度体积的增益为
+\begin{align}
+ Q_{\rm gain}(\bm v)&=2\sig F_0^2\int_{w_0}^\infty w^2\dd w\,\Delta e^{-\Delta/s^2}
+       \int\frac{\dd\Omega_w}{|\bm v+\bm w|},\nonumber\\
+ \int\frac{\dd\Omega_w}{|\bm v+\bm w|}
+ &=2\pi\!\int_{-1}^{1}\!\frac{\dd c}{\sqrt{w^2+v^2+2wv c}}
+ =\frac{2\pi}{wv}\big[(w+v)-|w-v|\big]=4\pi/w,\nonumber\\
+ Q_{\rm gain}(\bm v)&=8\pi\sig F_0^2\int_{w_0}^\infty w\,\dd w\,\Delta e^{-\Delta/s^2}
+ =8\pi\sig F_0^2s^4=Q_0 .
+ \label{m:inverse}
+\end{align}
+最后一步使用 $\dd\Delta=w\dd w$。下限随 $v$ 变化，恰使新下限恒为零。若改变入射截断或截面的速度依赖，式 \eqref{m:inverse} 的消去不再自动成立。图 \ref{fig:gain} 的数值检验分别从原始碰撞和入射速率求积出发。
+\fig{gain_tests}{.91}{fig:gain}{速度微分源的两项检验。左为不相交的束缚速度壳，对每次原始两体碰撞显式抽取出射方向，误差棒为独立打乱样本均值的一个标准误差。右为保留原始入射阈值的开角及速率积分，线标给出不同的出射阈值。}

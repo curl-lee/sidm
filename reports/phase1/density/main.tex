@@ -1,0 +1,48 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[a4paper,left=20.5mm,right=20.5mm,top=19mm,bottom=20mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption,fancyhdr}
+\definecolor{ink}{HTML}{153D50}\definecolor{soft}{HTML}{546971}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={球对称引力势中自相互作用暗物质的两体散射俘获与束缚暗物质晕的形成},pdfsubject={有限年龄特征线、径向密度增长与累计质量},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{soft}自相互作用暗物质的散射俘获与径向密度}\fancyhead[R]{\small\color{soft}微观碰撞与轨道输运}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\large\bfseries\color{ink}\raggedright,beforeskip=9pt,afterskip=5pt},subsection={format=\normalsize\bfseries\color{ink}\raggedright,beforeskip=6pt,afterskip=3pt}}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad,justification=justified,singlelinecheck=false}
+\setlength{\parskip}{2pt}\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\eps}{\varepsilon}\newcommand{\sig}{\sigma_{\chi\chi}}
+\newcommand{\Tr}{T_r}\newcommand{\Gam}{\overline{\Gamma}}\newcommand{\Gid}{\Gamma_*}
+\newcommand{\F}{F_{\rm src}}\newcommand{\ve}{v_{\rm esc}}\newcommand{\Czero}{\mathcal C_0}
+\newcommand{\J}{J_r}\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\pic}[4]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#3\linewidth]{../../../figures/phase1/density/#1.pdf}\par
+\captionof{figure}{#4}\label{#2}\end{minipage}\par\smallskip}
+\newcommand{\partpage}{\clearpage}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\zihao{2}\bfseries\color{ink}球对称引力势中自相互作用暗物质的\\[3pt]两体散射俘获与束缚暗物质晕的形成\par}
+\vspace{6pt}
+{\large\itshape Gravitational Capture of Self-Interacting Dark Matter Through\\
+Two-Body Scattering and the Formation of Bound Dark Matter Halos\par}
+\end{center}
+\vspace{4pt}
+\noindent{\bfseries\color{ink}摘\quad 要}\quad
+两个未束缚的等质量粒子在中心引力势中弹性碰撞，可以把其中一个送入负能量轨道。本文计算这些粒子在给定半径上的瞬时数密度增长率。对各向同性麦克斯韦背景和常数截面，碰撞在局部束缚速度球内产生均匀的六维源。通过含源 Boltzmann 方程的特征线解，我们把观测位置的增长率写成沿轨道回溯一个系统年龄的源项积分，并由径向通量联系到散射发生处。独立地，将能量—角动量注入谱按停留时间投影，得到相位平均的密度。均匀源覆盖完整速度球的全部轨道时，两者严格相等，给出 $n_b\propto tr^{-3/2}$。有限球壳 $R\le r\le L$ 则产生不同结构。无远心点截断时，相位平均增长率在 $r\gg L$ 按 $r^{-4}$ 衰减，在 $r\ll R$ 的点质量延拓中按 $r^{-1/2}$ 变化。有限年龄又引入一个可由飞行时间严格限定的外缘。对 $R/L=0.02$，在外边界圆轨道周期的十分之一时，仅有 $12.47\%$ 的累计粒子已到达源区外，相位平均值为 $46.24\%$。空间密度、轨道注入和局部产生三种积分给出一致的总质量增长率。
+\par\smallskip\noindent{\bfseries\color{ink}Abstract}\quad
+We derive the instantaneous radial density growth of particles captured by elastic scattering of two initially unbound particles in a fixed Kepler potential. The collision operator populates the local bound velocity sphere uniformly. Hamiltonian characteristics retain the finite time of flight, whereas projecting the injection spectrum with the residence probability gives the exact orbital average. A full uniform source yields $n_b\propto t r^{-3/2}$. A finite scattering shell instead produces an orbit-averaged $r^{-4}$ outer profile and a finite-age front. Independent velocity, orbit and spatial integrations recover the same total injection. We compute finite-age number densities and enclosed masses for solar-mass and $10^4M_\odot$ centers.
+\par\medskip\noindent{\small\textbf{关键词}\quad 自相互作用暗物质\quad 引力俘获\quad 无碰撞输运\quad 轨道平均\quad 径向密度}
+\section{引言}\label{sec:intro}
+在源区外的球壳中，局部俘获率可以严格为零。该球壳从什么时候开始积累粒子、此后能积累多少，取决于新生粒子能否沿椭圆轨道抵达。这个问题把碰撞增益、轨道注入率和观测位置的空间密度联系起来。
+SIDM 的背景和碰撞建模见文献 \cite{Adhikari2025,Zier2026}。太阳中已束缚靶粒子的自俘获与驱逐见文献 \cite{Zentner2009,Gaidau2019}。超轻玻色子波态俘获由文献 \cite{Budker2023} 研究。与本文最接近的是 Ebadi 与 Tanin 对初始空的束缚相空间所作的自由—自由碰撞增益估计（附录 D）\cite{Ebadi2026}。下文从同一经典碰撞通道独立求出精确归一化，继而推导有限球壳和有限年龄下的空间分布。轨道及无碰撞动力学使用文献 \cite{BT2008,Bovy2026} 的标准 Hamilton 描述。
+\input{collision_orbit}
+\input{density}
+\input{results}
+\input{appendices}
+\end{document}

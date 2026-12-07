@@ -1,0 +1,133 @@
+\partpage
+\section{物理模型与两体散射}\label{sec:model}
+设 $\mu=GM$，比能量 $\eps=v^2/2-\mu/r$，比角动量 $j=|\bm r\times\bm v|$。我们采用中心模型 B，所有轨道均在 $\Phi=-\mu/r$ 中延拓。半径 $R$ 与 $L=R_{\max}$ 规定散射窗口 $W(r)=\Ind_{R\le r\le L}$。近心点小于 $R$ 的粒子可以再出现在外部，均计入所注入的轨道。恰好 $j=0$ 且撞到数学奇点的状态是零测集。对真实透明恒星，可另外设均匀密度球内部势 $\Phi=-\mu(3-r^2/R^2)/(2R)$ 与外势光滑匹配，此时穿星段的速度、转折点和周期需重算。
+\subsection{引力聚焦与局部分布}
+远处背景均匀、无流、定常，一维速度弥散为 $s$，$n_\infty=\rho_\infty/m_\chi$。令 $F_0=n_\infty/(2\pi s^2)^{3/2}$，则 $f_\infty(\bm u)=F_0 e^{-u^2/(2s^2)}$ 且 $\int f_\infty\dd^3u=n_\infty$。能量守恒给出 $\ve^2=2\mu/r$、$w^2=u^2+\ve^2$。透明、球对称且无吸收的背景在入射与出射两支上都有粒子。Liouville 定理给出
+\begin{equation}
+ f_u(r,\bm w)=F_0 e^{-(w^2-\ve^2)/(2s^2)}\Ind_{w\ge\ve},\quad
+ \frac{n_u(r)}{n_\infty}= e^{\alpha^2}\operatorname{erfc}(\alpha)+\frac{2\alpha}{\sqrt{\pi}},
+ \quad \alpha=\frac{\ve}{\sqrt{2}s}.
+ \label{eq:focus}
+\end{equation}
+最后一式由 $4\pi\int_{\ve}^{\infty}w^2 f_u\dd w$ 得到，在无穷远趋于 1。窗口仅限制碰撞地点。忽略源对背景的耗减、束缚后再次散射、蒸发、湮灭、重子散射、自引力、热传导及外部摄动。
+\subsection{能量重新分配}
+在一次局部碰撞期间忽略引力冲量。令 $\bm V=(\bm v_1+\bm v_2)/2$、$\bm q=(\bm v_1-\bm v_2)/2$。动量守恒固定 $\bm V$，弹性能量守恒固定 $q$。等质量出射速度为 $\bm V\pm q\hat{\bm n}$。各向同性微分截面 $\dd\sigma/\dd\Omega=\sig/(4\pi)$ 使 $\xi=\hat{\bm n}\cdot\hat{\bm V}$ 在 $[-1,1]$ 均匀。写 $h=\ve^2$、$\Delta=V^2+q^2-h$、$B=2Vq$，初态两者未束缚保证 $\Delta\ge0$。两个末态相对逃逸阈值的平方速差恰为 $\Delta\pm B\xi$。严格俘获要求 $B|\xi|>\Delta$，故
+\begin{equation}
+ P_{\rm cap}=[1-\Delta/B]_+\quad(B>0),\qquad P_{\rm cap}=0\quad(B=0).
+ \label{eq:pcap}
+\end{equation}
+两末态的比能量之和等于非负的初态和，每个成功事件恰产生一个束缚粒子。
+\pic{01_capture}{fig:collision}{.91}{实际 Kepler 轨迹与碰撞点的速度构造。以 $r_0$ 和 $\sqrt{\mu/r_0}$ 为单位，两入射比能量为 $0.36,0.36$，两出射比能量为 $-0.84,1.56$。左图中心质量在原点，右图逃逸圆内的末态沿绿色椭圆返回。}
+
+\partpage
+\section{局部俘获率与六维源项}\label{sec:gain}
+单位体积产生率从无序入射对计数得到。相对速度为 $2q$，配对因子 $1/2$ 避免交换入射标签后的重复计数。忽略窗口时的局部结果记为 $\Czero$，
+\begin{equation}
+ \Czero(r)=\tfrac12\int\dd^3v_1\dd^3v_2\, f_u(r,\bm v_1)f_u(r,\bm v_2)
+           \sig|\bm v_1-\bm v_2|P_{\rm cap}.
+ \label{eq:incoming}
+\end{equation}
+为同时确定末态速度方向及其幅值，固定一个束缚末态 $\bm v$，对另一个末态 $\bm w$ 积分。弹性碰撞的速度空间体积元及相对速率在反演下不变。两个末态标签中任一个均可被俘获，因子 2 消去式 \eqref{eq:incoming} 中的 $1/2$。记
+\[
+ \Delta=(v^2+w^2)/2-h,\qquad
+ B=|\bm v+\bm w|\,|\bm v-\bm w|/2.
+\]
+能量可行性要求 $\Delta\ge0$，即 $w\ge w_0=\sqrt{2h-v^2}>v$。对已固定的末态有 $\Delta<B$（零测退化点除外）。反演的入射轴必须同时使两速度高于逃逸速度，即 $|\xi_{\rm in}|\le\Delta/B$，故允许立体角分数为 $\Delta/B$。两初态分布之积为 $F_0^2 e^{-\Delta/s^2}$。将该分数与通量 $|\bm v-\bm w|$ 相乘，束缚速度球内的增益为
+\begin{align}
+ Q_{\rm gain}(r,\bm v)
+ &=2\sig F_0^2\!\int_{w_0}^{\infty}\!w^2\dd w\,\Delta e^{-\Delta/s^2}
+             \int\frac{\dd\Omega_w}{|\bm v+\bm w|}
+  =8\pi\sig F_0^2\!\int_0^\infty\!\Delta e^{-\Delta/s^2}\dd\Delta \nonumber\\
+ &=8\pi\sig F_0^2s^4=\boxed{Q_0=\frac{n_\infty^2\sig}{\pi^2s^2}} .
+ \label{eq:q}
+\end{align}
+此处角积分为 $4\pi/w$，且 $\dd\Delta=w\dd w$。因此 $Q_b=Q_0 W(r)\Ind_{\eps<0}$，其中 $Q_b\dd^3r\dd^3v\dd t$ 计新生粒子数。积分全部束缚末态直接给出
+\begin{equation}
+ \boxed{\Czero(r)=\tfrac{4\pi}{3}Q_0\ve^3
+      =\frac{4}{3\pi}n_\infty^2\sig\,\frac{\ve^3}{s^2}},\qquad
+ \mathcal C_{\rm cap}=W\Czero,\qquad \mathcal S_{\rm cap}=m_\chi\mathcal C_{\rm cap}.
+ \label{eq:cap}
+\end{equation}
+图 \ref{fig:birth} 中局部源随半径下降，球壳体积却使每一单位径向宽度的贡献向外增大。式 \eqref{eq:incoming} 的独立数值检验见附录 \ref{ap:methods}。
+\pic{02_birth}{fig:birth}{.91}{太阳质量例的局部数产生率与每 AU 球壳产生率。取表 \ref{tab:physical} 的背景。两种源区在 $R_\odot$ 至 $1$ AU 内重合，在各自窗口以外产生率为零。纵轴分别按体积和径向宽度归一化。}
+
+\partpage
+\section{从局部末态到轨道注入谱}\label{sec:spectrum}
+\subsection{轨道元素与可达区域}
+束缚能量记 $E=-\eps>0$。局部速度分解为 $v_r,v_\perp=j/r$，能量方程给出
+\begin{align}
+ v_r^2&=2(\eps+\mu/r)-j^2/r^2
+       =\frac{\mu}{a}\frac{(r-r_p)(r_a-r)}{r^2}, \label{eq:vr}\\
+ a&=\frac{\mu}{2E},\quad e^2=1-\frac{2Ej^2}{\mu^2},\quad
+ r_{p,a}=a(1\mp e),\quad j_c(E)=\frac{\mu}{\sqrt{2E}} . \label{eq:elements}
+\end{align}
+前者乘 $r^2$ 后的二次方程两根即近、远心点。固定 $E$ 时，$j=j_c$ 为半径 $a$ 的圆轨道，降低 $j$ 使近心点向内、远心点向外。固定偏心率时，弱束缚轨道的两个转折点均随 $E^{-1}$ 外移。在出生半径 $b$，可达 $0<E<\mu/b,\ 0\le j\le j_b(E)=\sqrt{2b(\mu-Eb)}$。图 \ref{fig:orbits} 同时显示全局圆轨道边界和两条局部转折曲线。
+\subsection{不变量测度与注入}
+位置球壳的角度积分为 $4\pi r^2\dd r$。在局部速度柱坐标中，$\dd^3v=2\pi v_\perp\dd v_\perp\dd v_r$，固定 $r$ 时 $v_\perp\dd v_\perp=j\dd j/r^2$，每个径向分支有 $|\dd v_r|=\dd\eps/|v_r|$。两个符号贡献相同相空间测度。故用两个 $\delta$ 函数固定 $\eps,j$ 后，
+\begin{align}
+ g(\eps,j)&=\int\dd^3r\dd^3v\;\delta(\eps-\mathcal H)\delta(j-|\bm r\times\bm v|)
+    =16\pi^2j\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}
+    =\boxed{8\pi^2j\Tr}, \label{eq:g}\\
+ S(\eps,j)&\equiv\frac{\dd^2\dot N_b}{\dd\eps\,\dd j}
+ =16\pi^2Q_0j\!\int_{\max(R,r_p)}^{\min(L,r_a)}\!\frac{\dd b}{|v_r(b)|}
+ =16\frac{n_\infty^2\sig}{s^2}j\!\int_{\max(R,r_p)}^{\min(L,r_a)}\!\frac{\dd b}{|v_r(b)|}.
+ \label{eq:S}
+\end{align}
+空区间的注入为零。$g$ 包含整条轨道，$\mathcal H=v^2/2+\Phi$。若改用透明有限密度星体，仍须先求完整径向周期，再对外部源与实际可达区求交。$S$ 对单位时间、单位比能量及单位比角动量计数，其值随采用的轨道坐标而变。
+\pic{03_orbits}{fig:orbits}{.92}{轨道区域与注入谱，$R/L=0.02$。左图阴影为全部束缚轨道，转折曲线以下的轨道可达相应半径。右图按 $\dd E\,\dd j$ 着色，使用 $S/(Q_0L^2)$（$\dd E=|\dd\eps|$）。白区没有注入或超出允许域。}
+
+\partpage
+\section{轨道停留时间、源区占比与平均占据}\label{sec:res}
+\subsection{一条椭圆如何贡献给球壳}
+取偏近点角 $\psi$，近心点为 $\psi=0$，远心点为 $\psi=\pi$。将 $r=a(1-e\cos\psi)$ 代入式 \eqref{eq:vr}，在向外支有
+\begin{equation}
+ \frac{\dd r}{|v_r|}=\frac{1-e\cos\psi}{\Omega}\dd\psi,\quad
+ \Omega=\sqrt{\mu/a^3},\quad \theta=\psi-e\sin\psi,\quad
+ \Tr=2\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}=\frac{2\pi}{\Omega}
+     =\frac{2\pi\mu}{(2E)^{3/2}} .
+ \label{eq:period}
+\end{equation}
+均匀时间对应均匀平近点角 $\theta$。在一周期中，向外、向内各一次穿过 $[r,r+\dd r]$。在 $r_p<r<r_a$，单粒子的径向概率密度和球壳平均的体积概率密度分别为
+\begin{align}
+ p_r(r\mid\eps,j)&=\frac{2}{\Tr |v_r|}
+ =\frac{r}{\pi a\sqrt{(r-r_p)(r_a-r)}},
+ \label{eq:pr}\\
+ p_V(r\mid\eps,j)&=\frac{p_r}{4\pi r^2}
+   =\frac{1}{2\pi r^2\Tr |v_r|}. \label{eq:pv}
+\end{align}
+在转折点区间之外两者均为零。球壳内的概率是 $p_r\dd r=p_V\,4\pi r^2\dd r$。它们的量纲分别为长度的 $-1$ 和 $-3$ 次方。单条定向椭圆局限于其轨道平面。由于输入是球对称的，各轨道取向均匀，式 \eqref{eq:pv} 也是系综的真实体积概率。对定向单轨道，它只给出球壳平均。
+\subsection{转折点与归一化}
+在 $r_p<b<r_a$ 设 $\psi_b=\arccos[(1-b/a)/e]$，则
+\begin{equation}
+ P_{<b}=\int_{r_p}^{b}p_r(r)\dd r=\frac{\psi_b-e\sin\psi_b}{\pi}.
+ \quad P_{<b}=0\ (b\le r_p),\quad P_{<b}=1\ (b\ge r_a).
+ \label{eq:cdf}
+\end{equation}
+这验证了式 \eqref{eq:pr} 的归一化。两转折点的 $|v_r|\to0$ 造成可积的平方根峰。在等小径向宽度 $\delta r$ 内，远心端和近心端概率之比趋于 $r_a/r_p$（$0<e<1$），两者本身均正比于 $\sqrt{\delta r}$。圆轨道取 $p_r=\delta(r-a)$。径向极限取 $j\to0^+$。数值采用偏近点角或区间概率，避免直接在峰顶求值。
+\pic{04_residence}{fig:res}{.93}{三个相同半长轴的椭圆及其归一化径向停留概率。实线或虚线为式 \eqref{eq:pr}，点为独立积分牛顿方程、等时间采样后得到的球壳平均。点位于各箱中心，端点箱的平均与中心点函数值可以不同。}
+
+\partpage
+\subsection{每个轨道族获得多少粒子}
+源区内的双程停留时间除以周期给出
+\begin{equation}
+ \F(\eps,j)=P_{<L}-P_{<R}
+ =\frac{2}{\Tr}\int_{\max(R,r_p)}^{\min(L,r_a)}\frac{\dd b}{|v_r(b)|},
+ \qquad S=Q_0g\F . \label{eq:F}
+\end{equation}
+在主公式中对空交集取零。因 $P_{<b}$ 单调且取值于 $[0,1]$，故 $0\le\F\le1$。圆轨道直接取 $\F=W(a)$，边界上的约定不影响连续系综。如果整个椭圆位于窗口内，$\F=1$。轨道仅在近心点附近穿过源区，则周期的大部分时间不产生新的同轨道族粒子。图 \ref{fig:duty} 给出 $\F$ 在全部不变量空间及固定偏心率截面上的变化。
+\pic{05_duty}{fig:duty}{.93}{源区时间占比与轨道平均占据。取 $R/L=0.02$。左图白色是超出圆轨道界的区域，深色包含有轨道却无源的区域。右图以 $a/L$ 为横轴，圆轨道仅在源区范围内被注入。}
+令 $\dd^2N_b/\dd\eps\dd j=g\,\overline f_b$，上划线表示对径向相位及取向的相空间平均。初始为空、每个不变量族无损失且 $S$ 定常，于是
+\begin{equation}
+ \frac{\dd^2N_b}{\dd\eps\,\dd j}=tS,\qquad
+ \boxed{\overline f_b(\eps,j,t)=t\,S/g=Q_0 t\F}.
+ \label{eq:fbar}
+\end{equation}
+$n_b$ 是单位体积的数密度，$\overline f_b$ 是单位六维相空间体积的数密度。式 \eqref{eq:fbar} 中除以 $g$ 至关重要。近圆轨道的传播与近径向轨道的传播可相差很大，即便它们具有相同周期。$j=0$ 对应零测度，此处采用连续极限。
+\subsection{出生半径给定时的不变量分布}
+在 $b$ 处，给定已经成功俘获的粒子，其末态均匀分布于局部束缚速度球。定义 $x=\eps/(\mu/b)$、$y=j/(b\ve)$。由同一速度 Jacobian，在 $-1<x<0$、$0<y<\sqrt{1+x}$ 有
+\begin{equation}
+ p(x,y\mid b)=\frac{3y}{2\sqrt{1+x-y^2}},\quad
+ \int_0^{\sqrt{1+x}}\!p(x,y\mid b)\dd y=\tfrac32\sqrt{1+x}.
+ \label{eq:localpdf}
+\end{equation}
+右式再对 $x$ 积分为 1。按各出生壳的 $4\pi b^2\mathcal C_{\rm cap}(b)\dd b$ 叠加，恢复全局谱 \eqref{eq:S}。这个条件分布允许直接抽样出生时的轨道，但仍需给粒子指定出生相位与向内、向外的径向分支。

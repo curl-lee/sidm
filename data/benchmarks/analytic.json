@@ -1,0 +1,13 @@
+{
+  "units": "n_infty=s=sigma_chi=GM=1; waterbag uses n_b=sigma_chi=v_escape=1",
+  "source": 0.10132118364233778,
+  "critical_x": 1,
+  "full_source_slope": -1.5,
+  "shell_inner_mixed_slope": -0.5,
+  "shell_outer_mixed_slope": -4,
+  "relative_speed": 1.0285714285714285,
+  "pair_rate": 0.5142857142857142,
+  "evaporation_rate": 0.17142857142857143,
+  "event_probability": 0.3333333333333333,
+  "escaped_specific_energy": 0.1111111111111111
+}

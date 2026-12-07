@@ -1,0 +1,110 @@
+\partpage
+\section{数值交叉检验与结论}\label{sec:checks}
+在观测点积分速度球与在出生点叠加轨道停留概率，能完全独立地计算同一个 $\Gam$。第二种方法将共同的角动量积分解析消去，保留出生半径和能量两个数值积分，见附录 \ref{ap:kernel}。另用独立牛顿轨道积分检验停留时间，用式 \eqref{eq:forwardmass} 和局部反向传播检验有限年龄的守恒。图 \ref{fig:validation} 汇集四类比较。
+\pic{10_validation}{fig:validation}{.92}{理论与数值检验。左上用轨道谱积分和局部出生速度积分独立重建每单位束缚能的注入率。右上为停留时间累计概率与直接牛顿积分的最大绝对差。左下为两种局部密度算法的最大相对差，右下为空间密度积分相对同批粒子出生总率的误差。$H$ 为远心点上限。不同积分阶数与误差定义见附录 \ref{ap:methods}。}
+在所检验的半径与三种远心点选择上，96 阶积分的两种局部算法间最大相对差为 $4.00\times10^{-7}$。用 32 阶积分从无截断空间密度重建的总数率，与从局部出生源直接得到的结果相差 $7.85\times10^{-10}$。有限年龄验证另行计算。例如在 $t=T_L$，反向特征线所得全空间累计数除以 $t\dot N_{\rm all}$ 为 $1.000075\pm0.000093$。
+\lead{结论}
+每次成功的两体俘获把粒子送入确定的负能量轨道。当地散射产生率给出出生地点的分布，而观测点的瞬时增长率由粒子经过一个给定飞行时间后的位置决定。对整个年龄分布积分给出实际 $n_b,\rho_b,M_b(<r)$。对每个轨道的相位积分则得到另一个明确的量 $\Gam$，它由注入谱与归一化停留概率共同决定。有限散射窗口向区外输送粒子，给出 $r^{-4}$ 的相位平均外尾以及依年龄推进的实际外缘。全局守恒贯穿早期传播和长期增长，给出了检验这两类径向密度计算的共同归一化。
+
+\partpage
+\appendix
+\section{碰撞角积分、态密度与累计质量的测度}\label{ap:gain}
+\subsection{反演碰撞的体积因子}
+以 $(\bm V,\bm q)$ 替代两粒子速度，线性变换有 $\dd^3v_1\dd^3v_2=8\,\dd^3V\,q^2\dd q\,\dd\Omega_{\rm in}$。在碰撞核中再乘 $\dd\Omega_{\rm out}/(4\pi)$。因弹性散射保持 $q$ 且角核为常数，交换入射与出射立体角后总测度不变。相对通量 $2q$ 也不变。固定一个末态 $\bm v$ 后，成功事件的另一个末态自动未束缚。式 \eqref{eq:q} 中的角积分可以写成
+\begin{equation}
+ 2\pi\int_{-1}^1\frac{\dd x}{\sqrt{w^2+v^2+2w v x}}
+ =\frac{2\pi}{wv}(w+v-|w-v|)=\frac{4\pi}{w}, \quad w>v .
+ \label{eq:ang}
+\end{equation}
+以 $\Delta$ 换元，剩余积分为 $s^4\int_0^\infty x e^{-x}\dd x=s^4$。$Q_0$ 的量纲为 $[{\rm length}]^{-6}[{\rm time}]^2$，乘以 $\dd^3r\,\dd^3v\,\dd t$ 即为无量纲粒子数。$\Czero$ 和 $\Gamma$ 均为单位体积单位时间的粒子数。
+\subsection{由作用量独立复核态密度}
+单位质量相空间 $d^3r\,d^3v$ 本身即为正则体积。采用球对称作用量 $J_r^{\rm(act)},\, j,\, j_z$，其中
+\begin{equation}
+ J_r^{\rm(act)}=\pi^{-1}\int_{r_p}^{r_a}|v_r|\,\dd r,\qquad
+ \frac{\partial J_r^{\rm(act)}}{\partial\eps}\Big|_j
+   =\frac1\pi\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}=\frac{\Tr}{2\pi}.
+ \label{eq:action}
+\end{equation}
+端点处 $|v_r|=0$，求导时移动端点没有额外项。三个角变量各给出 $2\pi$。$j_z$ 遍历 $[-j,j]$。由正则测度 $(2\pi)^3(2j)\,\Tr/(2\pi)$ 恢复式 \eqref{eq:g}。等价地可在 $J_\theta=j-|j_z|$ 的正则坐标中分别处理 $j_z$ 的两个符号。作用量与角变量的约定见文献 \cite{BT2008,Sanders2016}。
+\subsection{独立轨道变量的总数积分}
+从 $|\dd\eps|=\mu\,\dd a/(2a^2)$ 和 $j\,|\dd j|=\mu a e\,\dd e$（固定 $a$）得
+\begin{equation}
+ S\,|\dd\eps\,\dd j|=8\pi^3 Q_0\mu^{3/2}a^{1/2}e\F\,\dd a\,\dd e
+ =8\pi^3 Q_0\mu^{3/2}a^{-1/2}(1-p/a)\F\,\dd a\,|\dd p|,\quad p=r_p .
+ \label{eq:ainj}
+\end{equation}
+对 $a>R/2$，取 $0<p<\min(a,L,2a-R)$ 并舍弃空区间。若 $H$ 有限，另取 $a\le H,\ p\ge2a-H$。全空间总数积分直接对式 \eqref{eq:ainj} 求和。求 \eqref{eq:mbar} 时再乘 $P_{<r}$，并可缩小上限至 $p<r$。独立地，在固定 $b$ 的末态速度球中用 $v\,|\dd v|=\dd E$，得到
+\begin{equation}
+ \frac{\dd\dot N}{\dd E}=16\pi^2Q_0\int_R^{\min(L,\mu/E)} b^2\sqrt{2(\mu/b-E)}\,\dd b.
+ \label{eq:Espec}
+\end{equation}
+与 $\int S(-E,j)\dd j$ 的直接积分比较，$E/(\mu/L)=0.008$ 至 $48$ 的 81 个点上，12、24、48 阶的最大相对差为 $7.55\times10^{-8},1.82\times10^{-10},1.14\times10^{-13}$。三种独立归一化见式 \eqref{eq:G} 和表 \ref{tab:conv}。
+
+\partpage
+\section{出生半径到观测半径的积分核与渐近展开}\label{ap:kernel}
+\subsection{解析消去共同的角动量}
+把式 \eqref{eq:S} 直接代入式 \eqref{eq:A}，交换 $b,E,j$ 的次序。写 $j_r^2=2r(\mu-Er)$，$j_b^2=2b(\mu-Eb)$，则 $|v_r(r)|=\sqrt{j_r^2-j^2}/r$。无远心点选择时
+\begin{align}
+ \Gam(r)&=\int_R^L K(r,b)\dd b,\quad
+ K(r,b)=8\pi Q_0\frac{b}{r}
+   \int_0^{\mu/\max(r,b)}\frac{\dd E}{\Tr(E)}\,{\cal L}(j_r^2,j_b^2),\label{eq:kernel}\\
+ {\cal L}(A,B)&=\int_{j_\ell}^{\sqrt{\min(A,B)}}\!
+  \frac{j\,\dd j}{\sqrt{(A-j^2)(B-j^2)}}
+ =\operatorname{arsinh}\sqrt{\frac{\min(A,B)-j_\ell^2}{|A-B|}} .\label{eq:asinh}
+\end{align}
+无截断时 $j_\ell=0$。式 \eqref{eq:asinh} 来自换元 $y=\sqrt{\min(A,B)-j^2}$。当 $r=b$ 或 $E=\mu/(r+b)$ 时出现对数奇性，应在积分中分段。具有相同轨道选择时，对称性给出 $r^2K(r,b)=b^2K(b,r)$。在 $b\to r$ 时，核的主项为 $-[3\Gid(r)/(5\pi r)]\ln(|r-b|/r)$，系数由 $4\pi Q_0\int_0^{\mu/r}\dd E/\Tr$ 得到。因此锐源区边界可以在增长率的径向导数中留下对数项，而增长率本身连续。
+\par 有截断时要求 $r,b<H$，取 $j_\ell^2=\max[0,2H(\mu-EH)]$，能量下限改成 $\max[\mu/(2H),\mu/(H+r),\mu/(H+b)]$。若下限超过上限，贡献为零。
+\subsection{远场与内区系数}
+取 $H=\infty$。在 $E\to0$ 下有
+\begin{equation}
+ I_0(j)=\int_{\max(R,j^2/(2\mu))}^{L}\frac{b\,\dd b}{\sqrt{2\mu b-j^2}},
+ \qquad 0\le j<\sqrt{2\mu L}.
+ \label{eq:I0}
+\end{equation}
+令 $A_r=\mu/r-j^2/(2r^2)$，式 \eqref{eq:Fden} 中 $\F$ 的首项为 $2I_0/\Tr$。先做能量积分，再交换 $j,b$ 次序，
+\begin{align}
+ \int_0^{A_r}\frac{(2E)^{3/2}\dd E}{\sqrt{2(A_r-E)}}&=\tfrac{3\pi}{4}A_r^2,\qquad
+ \int j I_0(j)\dd j=\int_R^L b\sqrt{2\mu b}\dd b
+ =\tfrac25\sqrt{2\mu}(L^{5/2}-R^{5/2}).
+ \label{eq:outerint}
+\end{align}
+对有界 $j$，$A_r^2\sim\mu^2/r^2$。代回得到式 \eqref{eq:outer}。可先将 $b$ 固定、以 $j_b$ 归一化 $j$，再以 $A_r$ 归一化 $E$。端点的平方根奇性均可积。远场单出生壳核为 $K(r,b)\sim 3\pi Q_0\mu\sqrt{2\mu}\, b^{3/2}r^{-4}$。交换两半径并用互易式，得 $K(r,b)\sim 3\pi Q_0\mu\sqrt{2\mu}\,r^{-1/2}b^{-2}$（$r\ll b$）。在 $[R,L]$ 积分给出式 \eqref{eq:inner}。对于 $R\ll r\ll L$，以完整源为基准分别减去 $b<R$ 和 $b>L$ 的贡献，即得式 \eqref{eq:middle}。这一证明也解释了为何在 $R=0$ 或 $L=\infty$ 时要先重新检查尺度分离以及总量的收敛性。
+
+\partpage
+\section{数值积分、有限时间传播与精度}\label{ap:methods}
+\subsection{确定性积分}
+方法 V 在观测点取 $u=Er/\mu,\ c=|v_r|/v$，有 $\Gam/\Gid=(3/2)\int_0^1\sqrt{1-u}\,\dd u\int_0^1\F\chi_h\,\dd c$。在转折曲线 $j_b^2=j_r^2(1-c^2)$ 和源区、选择边界分段。方法 S 直接对式 \eqref{eq:kernel} 求积，不调用方法 V 的 $\F$ 或速度网格。每个有限分段用 $\sin^2$ 变换后的 Gauss--Legendre 积分。在式 \eqref{eq:ainj} 和全空间径向重建中分别以 $a/(a+L)$ 和 $r/(r+L)$ 紧化无穷端。弱束缚时用 $p=j^2/[\mu(1+e)]$，且
+\[
+ \psi_b=2\operatorname{atan2}\!\left(\sqrt{b-r_p},\sqrt{r_a-b}\right),\quad
+ \theta_b=(1-e)\psi_b+e(\psi_b-\sin\psi_b).
+\]
+第二项在小角度展开求值，另对 $b$ 超出椭圆的两端直接取累积概率 $0,1$。这可避免在 $e\to1$ 时做大数相减。$e=0$ 的分布取严格的圆轨道极限，不用软化长度。入射检验直接对式 \eqref{eq:incoming} 求积，采用 128 阶 Laguerre 径向积分。在 $\ve/s=0.4,1,3,8$ 的检验中，角阶数 $80,160,320$ 分别给出最大相对误差 $1.21\times10^{-5},1.28\times10^{-6},1.07\times10^{-7}$。
+\begin{center}\small
+\captionof{table}{两种密度算法和守恒积分的收敛。第一组 $\delta_\Gamma=\max|\Gamma_{\rm S}/\Gamma_{\rm V}-1|$，取正文三种 $H$ 和 $r/L=0.002,0.02,0.08,0.3,0.9,1,1.8,5,30$ 中选择后仍有粒子的点。第二组列出不同 $H$ 的 $|4\pi\int r^2\Gam\dd r/\dot N_h-1|$。}\label{tab:conv}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+密度积分阶数 & 12 & 24 & 48 & 96\\
+$\delta_\Gamma$ & $1.41\times10^{-3}$ & $9.63\times10^{-5}$ & $6.26\times10^{-6}$ & $4.00\times10^{-7}$\\\midrule
+总量积分阶数 & $H=\infty$ & $H=L$ & $H=2L$ & \\
+8  & $3.30\times10^{-6}$ & $9.65\times10^{-7}$ & $2.06\times10^{-6}$ & \\
+16 & $5.02\times10^{-8}$ & $4.95\times10^{-9}$ & $9.54\times10^{-9}$ & \\
+32 & $7.85\times10^{-10}$& $2.23\times10^{-11}$ & $3.84\times10^{-11}$ & \\\bottomrule
+\end{tabular}
+\end{center}
+独立的牛顿方程检验使用 DOP853，$e=0.25,0.65,0.9$，每条轨道设 30 个等径向宽度箱。等时间采样数为 $2048,8192,32768$ 时，最大累计概率绝对偏差分别为 $4.81\times10^{-4},1.21\times10^{-4},3.03\times10^{-5}$，所有概率和为 1。
+\subsection{正向注入与反向轨道传播}
+出生壳的概率正比于 $b^{1/2}\dd b$。速度球内取 $v/\ve=U_1^{1/3}$、$v_r/v=2U_2-1$，其中 $U_i$ 在 $[0,1]$ 均匀。正向由 $\theta=\theta_0+\Omega\tau$ 解 Kepler 方程，分别取 $\tau=t$ 和 $\tau=tU_3$，得到 $\Gamma$ 和 $n_b/t$ 的壳平均。用精确壳体积 $4\pi(r_2^3-r_1^3)/3$ 换算密度，首尾另设覆盖零和无穷远的统计箱。反向在观测球壳或半径采样，直接测 $W(\theta-\Omega t)$。$f_b/t$ 则用周期内两个允许相位区间与过去时间段的交叠长度计算。两条路径分别处理年龄积分与轨道的位置映射。
+
+\subsection{采样误差}
+正向传播每个模型采用八组独立打乱的 Sobol 点，每组 $2^{13},2^{15},2^{17}$ 的嵌套前缀。最高一级每个模型共 $1\,048\,576$ 个出生状态。表 \ref{tab:outside} 等处引用的抽样误差为八组均值的一个标准误差，不包含模型误差。局部物理点估计使用独立的八组 $2^{14}$ 点。基准系统在 $0.1T_L$，累计外部比例按三级前缀依次为 $0.12419,0.12472,0.12466$。最高级标准误差 $0.0000575$。最稀疏球壳可能采样不到粒子，只有由式 \eqref{eq:front} 或 $\chi_h$ 排除的范围才能判定为严格零。
+\partpage
+\subsection{有限年龄守恒的独立验证}
+正向直方图的总和为 1 是计数本身的性质。为单独检验守恒，我们在 $0<r<\min(H,r_f)$ 重新抽取观测相空间点，积分式 \eqref{eq:exact}，同时独立计算解析出生率。$H=\infty$、$t/T_L=0.1,1$ 时，累计数除以 $t\dot N_{\rm all}$ 分别为 $1.000008\pm0.000024$ 和 $1.000075\pm0.000093$。瞬时增长率全空间积分除以 $\dot N_{\rm all}$ 为 $1.000010\pm0.000167$ 和 $1.000337\pm0.000796$。在 $t=T_L,\ H=L,2L$，累计比值分别为 $0.999856\pm0.000138$ 和 $0.999976\pm0.000052$，分母均按式 \eqref{eq:phi} 筛选。通量另在 $r=L$ 对成对的 $\pm v_r$ 求差后积分，以消除占据中较大的偶分量。这一独立测量得到表 \ref{tab:outside} 的最后一列。另对 $1.995L<r<2.512L$、$t=T_L$ 的同龄占比加密，两种方向各用 16 组 $2^{18}$ 个点，正向给出 $0.036494\pm0.000024$，反向给出 $0.036467\pm0.000018$。
+\par
+物理换算取 $G=6.67430\times10^{-8}\,{\rm cm^3\,g^{-1}\,s^{-2}}$、
+$M_\odot=1.98847\times10^{33}$ g、$R_\odot=6.957\times10^{10}$ cm、
+$1\,{\rm AU}=1.495978707\times10^{13}$ cm、$1\,{\rm yr}=31557600$ s。曲线与表分别保留球壳平均和固定半径值。由于壳内密度可以迅速变化，比较积分法时采用相同的半径测度与轨道选择。
+\begingroup
+\small\setlength{\bibsep}{3pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup

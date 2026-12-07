@@ -1,0 +1,41 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[left=21mm,right=21mm,top=19mm,bottom=20mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,array,booktabs,graphicx,xcolor,caption,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{ink}{HTML}{183F52}\definecolor{slate}{HTML}{536770}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={球对称引力势中自相互作用暗物质的两体散射俘获与束缚暗物质密度分布},pdfsubject={微观俘获、轨道相位与有限年龄径向输运},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{slate}自相互作用暗物质的两体俘获与密度分布}\fancyhead[R]{\small\color{slate}碰撞动力学与轨道输运}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\large\bfseries\color{ink}\raggedright,beforeskip=8pt,afterskip=5pt},subsection={format=\normalsize\bfseries\color{ink}\raggedright,beforeskip=6pt,afterskip=3pt}}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=quad,singlelinecheck=false}
+\setlength{\parskip}{2pt}\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\numberwithin{equation}{section}\raggedbottom
+\newcommand{\dd}{\mathrm d}\newcommand{\eps}{\varepsilon}\newcommand{\sig}{\sigma_{\chi\chi}}
+\newcommand{\ve}{v_{\rm esc}}\newcommand{\Tr}{T_r}\newcommand{\F}{F_{\rm src}}
+\newcommand{\Gm}{\overline{\Gamma}}\newcommand{\Gi}{\Gamma_*}\newcommand{\Cz}{\mathcal C_0}
+\newcommand{\one}{\mathbf 1}\newcommand{\flow}{\varphi}\newcommand{\pd}{\partial}
+\newcommand{\nextp}{\clearpage}
+\newcommand{\fig}[4]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#2\linewidth]{../../../figures/phase1/derivation/#1.pdf}\par\captionof{figure}{#4}\label{#3}\end{minipage}\par\smallskip}
+\newcommand{\shead}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\quad}
+\begin{document}\thispagestyle{plain}
+\begin{center}
+{\zihao{2}\bfseries\color{ink}球对称引力势中自相互作用暗物质的\\[3pt]两体散射俘获与束缚暗物质密度分布\par}
+\vspace{6pt}
+{\large\itshape Two-Body Scattering Capture of Self-Interacting Dark Matter\\
+and the Density Distribution of Gravitationally Bound Particles\par}
+\end{center}
+\noindent{\bfseries\color{ink}摘\quad 要}\quad
+在固定点质量势中，两个未束缚的等质量粒子弹性碰撞可产生一个束缚粒子。本文求给定半径、给定年龄的数密度增长率。对各向同性麦克斯韦背景与常数截面，我们先在质心变量中积分整个入射域，再固定一个末态速度反演碰撞，分别核验总产生率和均匀六维源。对散射球壳 $R\le r\le L$，出生相位按轨道在源区中的时间取样。把该相位分布向前平移再投影到观测半径，得到一个逐轨道归一的有限年龄径向概率核。它与反向 Hamilton 特征线给出相同的瞬时密度增长率。对相位平均则恢复双程停留时间公式。完整均匀源给出 $n_b\propto t r^{-3/2}$。有限源球壳在无远心点筛选时给出相位平均的 $r^{-4}$ 外尾，实际晕在有限年龄有严格的飞行距离上界。本文由出生壳到观测壳的无量纲积分核求出局部对数斜率，并给出连续能量系综在固定半径去相位的条件。六维体积采样、原始碰撞后传播、径向通量以及三种同口径的全空间积分检验了归一化。
+\par\medskip\noindent{\bfseries\color{ink}Abstract}\quad
+We derive the instantaneous radial growth of a collisionless population produced by elastic scattering of two initially unbound particles. A center-of-mass integral gives the capture rate, and the reversed collision operator independently yields the source per outgoing velocity volume. For a finite scattering shell, the birth-phase distribution on each orbit is propagated before it is projected onto a radius. The resulting age-dependent residence kernel is equivalent to the backward characteristic solution. A uniform full-orbit source gives $n_b\propto t r^{-3/2}$; a finite shell gives an orbit-averaged $r^{-4}$ exterior and a finite-age flight front. We derive a local slope formula and test the spatial distribution against simulated collisions and Kepler propagation.
+\par\medskip\noindent{\small\bfseries 关键词}\quad {\small 自相互作用暗物质\quad 引力俘获\quad 碰撞积分\quad 轨道相位\quad 径向输运}
+\section{引言}
+在中心引力场中，粒子被俘获的半径、第一次越过某个球面的时间以及长期驻留的半径是三个可单独测量的量。本文从第一个量的碰撞统计出发，求后两个量所决定的空间密度。SIDM 的物理背景与经典成对碰撞实现见文献 \cite{Adhikari2025,Zier2026}。已有束缚靶粒子参与的太阳自俘获与驱逐见文献 \cite{Zentner2009,Gaidau2019}。超轻玻色子的波态形成机制见文献 \cite{Budker2023}。Ebadi 与 Tanin 已讨论两个自由粒子填充初始空束缚态的经典碰撞增益，其附录 D 给出量级估计 \cite{Ebadi2026}。本文独立计算这一通道在指定背景下的系数和随年龄变化的径向输运。中心势力学及相空间流采用文献 \cite{BT2008,Bovy2026} 的经典约定。
+\input{microscopic}
+\input{orbits}
+\input{transport}
+\input{profiles}
+\input{verification}
+\end{document}

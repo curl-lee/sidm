@@ -1,0 +1,35 @@
+{
+  "seed": 5172026,
+  "repeats": 12,
+  "pairs_per_repeat": 200000,
+  "joint_normalization": 1.0,
+  "px_normalization": 1.0000000000000002,
+  "py_normalization": 0.9999999999999982,
+  "mc_mean_x": -0.39989297388245176,
+  "mc_mean_x_se": 0.0002854458214329457,
+  "theory_mean_x": -0.4,
+  "joint_z_rms": 1.1203011489580696,
+  "joint_cells_compared": 119,
+  "joint_max_abs_z": 3.407736301239371,
+  "global_integral_48": 98.14545570384303,
+  "global_integral_96": 98.14527887117609,
+  "global_integral_192": 98.1452564053682,
+  "spatial_total": 98.14525334553912,
+  "global_relative_error": 3.117653668560649e-08,
+  "exact_apo_limit_ratio": 1.3725830020304777,
+  "finite_mc_mean": [
+    0.29486282859523666,
+    0.4042941353145573
+  ],
+  "finite_mc_se": [
+    0.0004277499465568635,
+    0.00046399072241576155
+  ],
+  "finite_analytic": [
+    0.29450202992475855,
+    0.40424025220128074
+  ],
+  "fiducial_total_g_s": 0.0020098582041780566,
+  "fiducial_total_Msun_Gyr": 3.18970370506819e-20,
+  "fiducial_S_1AU": 7.168170551567333e-44
+}

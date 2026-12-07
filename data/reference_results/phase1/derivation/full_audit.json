@@ -1,0 +1,67 @@
+{
+  "circle_closed_window": "passed",
+  "near_radial_max_relative_radius": 5.329070518200751e-15,
+  "accumulated_primitive_vs_piecewise_linear": 3.7241043582270095e-14,
+  "raw_local": {
+    "13": {
+      "max_relative": 0.2854133178491757,
+      "max_standard_errors": 3.307861166615108
+    },
+    "15": {
+      "max_relative": 0.06549048050467854,
+      "max_standard_errors": 4.1394115134157685
+    },
+    "17": {
+      "max_relative": 0.02991904379443011,
+      "max_standard_errors": 2.684063565553585
+    }
+  },
+  "dos_volume": {
+    "13": {
+      "max_relative": 0.036625929806878954,
+      "max_standard_errors": 1.9496169143695212
+    },
+    "15": {
+      "max_relative": 0.02625467785503921,
+      "max_standard_errors": 2.9473307435721523
+    },
+    "17": {
+      "max_relative": 0.007106182590044696,
+      "max_standard_errors": 2.449650059330882
+    }
+  },
+  "phase_kernel": {
+    "max_normalization_error": 0.0,
+    "max_absolute_bin_error": 1.5426959889097702e-05
+  },
+  "accumulated_kernel": {
+    "max_normalization_error": 2.220446049250313e-16,
+    "max_absolute_bin_error": 0.0005024772322376192
+  },
+  "incoming_max_relative_by_angular_order": {
+    "80": 1.21188967545649e-05,
+    "160": 1.2793231609631306e-06,
+    "320": 1.071693975784882e-07
+  },
+  "focusing_max_relative": 6.661338147750939e-16,
+  "slope_max_absolute_halfstep": 0.0005935653634416838,
+  "shell_cross_checks": {
+    "mean": {
+      "orbits vs collision": 3.454215598379487,
+      "local vs collision": 3.454215597635187
+    },
+    "cohort": {
+      "orbits vs local": 2.5338620274869594,
+      "orbits vs collision": 2.1331248894837285,
+      "local vs collision": 1.860947465869512
+    },
+    "acc": {
+      "orbits vs local": 1.8577802573990525,
+      "orbits vs collision": 1.5146743191805832,
+      "local vs collision": 1.6134009218156158
+    }
+  },
+  "outer_cutoff_3000L_ratio": 0.9997917156065009,
+  "orbit_RK4_e095_radius": 8.861528566911359e-07,
+  "residence_cdf_absolute": 3.031795526922676e-05
+}

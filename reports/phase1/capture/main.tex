@@ -1,0 +1,612 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption,subcaption,fancyhdr,placeins}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\hypersetup{pdftitle={球对称中心引力势中自相互作用暗物质的两体散射俘获及能量—角动量相空间分布},pdfauthor={}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small SIDM 双未束缚粒子散射俘获}\fancyhead[R]{\small 第一阶段理论研究}\fancyfoot[C]{\thepage}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\esc}{v_{\rm esc}}
+\newcommand{\sig}{\sigma_{\chi\chi}}
+\newcommand{\Ccap}{\mathcal C_{\rm cap}}
+\newcommand{\Scap}{\mathcal S_{\rm cap}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vinf}{n_\infty}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\fig}[4]{\begin{figure}[tbp]\centering\includegraphics[width=#3\linewidth]{../../../figures/phase1/capture/#1.pdf}\caption{#4}\label{#2}\end{figure}}
+\title{\bfseries 球对称中心引力势中自相互作用暗物质的\\两体散射俘获及能量—角动量相空间分布\\[0.8em]\large Two-Body Scattering Capture of Self-Interacting Dark Matter\\in a Spherically Symmetric Gravitational Potential:\\Capture Rates and Energy--Angular Momentum Distributions}
+\author{第一阶段理论研究报告}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+在固定牛顿中心势中，两个均来自无穷远的未束缚暗物质粒子可通过弹性散射交换轨道能量，产生一个束缚粒子和一个能量更高的逃逸粒子。本文采用透明中心引力源、各向同性定常麦克斯韦背景、等质量粒子以及与速率无关的各向同性总散射截面，独立建立该过程的一阶碰撞注入理论。由 Liouville 定理确定引力聚焦后的局部分布，经完整质心变量变换和角积分，得到单位体积俘获率
+$\Ccap=4\vinf^2\sig\esc^3/(3\pi s^2)$。更强的结果是，束缚速度球内的三维注入源恒为 $K=\vinf^2\sig/(\pi^2s^2)$。据此导出局部能量—角动量联合分布、全局轨道注入谱和有限区域总率。无限 Kepler 背景中的总率随外截断半径的 $3/2$ 次方增长；其根源是大体积与弱束缚轨道，而非真实天体的无限积累能力。对远心点受限的迷你晕，给出精确速度椭球选择；在中心半径可忽略时，其俘获率为充分能量限制结果的 $24-16\sqrt2$ 倍。入射速度独立数值积分、共 $1.44\times10^7$ 组显式碰撞及全局谱归一化检验支持解析结果。本模型描述初始注入及后续无碰撞输运，不预言长期热演化或平衡暗物质密度。
+\end{abstract}
+\noindent\textbf{关键词：}自相互作用暗物质；弹性散射；引力俘获；Boltzmann 方程；Kepler 轨道；相空间源项\par
+\vspace{0.6em}
+\noindent\textbf{Abstract.} We derive the classical capture source from elastic collisions between two initially unbound, equal-mass dark matter particles in a fixed Kepler potential. For an isotropic Maxwellian reservoir and a constant isotropic cross section, the source is uniform in the bound velocity ball. This yields closed expressions for local capture, energy--angular momentum injection, and finite-radius capture. An exact apocenter cut increases the small-inner-radius rate by a factor $24-16\sqrt2$ relative to a sufficient energy cut. Independent incoming-velocity quadrature and explicit collision Monte Carlo validate the results.
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}\linespread{1}\selectfont
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{引言与文献定位}
+自相互作用暗物质（Self-Interacting Dark Matter, SIDM）通过非引力碰撞输运能量和动量。微分截面的角结构决定不同碰撞的动力学作用，因此总截面、动量转移截面和黏滞截面并不普遍相同\cite{Adhikari2025,Zier2026}。高密度透镜子结构为研究 SIDM 的引力热过程提供动机\cite{Adhikari2025}，但本文不以透镜观测为本机制的证据，也不模拟子结构的引力热坍缩。
+
+本文研究的通道严格为
+\begin{equation}
+ u+u\longrightarrow b+u,\qquad \eps_{1,2}\ge0,\quad \min(\eps'_1,\eps'_2)<0.
+\end{equation}
+$u$ 和 $b$ 分别表示相对于同一个中心势未束缚和束缚的粒子。这里不需要预先存在的束缚靶粒子。Zentner\cite{Zentner2009}及 Gaidau 与 Shelton\cite{Gaidau2019}研究的自俘获含有已束缚靶，并需处理靶粒子驱逐；其率不能直接用于本问题。Budker 等\cite{Budker2023}确实讨论双连续态向一个束缚态的转化，但使用超轻玻色场、量子束缚态和玻色增强。Ebadi 与 Tanin\cite{Ebadi2026}研究强碰撞组分的流体热传导积累，其附录D还明确讨论了初始空束缚区被两个自由粒子碰撞填充，并以 Boltzmann 方程给出量级估计。这是本机制的直接经典背景；本文在明确麦克斯韦储库和常截面条件下计算精确系数及轨道分辨谱，不引入其后续详细平衡或流体增长率。
+
+外部引力势提供能量零点和束缚轨道集合。瞬时局部碰撞只重新分配两个粒子的动能，总机械能不减少；逃逸粒子携带被俘获粒子失去的能量。此处“俘获”是单粒子能量判定，不是暗物质粒子间形成微观束缚态。
+
+文献使用范围见附录\ref{app:literature}。下文的局部分布、俘获概率、速度积分及轨道注入谱均在本模型内独立推导；“独立推导”不意味着已证明在整个文献中具有首创性。
+
+\section{物理模型、截面与归一化}
+令 $\mu=GM$，中心质量固定且无反冲，外部势为
+\begin{equation}\Phi(r)=-\frac{\mu}{r},\quad \esc(r)=\sqrt{\frac{2\mu}{r}},\quad r\ge R.\label{eq:potential}\end{equation}
+散射源区域可另外限制为 $R\le r\le L$，其中 $L\equiv R_{\max}$。$R$ 仅是源积分下限，不自动排除近心点小于 $R$ 的轨道。需要全轨道 Kepler 公式时，将点质量势理想延拓到 $r>0$，中心视为透明；恰好 $j=0$ 的点质量碰撞轨道为零测度极限。真实恒星内部势、吸收和损失锥必须另行指定。
+
+无穷远分布采用\emph{数密度}归一化：
+\begin{equation}
+ f_\infty(\bm u)=\frac{\vinf}{(2\pi s^2)^{3/2}}e^{-u^2/(2s^2)},\qquad
+ \int f_\infty\dd^3u=\vinf=\frac{\rho_\infty}{m_\chi}.
+ \label{eq:maxwell}
+\end{equation}
+$s$ 为一个笛卡尔分量的速度弥散，三维均方根速率为 $\sqrt3s$。背景无整体漂移，角动量方向无偏好。采用
+\begin{equation}
+ \frac{\dd\sig}{\dd\Omega}=\frac{\sig}{4\pi},\qquad \int\dd\Omega\frac{\dd\sig}{\dd\Omega}=\sig.
+\end{equation}
+此处 $\sig$ 是\emph{每个无序粒子对的物理总碰撞截面}。在有标签的全 $4\pi$ 出射方向上抽样，两种标签代表的同一无序末态已由归一化约定处理，不再加一个末态 $1/2$。按文献\cite{Zier2026}的定义，各向同性时 $\sigma_T=\sig$、$\widetilde\sigma_T=\sig/2$、$\sigma_V=2\sig/3$，不能混用观测约束中的截面约定。
+
+局部分布按零阶无碰撞解求取，俘获源为其上的一阶 $O(\sig)$ 修正。忽略背景耗竭和碰撞反馈，要求在相关轨道通过时间上散射概率足够小；空的束缚区加上非零源不构成完整 Boltzmann 方程的严格定常解。忽略量子统计、湮灭、非弹性过程、普通物质散射、暗物质自引力和后续所有束缚粒子碰撞。经典局部碰撞还要求相互作用尺度小于势变化尺度，且研究区域满足非相对论条件。
+
+\fig{fig01_kinematics}{fig:kin}{1}{左：由牛顿方程数值积分得到的真实平面 Kepler 轨迹，单位取 $GM=r_0=1$；两个入射速度为 $(-1.6,0.4)$、$(-0.4,1.6)$，出射束缚与逃逸速度为 $(-0.4,0.4)$、$(-1.6,1.6)$。入射比能量均为 $0.36$，出射为 $-0.84$ 和 $1.56$。箭头标出时间方向。右：相应速度空间几何示意，圆是该平面内出射速度的允许截线，完整三维末态为球面。中心符号不表示真实恒星表面。}
+
+\section{引力聚焦与局部相空间分布}
+\subsection{能量守恒与 Liouville 映射}
+定常势中单位质量机械能为 $\eps=w^2/2+\Phi$。轨道从无穷远进入时 $\Phi(\infty)=0$，故
+\begin{equation}
+ \frac{w^2}{2}-\frac{\mu}{r}=\frac{u^2}{2}\ge0,
+ \qquad w^2=u^2+\esc^2,\qquad w\ge\esc.\label{eq:focus}
+\end{equation}
+式\eqref{eq:focus}与引力俘获文献中的速度关系一致\cite{Gaidau2019,Zentner2009}。无碰撞 Boltzmann 方程为
+\begin{equation}
+ \partial_t f+\bm w\cdot\nabla_{\bm r}f-\nabla\Phi\cdot\nabla_{\bm w}f=0,
+ \qquad \frac{\dd f}{\dd t}=0.\label{eq:liouville}
+\end{equation}
+该相空间平流方程也是文献\cite{Zier2026}式(1)令碰撞项为零后的形式。沿每条来自背景的轨道，Liouville 定理保存相空间密度而非一维速率概率，于是
+\begin{equation}
+ \boxed{f_u(r,\bm w)=F_0\exp\!\left[-\frac{w^2-\esc^2}{2s^2}\right]\Theta(w-\esc)},\qquad
+ F_0=\frac{\vinf}{(2\pi s^2)^{3/2}}.\label{eq:localf}
+\end{equation}
+在透明中心势和均匀各向同性背景下，所有可达未束缚轨道的入、出分支均占据，$f_u$ 只依赖能量，所以局部各向同性。吸收星体会删去离开星体的部分低角动量轨道，产生方向相关的损失锥；此时不能使用式\eqref{eq:localf}的完整球面角积分。中心相对背景运动也会破坏这一结论。
+
+三维分布 $f_u$ 的单位为 $T^3L^{-6}$，而局部一维数密度速率分布为
+\begin{equation}
+ g_r(w)=4\pi w^2 f_u(r,w),\quad \int_{\esc}^\infty g_r(w)\dd w=n(r),
+ \quad p_r(w)=g_r(w)/n(r).
+\end{equation}
+从 $w\dd w=u\dd u$ 得
+\begin{equation}
+ g_r(w)\dd w=4\pi F_0wu\,e^{-u^2/(2s^2)}\dd u
+ =\frac{w}{u}\,g_\infty(u)\dd u.\label{eq:measure}
+\end{equation}
+因此对无穷远麦克斯韦速率样本仅作 $w=\sqrt{u^2+\esc^2}$ 的逐点映射会漏掉 $w/u$ 测度权重；也不能直接将 $g_\infty(w)$ 当作 $g_r(w)$。
+
+\subsection{密度积分及渐近展开}
+记 $a=\esc/(\sqrt2s)$、$z=w/(\sqrt2s)$，上下限 $w:\esc\to\infty$ 对应 $z:a\to\infty$。则
+\begin{align}
+ \frac{n(r)}{\vinf}
+ &=\frac{4\pi e^{a^2}}{(2\pi s^2)^{3/2}}
+ \int_{\esc}^{\infty}w^2e^{-w^2/(2s^2)}\dd w\notag\\
+ &=\frac4{\sqrt\pi}e^{a^2}\int_a^\infty z^2e^{-z^2}\dd z.\label{eq:ndensity1}
+\end{align}
+分部积分，使用 $z e^{-z^2}\dd z=-\tfrac12\dd e^{-z^2}$，得到
+\begin{equation}
+ \int_a^\infty z^2e^{-z^2}\dd z
+ =\frac a2e^{-a^2}+\frac12\int_a^\infty e^{-z^2}\dd z
+ =\frac a2e^{-a^2}+\frac{\sqrt\pi}{4}\operatorname{erfc}(a),
+\end{equation}
+其中 $\operatorname{erfc}(a)=(2/\sqrt\pi)\int_a^\infty e^{-z^2}\dd z$。故
+\begin{equation}
+ \boxed{\frac{n(r)}{\vinf}=e^{a^2}\operatorname{erfc}(a)+\frac{2a}{\sqrt\pi}.}\label{eq:density}
+\end{equation}
+浅势和深势分别给出
+\begin{align}
+ a\ll1:&\quad n/\vinf=1+a^2-\frac{4a^3}{3\sqrt\pi}+\frac{a^4}{2}+O(a^5),\label{eq:weakdensity}\\
+ a\gg1:&\quad n/\vinf=\frac{2a}{\sqrt\pi}+\frac{1}{\sqrt\pi a}
+ \left(1-\frac{1}{2a^2}+\frac{3}{4a^4}+O(a^{-6})\right).\label{eq:deepdensity}
+\end{align}
+$r\to\infty$ 时恢复背景密度；深势增强为 $n\propto r^{-1/2}$，不是热平衡的指数增强。数值计算用缩放误差函数 $\operatorname{erfcx}(a)$ 避免指数溢出。图\ref{fig:focus}显示不同 $M/s^2$ 的聚焦强度。
+\fig{fig02_focusing}{fig:focus}{0.78}{引力聚焦后的未束缚数密度。固定 $s=150\,\mathrm{km\,s^{-1}}$，不同线型对应不同中心质量，横轴为物理距离。图中未加入束缚暗物质密度。}
+
+\section{两体弹性散射与俘获概率}
+\subsection{守恒律确定出射速度}
+在同一个散射点，令
+\begin{equation}
+ \bm V=\frac{\bm v_1+\bm v_2}{2},\qquad \bm q=\frac{\bm v_1-\bm v_2}{2},\quad q=|\bm q|.
+\end{equation}
+动量守恒给出 $\bm v'_1+\bm v'_2=2\bm V$。写 $\bm v'_{1,2}=\bm V\pm\bm q'$，则
+\begin{equation}
+ \tfrac12m_\chi(v_1^2+v_2^2)=m_\chi(V^2+q^2),\quad
+ \tfrac12m_\chi(v_1'^2+v_2'^2)=m_\chi(V^2+q'^2).
+\end{equation}
+弹性条件要求 $q'=q$。因此
+\begin{equation}
+ \boxed{\bm v'_1=\bm V+q\hat{\bm n},\qquad \bm v'_2=\bm V-q\hat{\bm n}.}\label{eq:outgoing}
+\end{equation}
+这是基本力学的直接推论，也与 Zier 等\cite{Zier2026}式(12)--(13)的等质量弹性极限一致。令 $c=\cos\theta=\hat{\bm V}\cdot\hat{\bm n}$，有
+\begin{equation}
+ v_{1,2}'^2=A\pm Bc,\quad A=V^2+q^2,\quad B=2Vq.\label{eq:AB}
+\end{equation}
+$\theta$ 是出射质心系方向与\emph{质心整体速度}的夹角，而通常的散射偏转角是 $\hat{\bm q}\cdot\hat{\bm n}$ 的反余弦。两角并不一般相同；仅因本文的出射方向在球面均匀，$c$ 才独立服从 $[-1,1]$ 均匀分布。
+
+令 $h=\esc^2$、$\Delta=A-h$。入射两粒子未束缚，意味着 $A\ge h$，即 $\Delta\ge0$。出射单粒子能量为
+\begin{equation}
+ \eps'_{1,2}=\tfrac12(\Delta\pm Bc),\quad
+ \eps'_1+\eps'_2=\Delta=\eps_1+\eps_2\ge0.\label{eq:sumenergy}
+\end{equation}
+故不能同时得到两个严格负能量粒子。对于 $j$，碰撞保持总角动量 $m_\chi\bm r\times(\bm v_1+\bm v_2)$，但各粒子的角动量可以改变。图\ref{fig:kin}给出满足守恒律的具体例子。
+
+\subsection{角区间、退化情形与极限}
+当 $B>0$ 时，标签1被俘获要求 $c<-\Delta/B$；标签2要求 $c>\Delta/B$。若 $0\le\Delta<B$，每个区间概率为 $(1-\Delta/B)/2$，两区间互斥。因此
+\begin{equation}
+ \boxed{P_{\rm cap}=[1-\Delta/B]_+
+ =\max\!\left(0,1+\frac{h-V^2-q^2}{2Vq}\right)},\quad [z]_+=\max(z,0).
+ \label{eq:pcap}
+\end{equation}
+在\emph{双未束缚入射域}中它自动不超过1；该域之外不能将此式直接当作一般的“至少一个被俘获”概率。若 $Vq=0$，两出射速率都为 $\sqrt A\ge\esc$，严格俘获概率为零；$q=0$ 时相对速率亦为零。阈值处的 $\eps'=0$ 不算束缚，但对连续分布没有有限测度贡献。
+
+交换两个粒子使 $\bm q\to-\bm q$，$V,q,A,B$ 不变，故结果交换对称。$h\to0$ 时由 $A\ge B$ 得 $P_{\rm cap}=0$。固定入射能量和一般非平行、非反平行入射方向，深势中两局部速率均趋于 $\esc$，$\Delta/B\to0$，概率趋于1；严格共线等退化方向须单独取极限。浅势中能产生俘获的末态角域收缩，平均俘获率趋零。图\ref{fig:prob}中的灰白空区 $A<h$ 没有任何双未束缚入射方向。
+\fig{fig03_probability}{fig:prob}{1}{固定散射点的单次俘获概率。左：仅显示存在双未束缚入射方向的 $V^2+q^2\ge\esc^2$ 区域；该条件并不意味着所有入射相对方向均可达。右：三个固定 $q/\esc$ 的截面。$q$ 是相对速率的一半。}
+
+\section{Boltzmann 型俘获源与解析速度积分}
+\subsection{从碰撞计数到六维积分}
+经典稀薄气体的碰撞项以 $f_1f_2\,v_{\rm rel}\,\dd\sigma$ 作为局部粒子对碰撞测度\cite{Adhikari2025,Zier2026}。对称化后，任意单粒子观测量 $\psi$ 的碰撞矩为
+\begin{equation}
+ \int\psi(\bm v)\,\mathcal C[f](\bm v)\dd^3v
+ =\frac12\int\dd^3v_1\dd^3v_2\,f_1f_2v_{\rm rel}
+ \int\dd\sigma\,[\psi'_1+\psi'_2-\psi_1-\psi_2].\label{eq:weakcollision}
+\end{equation}
+此处式子由交换标签对称化得到，所用 $f$ 为数密度分布。取 $\psi=\Theta(-\eps)$，仅保留初态 $u+u$；初态两项为零，末态至多有一个1，便得到
+\begin{equation}
+ \Ccap(r)=\frac12\int\dd^3v_1\dd^3v_2\,f_u(r,\bm v_1)f_u(r,\bm v_2)
+ \sig|\bm v_1-\bm v_2|P_{\rm cap}.\label{eq:6D}
+\end{equation}
+$1/2$ 消除 $(1,2)$ 与 $(2,1)$ 的重复计数，不应被末态两个标签再取消。总截面给出碰撞面积，相对速率给出相遇通量，$f_1f_2$ 给出速度对丰度，$P_{\rm cap}$ 选出俘获末态。量纲为 $L^{-6}\,L^2\,(L/T)=L^{-3}T^{-1}$；由于每个事件产生一个束缚粒子，俘获事件率和俘获粒子数率相同。
+
+\subsection{质心变换、入射角域与广义阈值}
+为同时确定出射谱，先计算至少一个末态速率低于 $b$ 的率，$0<b\le\esc$。只改变末态阈值，\emph{初态仍由 $h=\esc^2$ 截断}。记 $\beta=b^2$，则
+\begin{equation}P_b=\frac{[B-A+\beta]_+}{B},\qquad \mathcal C_r(<b)=\frac12\int f_1f_2\sig(2q)P_b\,\dd^3v_1\dd^3v_2.\end{equation}
+每一个笛卡尔分量的线性变换为
+\begin{equation}
+ \frac{\partial(v_{1i},v_{2i})}{\partial(V_i,q_i)}=
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad |\det|=2,
+ \qquad \dd^3v_1\dd^3v_2=8\dd^3V\dd^3q.\label{eq:jac8}
+\end{equation}
+令 $\zeta=\hat{\bm V}\cdot\hat{\bm q}$，入射条件为
+\begin{equation}
+ A+B\zeta\ge h,\quad A-B\zeta\ge h
+ \quad\Longleftrightarrow\quad A\ge h,\quad |\zeta|\le\min(1,\Delta/B).
+\end{equation}
+产生 $v'<b$ 还要求 $B>A-\beta$。因为 $\beta\le h$，在这个域内 $B>A-\beta\ge\Delta$，于是入射角积分必为 $2\Delta/B$。此时
+\begin{equation}
+ f_1f_2=F_0^2e^{-(A-h)/s^2}=F_0^2e^{-\Delta/s^2},\quad
+ \int\dd\Omega_V=4\pi,\quad \int\dd\phi_q=2\pi,\quad
+ \int\dd\zeta=\frac{2\Delta}{B}.
+\end{equation}
+逐项保留系数可得
+\begin{align}
+ \mathcal C_r(<b)
+ &=\frac12\,8\,(4\pi)(2\pi)\sig F_0^2
+ \int_{\mathcal D}V^2q^2\dd V\dd q\,(2q)\frac{2\Delta}{B}
+ \frac{B-A+\beta}{B}\,e^{-\Delta/s^2}\notag\\
+ &=32\pi^2\sig F_0^2\int_{\mathcal D}q\Delta
+ [\beta-(V-q)^2]e^{-\Delta/s^2}\dd V\dd q.\label{eq:2D}
+\end{align}
+第一行的总体前因子与两个 $B$ 分母一同化简；$B^2=4V^2q^2$。积分区域每条边界是
+\begin{equation}
+ \mathcal D:\quad V\ge0,\quad q\ge0,\quad V^2+q^2\ge h,
+ \quad |V-q|<b.\label{eq:domain}
+\end{equation}
+
+\subsection{最后两重积分与均匀速度源}
+置 $t=V-q$、$z=V+q$。则 $V=(z+t)/2$、$q=(z-t)/2$，
+\begin{equation}
+ \dd V\dd q=\tfrac12\dd z\dd t,\quad
+ \Delta=\frac{z^2+t^2}{2}-h,\quad
+ -b<t<b,\quad z\ge\sqrt{2h-t^2}.
+\end{equation}
+由 $t^2\le b^2\le h$，该下限保证 $z\ge|t|$，所以不遗漏 $V,q$ 的非负性边界。代入式\eqref{eq:2D}的积分部分：
+\begin{align}
+ I&=\frac14\int_{-b}^{b}\dd t\,(b^2-t^2)
+ \int_{\sqrt{2h-t^2}}^\infty\dd z\,(z-t)\Delta e^{-\Delta/s^2}\notag\\
+ &=\frac14\int_{-b}^{b}(b^2-t^2)\dd t
+ \int_0^\infty\Delta e^{-\Delta/s^2}\dd\Delta
+ =\frac{b^3s^4}{3}.\label{eq:masterint}
+\end{align}
+第二行利用含 $t$ 奇函数项对称消失，并以 $\dd\Delta=z\dd z$、下限 $\Delta=0$ 替换。两个基本积分为 $4b^3/3$ 和 $s^4$。因此
+\begin{equation}
+ \boxed{\mathcal C_r(<b)=\frac{4}{3\pi}\vinf^2\sig\frac{b^3}{s^2}},\qquad
+ \boxed{\Ccap=\frac{4}{3\pi}\vinf^2\sig\frac{\esc^3}{s^2}}.\label{eq:localrate}
+\end{equation}
+该结论中不存在额外 $e^{h/s^2}$：其作用已经由初态积分下限精确抵消。常截面、麦克斯韦乘积以及完整各向同性角域使积分闭合；改变任一条件通常会破坏这一简化。
+
+由于整体旋转不改变初态和散射核，束缚出射源各向同性。由球半径 $b$ 的导数得
+\begin{equation}
+ \boxed{\frac{\dd\mathcal C_r}{\dd^3v}=K\equiv\frac{\vinf^2\sig}{\pi^2s^2}},
+ \quad 0\le v<\esc(r),\qquad
+ \frac{\dd\mathcal C_r}{\dd v}=4\pi K v^2.\label{eq:K}
+\end{equation}
+这是\emph{注入源}的均匀性，不是入射分布或最终束缚分布的均匀性。$K$ 的量纲为 $T^2L^{-6}$，乘 $\dd^3v$ 后恢复 $L^{-3}T^{-1}$。
+
+\subsection{质量源与空间总率}
+乘以 $m_\chi$ 得
+\begin{equation}
+ \boxed{\Scap(r)=\frac4{3\pi}\rho_\infty^2\frac{\sig}{m_\chi}
+ \frac{(2GM)^{3/2}}{s^2r^{3/2}}.}\label{eq:masslocal}
+\end{equation}
+固定 $\rho_\infty$ 和 $\sig/m_\chi$ 时粒子质量消去。球壳质量源及有限区间积分为
+\begin{align}
+ \frac{\dd\dot M_{\rm cap}}{\dd r}&=4\pi r^2\Scap(r)
+ =\frac{16}{3}\rho_\infty^2\frac{\sig}{m_\chi}\frac{(2GM)^{3/2}}{s^2}r^{1/2},\label{eq:shell}\\
+ \Aboxed{\dot M_{\rm cap}&=\frac{32}{9}\rho_\infty^2\frac{\sig}{m_\chi}
+ \frac{(2GM)^{3/2}}{s^2}(L^{3/2}-R^{3/2}).}\label{eq:total}
+\end{align}
+两种源的径向趋势相反，见图\ref{fig:local}。每单位对数半径的贡献还多一个 $r$，故为 $r^{3/2}$。散射点分布不能当作最终轨道的空间密度。
+\fig{fig04_local_shell}{fig:local}{1}{局部质量源和单位半径球壳源。示例参数为 $M=M_\odot$、$\rho_\infty=0.4\,\mathrm{GeV}\,c^{-2}\mathrm{cm^{-3}}$、$s=150\,\mathrm{km\,s^{-1}}$、$\sig/m_\chi=1\,\mathrm{cm^2\,g^{-1}}$、$R=R_\odot$。右轴按每 AU 表示，已包含长度单位换算。}
+
+\section{能量—角动量相空间与轨道注入谱}
+\subsection{全局 Kepler 允许域与固定半径允许域}
+比能量与比角动量模长定义为
+\begin{equation}
+ \eps=\frac{v^2}{2}-\frac\mu r,\qquad j=|\bm r\times\bm v|,
+ \qquad v_r^2=2\left(\eps+\frac\mu r\right)-\frac{j^2}{r^2}.\label{eq:radial}
+\end{equation}
+对于 $j>0$，有效势 $U_j(r)=j^2/(2r^2)-\mu/r$ 的最低点在 $r_c=j^2/\mu$，值为 $-\mu^2/(2j^2)$。束缚轨道必须满足
+\begin{equation}
+ -\frac{\mu^2}{2j^2}\le\eps<0\quad\Longleftrightarrow\quad
+ 0\le j\le j_c(\eps)\equiv\frac\mu{\sqrt{-2\eps}}.\label{eq:globaldomain}
+\end{equation}
+等号是圆轨道，$0<j<j_c$ 是椭圆，$j\to0$ 是径向退化极限。
+
+在固定散射半径，$v^2=2(\eps+\mu/r)\ge0$，$v_r^2\ge0$，因此
+\begin{equation}
+ -\frac\mu r<\eps<0,\qquad
+ 0\le j\le r\sqrt{2(\eps+\mu/r)}.\label{eq:localdomain}
+\end{equation}
+左端 $\eps=-\mu/r$ 仅含 $v=j=0$ 的零测度点。局部上界是\emph{该半径的转向点}，并非全部都是圆轨道。引入
+\begin{equation}x=\frac\eps{\mu/r},\qquad y=\frac{j}{r\esc},\qquad -1<x<0,\quad 0\le y\le\sqrt{1+x}.\label{eq:xy}\end{equation}
+全局圆轨道边界为 $y_c=1/(2\sqrt{-x})$，而局部边界为 $\sqrt{1+x}$；两者之差平方意义下为
+\begin{equation} y_c^2-(1+x)=-\frac{(2x+1)^2}{4x}\ge0.\end{equation}
+二者只在 $x=-1/2,y=1/\sqrt2$ 相切，这是在当前 $r$ 的圆轨道。局部边界 $x<-1/2$ 部分为远心点，$x>-1/2$ 部分为近心点。
+
+\subsection{速度测度、双径向分支与联合分布}
+取 $\bm r$ 为极轴，将横向方位角积分：
+\begin{equation}
+ \dd^3v=2\pi v_\perp\dd v_\perp\dd v_r,\quad
+ v_\perp=j/r,\quad v_\perp\dd v_\perp=j\dd j/r^2.
+\end{equation}
+固定 $j$ 时 $\dd\eps=v_r\dd v_r$。每个符号分支贡献 $|\dd v_r|=\dd\eps/|v_r|$，两个分支均存在，故
+\begin{equation}
+ \dd^3v=\frac{4\pi j}{r^2|v_r|}\dd\eps\dd j,
+ \quad
+ \boxed{\frac{\dd^2\mathcal C_r}{\dd\eps\dd j}
+ =\frac{4\pi K j}{r^2\sqrt{2(\eps+\mu/r)-j^2/r^2}}}.\label{eq:epsj}
+\end{equation}
+该式只在式\eqref{eq:localdomain}成立。径向正负两支漏计一支会恰好产生因子2错误。
+
+变量替换的 Jacobian 是
+\begin{equation}
+ \dd\eps\dd j=(\mu/r)(r\esc)\dd x\dd y=\mu\esc\dd x\dd y,
+ \quad |v_r|=\esc\sqrt{1+x-y^2}.
+\end{equation}
+除以 $\Ccap=(4\pi/3)K\esc^3$，利用 $\mu/r=\esc^2/2$，得到
+\begin{equation}
+ \boxed{p(x,y\mid r)=\frac{3y}{2\sqrt{1+x-y^2}}},\qquad
+ -1<x<0,\quad 0<y<\sqrt{1+x}.\label{eq:joint}
+\end{equation}
+无量纲形状与 $r,s,M$ 无关。边界处 $v_r\to0$ 的平方根奇异是坐标 Jacobian，不是速度空间源的发散。对有限能量角动量单元积分总是有限，图\ref{fig:phase}采用单元平均值显示。
+\fig{fig05_phase_joint}{fig:phase}{1}{固定散射半径的能量—角动量分布。左为解析密度的有限网格单元平均，实线为局部转向点边界，虚线为全局圆轨道上界，$y=0$ 为径向边界；局部允许域在实线下。右为 $\esc/s=2$ 的显式碰撞样本，按相对速率加权，共12组、每组20万对。左右网格分辨率不同，故边缘单元峰值不同，不能解释为额外的物理尖峰。}
+
+\subsection{归一化、边缘谱及代表性统计量}
+先对 $y$ 积分，置 $z=1+x-y^2$，$y\dd y=-\dd z/2$，得
+\begin{equation}
+ p(x\mid r)=\frac32\int_0^{\sqrt{1+x}}\frac{y\dd y}{\sqrt{1+x-y^2}}
+ =\frac32\sqrt{1+x},\quad -1<x<0.\label{eq:px}
+\end{equation}
+随后 $\int_{-1}^0p(x)\dd x=[(1+x)^{3/2}]_{-1}^0=1$，完成联合归一化。固定 $y$ 时 $y^2-1<x<0$，所以
+\begin{equation}
+ p(y\mid r)=\frac{3y}{2}\int_{y^2-1}^0\frac{\dd x}{\sqrt{1+x-y^2}}
+ =3y\sqrt{1-y^2},\quad 0<y<1.\label{eq:py}
+\end{equation}
+再次积分也得1。能量平均为
+\begin{equation}
+ \langle x\rangle=\frac32\int_0^1(z-1)z^{1/2}\dd z=-\frac25,
+ \quad \langle\eps\rangle=-\frac{2\mu}{5r},\quad
+ \langle E_{\rm bind}\rangle=\frac{2m_\chi\mu}{5r}.\label{eq:meanenergy}
+\end{equation}
+角动量边缘密度的导数为 $3(1-2y^2)/\sqrt{1-y^2}$，峰值位于 $y=1/\sqrt2$。这等于当前半径的圆轨道角动量，却不意味着峰值附近的轨道都是圆轨道：能量仍有宽分布。另有 $\langle y\rangle=3\pi/16$、$\langle y^2\rangle=2/5$。
+
+径向附近 $p(y)\simeq3y$，$y<\delta$ 的概率为 $1-(1-\delta^2)^{3/2}\simeq3\delta^2/2$，严格径向集合概率为零。$y\to1$ 时边缘谱趋零，$x\to-1$ 时能谱趋零；$x\to0^-$ 时能谱趋于有限值 $3/2$，弱束缚能区无局部非可积奇异。圆轨道是局部二维域中的一个点，没有离散概率质量。图\ref{fig:marginal}比较实际碰撞抽样与解析边缘谱。
+\fig{fig06_marginals}{fig:marginal}{1}{束缚能量和角动量的边缘概率密度。曲线为解析式，点为按 $v_{\rm rel}$ 加权的碰撞样本直方图；误差棒由12个独立批次估计，表示均值的一个标准误差。此处 $\esc/s=2$，不是直接从理论联合分布抽样。}
+
+\subsection{全局轨道注入谱与轨道周期}
+对散射位置积分式\eqref{eq:epsj}，定义全局\emph{数}注入谱
+\begin{equation}
+ \boxed{\mathcal G(\eps,j)\equiv\frac{\dd^2\dot N_{\rm cap}}{\dd\eps\dd j}
+ =16\pi^2Kj\int_{r_-}^{r_+}\frac{\dd r}{\sqrt{2(\eps+\mu/r)-j^2/r^2}}}.\label{eq:global}
+\end{equation}
+其质量版本为 $m_\chi\mathcal G$。由 $v_r=0$ 的二次方程
+$2\eps r^2+2\mu r-j^2=0$，令
+\begin{equation}
+ a_{\rm orb}=-\frac\mu{2\eps},\quad e=\sqrt{1+\frac{2\eps j^2}{\mu^2}},\quad
+ r_p=a_{\rm orb}(1-e),\quad r_a=a_{\rm orb}(1+e),\label{eq:orbits}
+\end{equation}
+得到实际积分边界
+\begin{equation}
+ r_- =\max(R,r_p),\qquad r_+=\min(L,r_a),\qquad
+ \mathcal G=0\quad\text{若 }r_+\le r_- .\label{eq:limits}
+\end{equation}
+因此碰撞发生在 $R$ 外，并不等价于轨道永久在 $R$ 外；碰撞在 $L$ 内，也不保证远心点小于 $L$。
+
+用出向半轨道的偏近点角 $E\in[0,\pi]$，
+\begin{equation}
+ r=a_{\rm orb}(1-e\cos E),\qquad
+ \frac{\dd r}{|v_r|}=\sqrt{\frac{a_{\rm orb}^3}{\mu}}(1-e\cos E)\dd E.
+\end{equation}
+因此可无奇异地计算
+\begin{equation}
+ \int_{r_-}^{r_+}\frac{\dd r}{|v_r|}
+ =\sqrt{\frac{a_{\rm orb}^3}{\mu}}
+ [E-e\sin E]_{E_-}^{E_+},\qquad
+ E_\pm=\arccos\frac{1-r_\pm/a_{\rm orb}}{e}.\label{eq:timeint}
+\end{equation}
+$e=0$ 按连续极限理解，不用数值除零。若整个径向轨道范围落在源区域，$E_-=0,E_+=\pi$，积分为 $T/2$，其中
+\begin{equation}
+ T=2\pi\sqrt{a_{\rm orb}^3/\mu}=\frac{2\pi\mu}{(-2\eps)^{3/2}},
+ \qquad \mathcal G=8\pi^2KjT.\label{eq:fullorbit}
+\end{equation}
+转向点平方根经径向积分已消除；不能把局部 $1/|v_r|$ 直接画作全局谱的无穷大。图\ref{fig:global}展示有限源区的谱。
+\fig{fig07_global_spectrum}{fig:global}{0.91}{全局质量注入谱，源区 $R/L=0.05$。横坐标为正束缚能大小 $-\eps/(GM/L)$，纵坐标为 $j/\sqrt{GML}$；颜色为归一化密度 $\dot M_{\rm cap}^{-1}\dd^2\dot M_{\rm cap}/[\dd(-\eps/(GM/L))\dd(j/\sqrt{GML})]$，采用对数色标，白色为禁止区。谱通过偏近点角积分计算，没有在转向点直接取发散函数值。这里只截断散射位置，弱束缚轨道仍可延伸到 $L$ 以外。图展示的束缚能下限为0.003，更靠近零的有限谱段未显示。}
+\fig{fig08_scaling}{fig:scaling}{1}{单独改变模型参数的总率标度，其他物理参数及 $R=R_\odot$ 固定。$R_{\max}$ 曲线包含有限内边界修正。给定参考值仅用于量纲和数量级示例，不构成太阳实际背景无漂移的假设验证。}
+
+\subsection{注入后的无碰撞轨道输运}
+设初始束缚分布为零、源恒定，则在本阶段允许的无碰撞演化中
+\begin{equation}
+ \frac{\dd f_b}{\dd t}=K\,\boldsymbol1_{[R,L]}(r)\boldsymbol1_{\eps<0},\qquad
+ f_b(\bm r,\bm v,t)=K\int_0^t\boldsymbol1_{[R,L]}(r(-\tau))\dd\tau
+ \quad(\eps<0).\label{eq:advect}
+\end{equation}
+$r(-\tau)$ 为沿当前轨道回溯的位置。能量和角动量积分不变，所以即使未相位混合也有 $\dd^2N_b/(\dd\eps\dd j)=t\mathcal G$。若 $t\gg T$，轨道相位混合近似给出
+\begin{equation}
+ \overline f_b=KtF_{\rm src},\qquad
+ F_{\rm src}=\frac2T\int_{r_-}^{r_+}\frac{\dd r}{|v_r|}.
+\end{equation}
+相位混合后的空间数密度由驻留时间而非注入半径得到：
+\begin{equation}
+ n_b(r,t)=\frac{t}{4\pi r^2}\int_{\text{轨道通过 }r}\dd\eps\dd j\,
+ \mathcal G(\eps,j)\frac{2}{T|v_r(r)|}.\label{eq:bounddensity}
+\end{equation}
+径向概率 $2\dd r/(T|v_r|)$ 的积分为1，两个方向均已计入。极弱束缚轨道周期可能超过研究时长，须回到式\eqref{eq:advect}，不能自动使用相位混合公式。
+
+\section{有限尺度束缚区域与积分截断}
+\subsection{无限背景发散的两种表述}
+式\eqref{eq:shell}给出外层球壳贡献 $\propto r^{1/2}$，故 $L\to\infty$ 时总率发散。尽管局部俘获概率和局部源变小，体积增长仍占优势。源半径截断只是指定积分范围，不修改零阶储库分布。
+
+轨道空间也给出同一结论。在形式上的 $R=0,L=\infty$ 下，所有束缚轨道完全处于源区；对 $0\le j\le j_c$ 积分式\eqref{eq:fullorbit}：
+\begin{equation}
+ \frac{\dd\dot N}{\dd\eps}=8\pi^2KT\int_0^{j_c}j\dd j
+ =\frac{8\pi^3K\mu^3}{(-2\eps)^{5/2}}.\label{eq:weakdivergence}
+\end{equation}
+$\eps\to0^-$ 的长周期、大角动量轨道集合造成发散；相应的 $|\eps|\sim\mu/L$ 截断给出 $L^{3/2}$ 标度。有限 $R$ 不改变外部弱束缚主导趋势。\emph{固定有限 $L$ 时}，必须保留式\eqref{eq:limits}；此时在源区的驻留时间有限，不能使用完整周期公式把 $\eps=0$ 附近人为变成发散。
+
+现实中中心天体的势会受到宿主星系、潮汐、多体扰动及有限时间的限制；无限均匀储库和无限纯 Kepler 势并非可在任意尺度同时实现。源区截断与实际可保留轨道的尺度是两个不同条件。计算出形式发散，不能推断真实恒星有无限俘获能力。
+
+\subsection{充分能量条件的有限迷你晕}
+要求远心点不超过 $H\equiv R_h$。由 $r_a=a_{\rm orb}(1+e)\le2a_{\rm orb}=-\mu/\eps$，能量条件
+\begin{equation}\eps<-\mu/H\label{eq:energycut}\end{equation}
+是充分而非必要的。该条件仅能在 $R\le r<H$ 的碰撞中形成，对应
+\begin{equation}
+ v^2<b_E^2(r)=2\mu\left(\frac1r-\frac1H\right),\qquad
+ \mathcal C_E(r)=\Ccap(r)(1-r/H)^{3/2}.\label{eq:Elocal}
+\end{equation}
+这里仍使用初态阈值 $\esc$，不能重建一个以 $b_E$ 为逃逸速度的入射背景。令 $\eta=R/H<1$，若源区覆盖至 $H$，有
+\begin{align}
+ \dot M_E&=\frac{16}{3}\rho_\infty^2\frac{\sig}{m_\chi}
+ \frac{(2\mu H)^{3/2}}{s^2}I_E(\eta),\label{eq:Erate}\\
+ I_E(\eta)&=\int_\eta^1 z^{1/2}(1-z)^{3/2}\dd z
+ =B(3/2,5/2)-B_\eta(3/2,5/2).\label{eq:beta}
+\end{align}
+$B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$，用
+$\Gamma(3/2)=\sqrt\pi/2$、$\Gamma(5/2)=3\sqrt\pi/4$、$\Gamma(4)=6$，得 $B(3/2,5/2)=\pi/16$。于是
+\begin{equation}
+ \boxed{\dot M_E\simeq\frac\pi3\rho_\infty^2\frac{\sig}{m_\chi}
+ \frac{(2GMR_h)^{3/2}}{s^2}},\quad R\ll R_h.\label{eq:Esmall}
+\end{equation}
+首个内边界修正为 $I_E=\pi/16-(2/3)\eta^{3/2}+(3/5)\eta^{5/2}+O(\eta^{7/2})$。若独立源区上限 $L<H$，式\eqref{eq:beta}上限改为 $L/H$。$R\ge H$ 时率为零。
+
+\subsection{精确远心点限制：速度椭球与闭合总率}
+能量切割会排除一些合格轨道，例如 $H/2<r_c<H$ 的圆轨道满足 $r_a=r_c<H$，但 $\eps_c=-\mu/(2r_c)>-\mu/H$。为准确计数，在 $r<H$ 且当前状态物理可达时，$r_a\le H$ 等价于
+\begin{equation}
+ \eps\le U_j(H)=-\frac\mu H+\frac{j^2}{2H^2}.
+\end{equation}
+有效势的允许径向区间在两个转向点之间；$r<H$ 已在区间内，而 $H$ 不在区间内，只能是 $H\ge r_a$，排除了 $H<r_p$ 的分支。代入当前速度及 $j=rv_\perp$ 得
+\begin{equation}
+ \boxed{v_r^2+(1-r^2/H^2)v_\perp^2\le2\mu(1/r-1/H).}\label{eq:ellipsoid}
+\end{equation}
+这是速度空间内旋转椭球，半轴为
+\begin{equation}
+ b_r^2=\frac{2\mu}{r}(1-z),\qquad
+ b_\perp^2=\frac{2\mu}{r(1+z)},\qquad z=r/H<1.
+\end{equation}
+其最大半轴也小于 $\esc$，所以每个被选状态都束缚。由于 $K$ 均匀，椭球体积立即给出
+\begin{equation}
+ \boxed{\mathcal C_{\rm apo}(r)=K\frac{4\pi}{3}b_rb_\perp^2
+ =\Ccap(r)\frac{\sqrt{1-z}}{1+z}.}\label{eq:apolocal}
+\end{equation}
+其与能量条件的局部比为 $1/(1-z^2)\ge1$。再积分得到
+\begin{equation}
+ \dot M_{\rm apo}=\frac{16}{3}\rho_\infty^2\frac{\sig}{m_\chi}
+ \frac{(2\mu H)^{3/2}}{s^2}I_{\rm apo}(\eta),\quad
+ I_{\rm apo}(\eta)=\int_\eta^1\frac{\sqrt{z(1-z)}}{1+z}\dd z.\label{eq:aporate}
+\end{equation}
+令 $z=\sin^2\theta$，$\theta_0=\arcsin\sqrt\eta$，被积项变为
+\begin{equation}
+ \frac{2\sin^2\theta\cos^2\theta}{1+\sin^2\theta}
+ =-2\sin^2\theta+4-\frac4{1+\sin^2\theta}.
+\end{equation}
+一个原函数是
+\begin{equation}
+ F(\theta)=3\theta+\tfrac12\sin2\theta-2\sqrt2\arctan(\sqrt2\tan\theta),\quad
+ I_{\rm apo}=F(\pi/2)-F(\theta_0).
+\end{equation}
+这里端点按连续极限取值。特别地
+\begin{equation}
+ I_{\rm apo}(0)=\pi(3/2-\sqrt2),\qquad
+ \boxed{\frac{\dot M_{\rm apo}}{\dot M_E}\xrightarrow{R/H\to0}24-16\sqrt2
+ =1.372583\ldots.}\label{eq:ratio}
+\end{equation}
+直接限制远心点比充分能量条件多保留约 $37.3\%$ 的注入。相对于仅限制散射点 $r<H$ 的总率，两种筛选在 $\eta\to0$ 时分别保留 $3\pi/32\simeq0.2945$ 和 $\frac32\pi(3/2-\sqrt2)\simeq0.4043$。式\eqref{eq:ellipsoid}--\eqref{eq:ratio}是本文在基本模型内进一步推导的结果。图\ref{fig:finite}比较两种定义；若还要求近心点不入星体，须再加 $r_p\ge R$，本节没有暗中附加此限制。
+
+\section{独立数值验证}
+\subsection{入射速度积分与角分辨率收敛}
+采用与解析质心积分不同的变量 $w_1,w_2,c_\alpha=\hat{\bm v}_1\cdot\hat{\bm v}_2$，先积掉整体旋转角，$\dd\Omega_1\dd\Omega_2=8\pi^2\dd c_\alpha$。以 $s=\vinf=\sig=1$ 为验证单位，定义 $\alpha=\esc/s$ 和 $t_i=(w_i^2-\alpha^2)/2$，则 $w_i^2\dd w_i=w_i\dd t_i$，于是原六维积分化为
+\begin{equation}
+ C_{\rm num}(<b)=\frac1{2\pi}\int_0^\infty\dd t_1\int_0^\infty\dd t_2\,
+ e^{-t_1-t_2}w_1w_2\int_{-1}^1\dd c_\alpha\,gP_b.\label{eq:numeric}
+\end{equation}
+其中 $g^2=w_1^2+w_2^2-2w_1w_2c_\alpha$，$V^2=(w_1^2+w_2^2+2w_1w_2c_\alpha)/4$，$q=g/2$。$P_b$ 由出射角区间长度计算，未使用最终 $b^3$ 率。可由运动学先限定非零积分角域：
+\begin{equation}
+ |c_\alpha|<c_{\max}=\min\left[1,\frac{b\sqrt{w_1^2+w_2^2-b^2}}{w_1w_2}\right].\label{eq:alphadomain}
+\end{equation}
+使用 Gauss--Laguerre 速率积分和该有限区间的 Gauss--Legendre 角积分。改变两种分辨率检验收敛；深势误差主要来自近共线角区，而不是速率积分。表\ref{tab:quad}给出每个速率变量192节点、角度640节点的结果，图\ref{fig:verify}显示角节点数增加时偏差下降。最深测试点的相对差约 $1.7\times10^{-8}$；浅势接近浮点舍入极限，不应视为额外物理精度。另对 $b/\esc=0.2,0.5,0.8,1$ 验证累积速度源，初态截断始终固定在 $\esc$。
+\begin{table}[tbp]\centering\caption{独立入射变量积分。率以 $\vinf^2\sig s$ 为单位，显示位数与最后一列的内部计算精度不同。}\label{tab:quad}
+\begin{tabular}{rrrr}\toprule
+$\esc/s$ & 解析率 & 数值率 & 相对差\\\midrule
+\csname @@input\endcsname ../../../data/reference_results/phase1/capture/quadrature_table.tex 
+\bottomrule\end{tabular}\end{table}
+
+\subsection{局部分布抽样与显式碰撞}
+局部入射速率在 $t=(w^2-\alpha^2)/2$ 上的概率密度正比于
+\begin{equation}q_\alpha(t)\propto\sqrt{\alpha^2+2t}\,e^{-t},\qquad t\ge0.\label{eq:sample}\end{equation}
+构造包络 $[\alpha+\sqrt{2t}]e^{-t}$，用指数分布和形状参数 $3/2$ 的 Gamma 分布混合提议，其混合权重为 $\alpha/[\alpha+\sqrt{\pi/2}]$ 与余量。按
+\begin{equation}
+ A(t)=\frac{\sqrt{\alpha^2+2t}}{\alpha+\sqrt{2t}}
+\end{equation}
+接受，再独立均匀抽取速度方向。这直接采样 $f_u/n(r)$，无需用错误的无穷远速率映射。
+
+每个样本独立生成两个局部速度及一个球面均匀出射方向，按式\eqref{eq:outgoing}求两末态，直接检查 $v_i'<\esc$。粒子对采样率估计量为
+\begin{equation}
+ \widehat C=\frac12 n(r)^2\sig\frac1N\sum_{k=1}^{N}g_k I_{{\rm cap},k}.\label{eq:estimator}
+\end{equation}
+“随机粒子对俘获分数”是 $\sum I/N$；“实际散射事件俘获分数”是 $\sum gI/\sum g$，两者一般不同。条件于俘获的轨道统计为 $\sum gI\,H(x,y)/\sum gI$。所有报告直方图都使用此权重。
+
+使用预先固定的主种子5172026，每个 $\alpha$ 取12个独立批次，每批 $2\times10^5$ 对，共六个势深、$1.44\times10^7$ 对。标准误差由批次率标准差除以 $\sqrt{12}$；单点95\%区间使用自由度11的 Student $t$ 系数。结果见表\ref{tab:mc}，碰撞动能相对误差最大约 $1.1\times10^{-15}$，动量相对误差小于 $1.8\times10^{-16}$，未出现一次双俘获。
+\begin{table}[tbp]\centering\caption{显式碰撞 Monte Carlo。率单位同表\ref{tab:quad}；$z$ 为与解析值之差除以均值标准误差。}\label{tab:mc}
+\begin{tabular}{rrrrr}\toprule
+$\esc/s$ & 抽样率 & 95\%半宽 & 相对差(\%) & $z$\\\midrule
+\csname @@input\endcsname ../../../data/reference_results/phase1/capture/mc_table.tex 
+\bottomrule\end{tabular}\end{table}
+
+$\alpha=1$ 的点对应 $z=2.23$，略超出单点95\%区间的阈值2.20；其余五点在区间内。多点检验中这种偶然越界与统计波动相容，不据此调整随机种子或筛选数据。弱势点相对误差较大是俘获稀少的结果，而非修改解析系数的依据。
+\fig{fig09_verification}{fig:verify}{1}{解析与独立数值结果。左：固定每个速率变量192节点，比较不同角节点数 $N_\alpha$；接近 $10^{-15}$ 的数值仅表示双精度舍入尺度。右：Monte Carlo 相对偏差及由12批样本估计的单点95\%置信区间；每个点240万对。}
+\fig{fig10_finite_region}{fig:finite}{1}{有限迷你晕的两种选择。左：相对于原局部俘获源的保留比例；虚线为充分能量限制，实线为精确远心点限制。右：对源区 $R\le r\le R_h$ 积分后的比值。$R/R_h$ 增大时两种限制之间的差别更大，不能普遍采用小内半径常数比。}
+
+\subsection{相空间、有限轨道和全局归一化}
+二维比较使用解析矩形单元概率而非在奇异边界取函数值。对单元 $[x_0,x_1]\times[y_0,y_1]$，定义 $F(x,y)=[1+x-y^2]_+^{3/2}$，直接积分得
+\begin{equation}
+ P_{\rm cell}=F(x_1,y_0)-F(x_0,y_0)-F(x_1,y_1)+F(x_0,y_1).\label{eq:cell}
+\end{equation}
+解析网格概率和为1，两条边缘数值积分亦在双精度内为1。在 $\alpha=2$ 的碰撞样本中，$\langle x\rangle=-0.399893\pm0.000285$（一个标准误差），符合 $-0.4$。对119个理论概率超过0.002的二维单元，以批次标准误差归一化的偏差均方根为1.12，最大绝对值3.41；单元受归一化约束而相关，不将其误当成独立的卡方自由度。
+
+全局谱检验取 $\mu=K=L=1,R=0.05$，直接对式\eqref{eq:global}的 $(\eps,j)$ 谱数值积分；边界由通过源区的最大可达角动量确定，不以位置空间公式代替积分。速率应为 $98.14525335$，每分段48、96、192节点分别得到 $98.14545570$、$98.14527887$、$98.14525641$，最终相对差为 $3.12\times10^{-8}$。
+
+有限迷你晕还使用\emph{实际碰撞}的加权 $x,y$ 样本，独立从球壳源 $p(r)\propto r^{1/2}$ 抽取半径，再计算真实 $r_a$。在 $R/H=10^{-3}$ 时，充分能量条件与精确远心点条件的保留分数分别为
+\begin{align}
+ f_E^{\rm MC}&=0.294863\pm0.000428,\quad f_E^{\rm th}=0.294502,\\
+ f_{\rm apo}^{\rm MC}&=0.404294\pm0.000464,\quad f_{\rm apo}^{\rm th}=0.404240.
+\end{align}
+这里重用不同半径下普适的 $p(x,y)$，不是重用某一半径的入射速度分布。另用随机束缚速度直接检查式\eqref{eq:ellipsoid}与 $r_a\le H$ 的逐个事件等价性。
+
+\section{物理量级、适用范围与讨论}
+\subsection{参数依赖、单位与累计质量}
+对固定物理 $R,L$，总率正比于 $\rho_\infty^2(\sig/m_\chi)M^{3/2}s^{-2}$；外边界远大于内边界时还正比于 $L^{3/2}$。图\ref{fig:scaling}给出这些依赖。若 $L$ 本身由潮汐半径、年龄或环境决定并依赖 $M$，须连同该依赖重算，不能保持图中的独立参数标度。
+
+以图\ref{fig:local}的示例参数、$L=1\,\mathrm{AU}$，由 CGS 计算得
+\begin{equation}
+ \dot M_{\rm cap}=2.01\times10^{-3}\,\mathrm{g\,s^{-1}},\qquad
+ \Scap(1\,\mathrm{AU})=7.17\times10^{-44}\,\mathrm{g\,cm^{-3}\,s^{-1}}.
+\end{equation}
+忽略全部损失项、背景和中心势保持固定且初始束缚质量为零时，
+\begin{equation}M_{\rm cap}(t)=\dot M_{\rm cap}t.\label{eq:linear}\end{equation}
+相应每 $1\,\mathrm{Gyr}$ 注入 $3.19\times10^{-20}M_\odot$。这只是该静止储库模型的基准，不代表真实太阳晕预测；若初始质量非零，右侧加 $M_b(0)$。源区外运动不减少按负能量定义的总束缚质量，但会改变特定空间窗口内的即时质量。
+
+单位检查列于表\ref{tab:units}。例如 $\rho^2(\sig/m)$ 的量纲为质量$\times L^{-4}$，乘 $\esc^3/s^2$ 后是质量$\times L^{-3}T^{-1}$。全局 $\dd^2\dot N/(\dd\eps\dd j)$ 的量纲为 $T^2L^{-4}$，与 $Kj\int\dd r/v_r$ 相同。程序中所有物理示例使用 CGS，$\mathrm{GeV}\,c^{-2}$ 显式换算为克。
+\begin{table}[tbp]\centering\caption{主要量的量纲；$\mathsf M,L,T$ 表示质量、长度、时间。}\label{tab:units}
+\begin{tabular}{lll}\toprule
+量 & 定义或含义 & 量纲\\\midrule
+$f_u$ & 数密度三维速度分布 & $T^3L^{-6}$\\
+$\sig/m_\chi$ & 截面除以粒子质量 & $L^2\mathsf M^{-1}$\\
+$K$ & 每体积、时间和速度体积的注入 & $T^2L^{-6}$\\
+$\Ccap,\Scap$ & 局部数源、质量源 & $L^{-3}T^{-1},\ \mathsf ML^{-3}T^{-1}$\\
+$\eps,j$ & 比能量、比角动量 & $L^2T^{-2},\ L^2T^{-1}$\\
+$\dd^2\mathcal C_r/(\dd\eps\dd j)$ & 局部轨道源 & $T^2L^{-7}$\\
+$\mathcal G,\dot M$ & 全局数注入谱、质量率 & $T^2L^{-4},\ \mathsf MT^{-1}$\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{极限检验与物理边界}
+$M\to0$、$\sig\to0$ 或 $\rho_\infty\to0$ 时源归零；$s\to\infty$ 时按 $s^{-2}$ 衰减。$s\to0$ 而固定 $\vinf$ 时聚焦密度 $n\propto1/s$，局部源按 $s^{-2}$ 增大，这是理想冷而无限储库的奇异极限。实际适用性会先受到散射反馈、有限供给及非理想边界限制，因此不能外推为任意大的实际率。$r\to R>0$ 时所有源有限；$R\to0$ 的局部源发散但 $r^{1/2}\dd r$ 总贡献可积，点质量中心的真实物理依然不由此理想极限解决。
+
+吸收边界影响两件不同的事：其一，未束缚背景的出向损失锥会改变初态 $f_u$，从而改变整个局部积分；其二，即便仍采用透明初态，若希望保留的束缚轨道不碰撞星体，就要对注入谱另施 $r_p>R$。后者是输出轨道选择，不能替代前者的边界动力学。真实恒星允许暗物质穿透而不碰撞普通物质时，仍应使用有限内部势；穿越星体的轨道周期、近心点和内部驻留时间不再由全程点质量公式给出。
+
+各向异性散射、速度依赖截面或漂移背景都能保留基本守恒律，但一般失去 $K$ 常数和本报告的闭式分布。全 Boltzmann 演化还包括 $b+u$、$b+b$、逆过程和背景耗竭；在此之前不能根据线性源得出引力热坍缩、自引力晕形成或指数增长。本文与量子玻色增强\cite{Budker2023}、流体热积累\cite{Ebadi2026}的差别正是在这些动力学假设上。
+
+\section{结论}
+双未束缚等质量 SIDM 粒子的单次弹性散射，可以在固定外部引力势中产生一个负能量粒子，总能量和总动量始终守恒，不能同时俘获两粒子。在透明中心源、各向同性麦克斯韦背景及常各向同性截面条件下，完整初态测度和无序粒子对计数给出式\eqref{eq:localrate}，并严格导出束缚速度球内常数注入源式\eqref{eq:K}。由双径向分支 Jacobian 得到归一化的局部轨道分布式\eqref{eq:joint}，其平均比束缚能为 $2GM/(5r)$。
+
+全局能量—角动量源由轨道在允许散射区内的驻留时间给出。完整轨道位于源区时，径向积分为半个周期；源区有限时必须保留近、远心点截断。总率的外边界发散来自无限储库和弱束缚轨道，不能解释为实际无限积累。充分能量条件的迷你晕率为式\eqref{eq:Esmall}；精确远心点选择对应速度椭球，并在 $R/R_h\to0$ 时将率提高至其 $24-16\sqrt2$ 倍。独立入射变量积分、实际碰撞抽样、相空间归一化与全局谱积分共同验证了这些结果。捕获后的空间分布应沿无碰撞轨道输运求解，不能用局部源代替。
+
+\appendix
+\section{文献核验与公式来源范围}\label{app:literature}
+原工作目录为空，未发现指定中文文件名的原始 PDF。本研究实际取得并阅读对应 arXiv 公开 PDF 的相关章节，同时核对公开条目元数据；未声称读取不存在的本地文件。表\ref{tab:refs}记录所用版本及重点章节。文中所有标为“本文推导”的结果来自前述模型运算，未归于外部论文。
+\begin{table}[htbp]\centering\small\caption{文献使用记录。页码仅在明确核验时使用；表中主要以章节定位。}\label{tab:refs}
+\begin{tabular}{p{2.1cm}p{3.5cm}p{8.5cm}}\toprule
+文献 & 公开版本 & 本研究使用范围\\\midrule
+Adhikari 等\cite{Adhikari2025}&2207.10638v2&第II.A--B节：截面定义、速率和微观至宏观建模。式(10)采用归一化为1的速度分布，本文改为数密度分布。\\
+Zier 等\cite{Zier2026}&2607.05504v1&第2.1--2.3、4.1节：Boltzmann 平流、碰撞率、双计数和质心散射。式(11)说明粒子对重复统计；式(12)--(13)为质心及出射速度。\\
+Gaidau--Shelton\cite{Gaidau2019}&1811.00557v2&第2.1--2.2、2.4节：局部逃逸速率、核俘获、自俘获和自驱逐。式(2.20)--(2.21)针对已有束缚靶，不作为本文的概率公式。\\
+Zentner\cite{Zentner2009}&0907.3448v2&第II节与附录A：太阳自俘获及入射通量测度。附录式(A.3)为聚焦关系，式(A.7)为一般靶俘获积分。\\
+Budker 等\cite{Budker2023}&2306.12477v1&第2节及4.2节：双连续态俘获的量子描述与玻色增强。仅用于机制比较。\\
+Ebadi--Tanin\cite{Ebadi2026}&2507.11601v2&第II--III节及附录D：热平衡与热积累背景；附录式(D1)--(D3)讨论自由粒子碰撞填充初始束缚区的量级，不提供本文的精确系数或轨道谱。\\\bottomrule
+\end{tabular}\end{table}
+
+Adhikari 等公开条目给出的期刊信息为 \emph{Rev. Mod. Phys.} \textbf{97}, 045004 (2025)。Zier 等的公开条目列出 MNRAS (2026) 及 DOI，但预印本页眉仍为占位卷页，故不补造卷号或页码。Ebadi--Tanin 的 arXiv 条目标题为 \emph{Gravothermal Pile-Up of Collisional Dark Matter Around Compact Objects}，PDF 标题另带前缀 \emph{Making the Subdominant Dominant}；两者指向同一编号。正文参考文献采用已核验的条目标题，不假定其未列出的期刊卷页。
+
+\section{全局谱数值积分的允许角动量上界}
+为了检验式\eqref{eq:global}，对于固定负能量，只有与 $[R,L]$ 相交的轨道贡献。由式\eqref{eq:radial}得 $j^2\le2r(\mu+\eps r)$。该抛物线在 $r=a_{\rm orb}$ 最大，因此令
+\begin{equation}
+ r_* =\operatorname{clip}(a_{\rm orb},R,L),\quad
+ j_{\max,\rm src}(\eps)=\sqrt{\max[0,2r_*(\mu+\eps r_*)]}.
+\end{equation}
+谱归一化使用 $-\mu/R<\eps<0$、$0<j<j_{\max,\rm src}$。在 $j^2=2R(\mu+\eps R)$ 与 $j^2=2L(\mu+\eps L)$ 的实根处分段，避免把源边界附近导数不光滑处误认为数值噪声。之后用式\eqref{eq:timeint}而不是对端点奇异核直接抽样，积分结果再与独立位置空间总率比较。
+
+\section{误差解释、可复现数据与公式审计}
+代码将解析预测与入射速度数值积分放在不同模块；碰撞 Monte Carlo 使用显式末态速度判据，不调用解析俘获率或用理论 $p(x,y)$ 生成俘获样本。比较表从实际 CSV 结果自动写入。直方图误差由批次间变化估计，保留同批归一化导致的相关性；本报告不给无根据的有效独立自由度。确定性积分误差通过加密收敛和与独立公式比较描述，浮点近零偏差不是理论可信区间。
+
+候选公式核验结果是：双未束缚域内的单次俘获概率、局部率、$b$ 阈值累积率、常数速度源、局部联合分布、有限源区总率及充分能量条件下的迷你晕主项均成立。必要的限定是：概率公式的初态域不能删除；$b$ 不能替代初态逃逸阈值；迷你晕能量限制只是充分条件；全局完整周期形式只能用于完整轨道处于源区的情形。精确远心点条件已在第7节单独求出。
+
+交付数据还记录了随机种子、每批样本数、守恒误差、二维单元比较、不同积分分辨率及基准 CGS 率；7项自动检验覆盖独立聚焦积分、原碰撞积分、守恒律、相空间归一化、轨道驻留时间、远心点椭球等价性和物理标度。软件依赖及复现流程另见项目 README，不混入物理推导。
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

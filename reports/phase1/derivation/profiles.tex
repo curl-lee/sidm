@@ -1,0 +1,121 @@
+\nextp
+\section{解析极限与有限散射区域}\label{s:limits}
+\subsection{完整均匀源的两次显式计算}
+先取点质量、$W=1,\chi=1$，允许所有负能轨道，初始 $f_b=0$。任一轨道整段历史有源，故式 \eqref{t:char} 精确给出 $f_b=Q_0t$。在固定半径取球速度坐标，第一种计算为
+\begin{equation}
+ n_b(r,t)=4\pi Q_0t\int_0^{\sqrt{2\mu/r}}v^2\dd v
+ =\frac{4\pi}{3}Q_0t(2\mu/r)^{3/2},\qquad
+ \Gi(r)=\frac{4\pi}{3}Q_0(2\mu/r)^{3/2}.
+ \label{p:ideal}
+\end{equation}
+第二种计算从每轨道的出生率 $S=8\pi^2 Q_0j\Tr$ 出发。令 $U=2(\mu/r-E)$，把式 \eqref{r:avgA} 的内层 $j$ 从 0 积到 $r\sqrt U$、外层 $E$ 从 0 积至 $\mu/r$。先乘入 $2/(\Tr |v_r|)$ 与球壳体积倒数，再用 $x=U-j^2/r^2$，得到
+\begin{align}
+ \Gamma&=\frac{\left(8\pi^2\right)2}{4\pi r^2}Q_0\int_0^{\mu/r}\dd E
+          \int_0^{r\sqrt U}\frac{j\dd j}{\sqrt{U-j^2/r^2}}\nonumber\\
+ &=\frac{4\pi}{r^2} Q_0\int_0^{\mu/r}\frac{r^2}{2}\int_0^U
+                    \frac{\dd x}{\sqrt{x}}\,\dd E
+  =4\pi Q_0\int_0^{\mu/r}\sqrt{2(\mu/r-E)}\,\dd E\nonumber\\
+ &=2\pi Q_0\int_0^{2\mu/r} w^{1/2}\dd w
+ =\frac{4\pi}{3}Q_0(2\mu/r)^{3/2}. \label{p:ideal2}
+\end{align}
+最后一步 $w=2(\mu/r-E)$。两条计算独立处理了速度体积与轨道驻留的角度系数。理想情形向内数密度发散，却有有限包围质量：
+\begin{equation}
+ M_b(<r,t)=4\pi m_\chi\int_0^r x^2t\Gi(x)\dd x
+ =\frac{32\pi^2}{9}m_\chi Q_0 t(2\mu)^{3/2}r^{3/2}.
+ \label{p:mid}
+\end{equation}
+向外 $n_b\to0$，但 $M_b(<r)\propto r^{3/2}$ 使全空间总量发散。点势在任意小半径都有效、无限背景持续散射，都是这个局部标定模型的一部分。若只保留部分完整有源轨道，则每条保留轨道仍有 $f_b=Q_0t$，当地速度积分也必须限制在相应子集。式 \eqref{p:ideal} 用了整个负能速度球。
+
+\nextp
+\subsection{球壳源的轨道变量与远心点筛选}
+有限 $0<R<L$ 时式 \eqref{r:avgB} 是严格的二维积分。考察两组轨道变量。先取 $a>0,0<e<1$，$E=\mu/(2a),\ j^2=\mu a(1-e^2)$。因 $\pd E/\pd e=0$，行列式绝对值是 $[\mu/(2a^2)](\mu ae/j)$。再取 $\Tr>0,0<j<j_c$，$E=(2\pi\mu/\Tr)^{2/3}/2$ 给出 $|\dd E/\dd\Tr|=2E/(3\Tr)$。于是
+\begin{align}
+ S\,|\dd\eps\dd j|&=8\pi^3 Q_0\mu^{3/2}a^{1/2}e\,\F\,\dd a\,\dd e,\nonumber\\
+ \frac{\dd^2\dot N}{\dd\Tr\,\dd j}
+ &=\frac{16\pi^2}{3}Q_0 j E\F .
+ \label{p:variables}
+\end{align}
+两式各自对 $\F=0$ 的区域自动归零。有筛选时再乘 $\chi$。用 $p=r_p=a(1-e)$ 替换 $e$，$|\dd e|=\dd p/a$。实际对 $(a,p)$ 积分可取 $a>R/2$、$\max(0,2a-H)<p<\min(a,L,2a-R)$，其中 $r_a=2a-p$。用 $z=a/(a+L)$ 将无穷半长轴压到 $z=1$，$\dd a=L\dd z/(1-z)^2$。$m_b$ 的解析差分已完成偏近点角积分。
+\par
+有限轨道尺度模型取 $r_a\le H$。在出生或观测半径 $b<H$，径向二次式 $D(x)=-2Ex^2+2\mu x-j^2$ 在两转折点间非负。既然 $b$ 已在允许区，$D(H)\le0$ 要求 $H$ 位于外根以外。代回 $E=\mu/b-v^2/2,\ j=bv_\perp$ 得
+\begin{align}
+ v_r^2+(1-b^2/H^2)v_\perp^2 &\le 2\mu(1/b-1/H),\nonumber\\
+ \phi_H(b)\equiv\frac{\int_{\mathcal B_b}\chi\,\dd^3v}{4\pi\ve^3(b)/3}
+ &=\frac{(1-b/H)^{3/2}}{1-b^2/H^2}=\frac{\sqrt{1-b/H}}{1+b/H}. \label{p:ellipse}
+\end{align}
+第二行由椭球的径向半轴 $\ve\sqrt{1-b/H}$ 及两个切向半轴 $\ve/\sqrt{1+b/H}$ 相乘而得。$b\ge H$ 的连续速度体积为零。在式 \eqref{r:global} 的出生积分须乘 $\phi_H$，有限 $H$ 时 $r>H$ 确无保留轨道。
+\par
+弱束缚 $E\to0^+$ 且固定 $j$ 时，式 \eqref{o:S} 的单程时间趋于
+\[
+ I_0(j)=\int_{\max(R,j^2/(2\mu))}^L \frac{b\,\dd b}{\sqrt{2\mu b-j^2}},
+ \qquad \F\sim\frac{(2E)^{3/2}}{\pi\mu}I_0(j).
+\]
+若 $j^2\ge2\mu L$ 则极限积分为零。对有内点的区间，置 $y=\sqrt{2\mu b-j^2}$ 得原函数 $(y^3/3+j^2y)/(2\mu^2)$。$S\to16\pi^2Q_0j I_0$ 有限，即使 $g$ 随周期发散。$j\to0$ 时 $I_0$ 有限，$\dd j$ 谱正比 $j$。在深端 $E_\star=\mu/R$ 以上无出生。置 $E=E_\star-\delta,\ b=R+x$，则 $0<x<R^2\delta/\mu+O(\delta^2)$，$\mu/b-E=\delta-\mu x/R^2+O(x^2)$。式 \eqref{o:SE} 给出 $S_E\sim (32\sqrt2\pi^2/3)Q_0 R^4\delta^{3/2}/\mu$，其中 $2/3$ 来自 $\int_0^1\sqrt{1-u}\dd u$。
+
+\nextp
+\subsection{从出生半径到观测半径的积分核}
+将式 \eqref{o:S} 放回式 \eqref{r:avgA}，把出生半径记为 $b$。各因子非负，可先积分两半径共享的角动量。设 $A=2r(\mu-Er),\,B=2b(\mu-Eb)$，则 $r|v_r(r)|=\sqrt{A-j^2}$、$b|v_r(b)|=\sqrt{B-j^2}$。上限为 $j_<=\sqrt{\min(A,B)}$，$E< E_u=\mu/\max(r,b)$。若 $H=\infty$，$j_\ell=0,E_\ell=0$；有限 $H$ 时只取 $r,b<H$ 且
+\begin{equation}
+ j_\ell^2=[2H(\mu-EH)]_+,\qquad
+ E_\ell=\max\{\mu/(2H),\ \mu/(H+r),\ \mu/(H+b)\}.
+ \label{p:cuts}
+\end{equation}
+这是因为 $a\le H,\ D(H)\le0,\ j_\ell^2\le A,B$。例如 $2H(\mu-EH)\le 2r(\mu-Er)$ 在 $r<H$ 时约成 $E\ge\mu/(H+r)$。空能量区间贡献为零。置 $x=\sqrt{j_<^2-j^2}$，$j\dd j=-x\dd x$，另外一个根号变成 $\sqrt{x^2+|A-B|}$，得到
+\begin{align}
+ \int_{j_\ell}^{j_<}\frac{j\,\dd j}{\sqrt{A-j^2}\sqrt{B-j^2}}
+ &=\int_0^{\sqrt{j_<^2-j_\ell^2}}\frac{\dd x}{\sqrt{x^2+|A-B|}}
+ =\operatorname{arsinh}\sqrt{\frac{j_<^2-j_\ell^2}{|A-B|}} . \label{p:jint}
+\end{align}
+故 $\Gm(r)=\int_R^{\min(L,H)}K_H(r,b)\dd b$，其中正核为
+\begin{equation}
+ K_H(r,b)=\frac{8\pi Q_0 b}{r}
+ \int_{E_\ell}^{E_u}\frac{\dd E}{\Tr(E)}
+ \operatorname{arsinh}\sqrt{\frac{\min(A,B)-j_\ell^2}
+                  {2|r-b|\,|\mu-E(r+b)|}} . \label{p:kernel}
+\end{equation}
+从出生的 $16\pi^2$ 乘双程概率的 2，再除 $4\pi r^2$，并乘两个径向速度的分子 $rb$，即得外面的 $8\pi b/r$。括号只在允许区内取值。核有互易性 $r^2K_H(r,b)=b^2K_H(b,r)$；这是两次径向驻留测度在交换半径时的对称性。$K_H$ 的单位是密度增长率除以长度。
+\par
+当 $A=B$ 时原函数的上界含对数奇性。$A-B=2(r-b)[\mu-E(r+b)]$，故数值时必须在 $b=r$ 及 $E=\mu/(r+b)$ 分段；二者同时相等时仍可积。对任一子区间 $[l,u]$，取 $x=l+(u-l)\sin^2\eta$、$\dd x=2(u-l)\sin\eta\cos\eta\dd\eta$，$0<\eta<\pi/2$。此代换消除单根倒数，并使对数在端点以可积权重出现。数值节点在开区间，保持真实积分边界。此二维表达与沿出生椭圆、局部速度球的表达可相互比较。
+
+\nextp
+\subsection{无远心筛选时的无量纲核与局部斜率}
+取 $H=\infty$，令 $y=b/r,\ u=Er/\mu$。$E$ 的 Jacobian 为 $\mu/r$，$\Tr^{-1}=(2\mu u/r)^{3/2}/(2\pi\mu)$。在式 \eqref{p:kernel} 的根号内约去 $2\mu r$，得 $K_\infty(r,b)=\Gi(r) k(y)/r$，其中
+\begin{align}
+ k(y)&=\frac{3y}{\pi}\int_0^{\min(1,1/y)} u^{3/2}
+ \operatorname{arsinh}\sqrt{\frac{\min[1-u,y(1-yu)]}
+            {|1-y|\,|1-(1+y)u|}}\,\dd u,\nonumber\\
+ k(y)&=y^{-1/2}k(1/y),\qquad \int_0^\infty k(y)\dd y=1 . \label{p:shape}
+\end{align}
+互易式来自 \eqref{p:kernel} 的对称性和 $\Gi\propto r^{-3/2}$；归一化由 $R\to0,L\to\infty$ 的全源积分或式 \eqref{p:ideal2} 得到。设 $X=R/r,\ Y=L/r,\ I=\int_X^Y k(y)\dd y$。由于 $r\dd X/\dd r=-X$、$r\dd Y/\dd r=-Y$，移动积分限给出一个不需要数值微分的斜率公式：
+\begin{equation}
+ \frac{\Gm(r)}{\Gi(r)}=I,\qquad
+ \boxed{\ \bar\alpha(r)=-\frac{\dd\ln\Gm}{\dd\ln r}
+      =\frac32+\frac{Yk(Y)-Xk(X)}{I}\ } . \label{p:slope}
+\end{equation}
+其定义要求 $r\ne R,L$。$y\to1$ 时 $\operatorname{arsinh}z=\ln(2z)+o(1)$ 在固定内点给出 $-\tfrac12\ln|1-y|$。另一个能量对数在 $u=1/(1+y)$ 可积，端点项也可积。由 $\int_0^1u^{3/2}\dd u=2/5$，有 $k(y)=-(3/(5\pi))\ln|1-y|+O(1)$。因此 $\Gm$ 连续，但理想硬内界的 $\bar\alpha$ 向负方向、硬外界向正方向对数发散。边界附近的有限宽度幂律拟合依赖所选区间。
+\fig{slopes}{.90}{fig:slopes}{左为 $R/L=0.02$、所有远心点保留时的解析核局部斜率。两竖线处导数无有限值。右为真实有限年龄的 $\Gamma$，用配对速度样本在 $\ln r\pm0.02$ 作中心差分，误差棒为抽样标准误；仅绘两端均有可测信号的半径。}
+
+\nextp
+\subsection{内侧、壳内与外侧的渐近系数}
+在式 \eqref{p:shape} 中令 $y\downarrow0$，对 $0<u<1$ 固定，有根号内比值趋近 $y/(1-u)$；$\operatorname{arsinh}z\sim z$。为控制上端，可拆出 $1-u=O(y)$ 的薄层，置 $1-u=yv$。该层内角积分在 $v\simeq1$ 只有可积对数，总贡献 $O(y)$；其余区间在除以 $\sqrt y$ 后由常数乘 $(1-u)^{-1/2}$ 控制。于是
+\begin{align}
+ k(y)&\sim\frac3\pi y^{3/2}\int_0^1\frac{u^{3/2}}{\sqrt{1-u}}\dd u
+ =\frac3\pi y^{3/2}\,2\int_0^{\pi/2}\sin^4\eta\,\dd\eta
+ =\frac98 y^{3/2},\nonumber\\
+ k(y)&\sim\tfrac98 y^{-2}\quad(y\to\infty). \label{p:kasy}
+\end{align}
+第二步取 $u=\sin^2\eta$，用 $\sin^4\eta=(3-4\cos2\eta+\cos4\eta)/8$；第二行用互易性。现在在式 \eqref{p:slope} 的相应出生区间积分：
+\begin{align}
+ r\gg L:\quad & I\sim \tfrac9{20}(L^{5/2}-R^{5/2})r^{-5/2},&
+ \Gm&\sim\tfrac{6\pi}{5}Q_0\mu\sqrt{2\mu}\,(L^{5/2}-R^{5/2})r^{-4},\nonumber\\
+ r\ll R:\quad & I\sim \tfrac98 r(1/R-1/L),&
+ \Gm&\sim 3\pi Q_0\mu\sqrt{2\mu}\,(1/R-1/L)r^{-1/2}.
+ \label{p:tails}
+\end{align}
+在两个尺度都分离的壳内 $R\ll r\ll L$，利用 $\int k=1$，缺少的两段分别为
+\begin{equation}
+ 1-I=\tfrac9{20}(R/r)^{5/2}[1+o(1)]+\tfrac98(r/L)[1+o(1)] .
+ \label{p:middle}
+\end{equation}
+因此 $3/2$ 只在这个双尺度区间及完整源中出现。外侧包围数的余量 $\propto r^{-1}$，内侧包围数 $\propto r^{5/2}$，总量两头均可积。$r\ll R$ 的结论使用延伸到中心的透明点势。图 \ref{fig:mainrate} 比较主结果。
+\fig{06_growth}{.97}{fig:mainrate}{径向数密度增长率。左上以 $\Gamma_*(L)$ 为单位，依次比较完整源、有限散射壳、两种远心筛选及 $t=0.1T_L$ 的真实瞬时球壳值。右上改变源外半径，相对完整源归一。下图在相同体积箱内用瞬时值除以相位平均值；与两年龄同色的竖虚线是各自的飞行前沿。前沿外的零值在该面板可见。}

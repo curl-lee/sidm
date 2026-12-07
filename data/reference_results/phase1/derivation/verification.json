@@ -1,0 +1,29 @@
+{
+  "velocity_vs_orbits": 3.9959276443291003e-07,
+  "halo_count": 7.845686322838219e-10,
+  "finite_shell_max_combined_se": 3.761730596652501,
+  "flux_max_combined_se": 0.7380974187207398,
+  "inner_coefficient_ratio": 0.9995540000870065,
+  "outer_coefficient_ratio": 0.9998726305519664,
+  "refined_outer_bin_combined_se": 0.8964588529368993,
+  "physical_at_L_and_TL": {
+    "solar1": {
+      "rate_g_s": 0.0020098582041780575,
+      "enclosed_g": 34986.71338458548,
+      "growth_cm-3_s-1": 1.043609905404517e-22,
+      "n_cm-3": 3.624676397909961e-15
+    },
+    "solar10": {
+      "rate_g_s": 0.06357682206288714,
+      "enclosed_g": 35005750.888982505,
+      "growth_cm-3_s-1": 3.3001842897911395e-24,
+      "n_cm-3": 3.624685170471756e-15
+    },
+    "massive": {
+      "rate_g_s": 2008485.308006606,
+      "enclosed_g": 349422626606527.1,
+      "growth_cm-3_s-1": 1.0435485490693173e-19,
+      "n_cm-3": 3.624626131262328e-11
+    }
+  }
+}

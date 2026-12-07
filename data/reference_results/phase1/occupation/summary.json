@@ -1,0 +1,12 @@
+{
+  "global_numeric": 96.11624015848476,
+  "global_analytic": 96.11624015815411,
+  "global_relative_error": 3.44013706410351e-12,
+  "source_total_unit": 96.11624015815411,
+  "MC_seed": 6172026,
+  "MC_batches": 12,
+  "MC_points_per_batch": 100000,
+  "phase_example_D": 0.3947936139867783,
+  "radial_tests": 24,
+  "ODE_tests": 6
+}

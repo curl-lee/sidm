@@ -1,0 +1,104 @@
+\partpage
+\section{有限年龄下实际空间密度的精确解}\label{sec:exact}
+\subsection{固定观测半径上的偏导数}
+用 $\chi_h(\eps,j)=\Ind_{r_a\le H}$ 表示可选的远心点选择，$H=R_h$，保留所有轨道时 $\chi_h=1$。它是沿轨道守恒的分类条件。以下公式允许这个选择。无下标的 $S$ 始终指式 \eqref{eq:S} 中的全注入谱。令 $z=(\bm r,\bm v)$、$\varphi_\tau z$ 为 Hamilton 流，
+\begin{equation}
+ \dot{\bm r}=\bm v,\qquad \dot{\bm v}=-\nabla\Phi,\qquad
+ \partial_t f_b+\bm v\cdot\nabla_{\bm r} f_b-\nabla\Phi\cdot\nabla_{\bm v}f_b
+ =Q_0 W(r)\Ind_{\eps<0}\chi_h,\qquad f_b(z,0)=0 .
+ \label{eq:boltz}
+\end{equation}
+左边分别表示固定相空间点的时间变化、位置平流和引力加速造成的速度平流。散射后的粒子在两体碰撞中获得初值，此后只受固定的中心引力。守恒的 $\eps,j$ 决定轨道形状，平近点角则以 $\Omega$ 持续推进。对到达 $z$ 的轨道取 $z(t')=\varphi_{t'-t}z$，链式法则把左边变为 $\dd f_b(z(t'),t')/\dd t'$。由初值得
+\begin{equation}
+ f_b(z,t)=\int_0^t Q_b(\varphi_{-\tau}z)\chi_h\,\dd\tau
+   =Q_0\Ind_{\eps<0}\chi_h\int_0^t W(r(-\tau))\,\dd\tau .
+ \label{eq:char}
+\end{equation}
+这等于现在这个相空间元沿反向轨道在源区内累计的注入。定义 $B_r=\{\bm v:v^2<2\mu/r\}$，$\Gamma(r,t)\equiv\partial_t n_b(r,t)$。源定常，反向轨迹只依赖时差。固定 $r$ 后，被积函数有界，速度球有限。于是
+\begin{equation}
+ \boxed{\Gamma(r,t)=Q_0\int_{B_r}\!\dd^3v\;\chi_h W(r(-t))}. \label{eq:exact}
+\end{equation}
+\begin{align}
+ n_b(r,t)&=\int_{B_r}\! f_b(z,t)\,\dd^3v=\int_0^t\Gamma(r,\tau)\dd\tau,\qquad
+ \rho_b(r,t)=m_\chi n_b(r,t),\nonumber\\
+ M_b(<r,t)&=4\pi m_\chi\int_0^r b^2\dd b\int_0^t\Gamma(b,\tau)\dd\tau .
+ \label{eq:realmass}
+\end{align}
+在窗口跳变点取单侧极限或球壳平均。式 \eqref{eq:exact} 说明持续注入时增长率就是一批同龄新生粒子飞行 $t$ 后的体积分布（按单位出生时间归一化）。总密度还须叠加自零至 $t$ 的全部年龄。故 $0\le\Gamma(r,t)\le\Gid(r)$，其中 $\Gid(r)=Q_0(4\pi/3)\ve^3(r)$。在 $t=0^+$ 和非边界半径，增长率等于被选轨道的当地出生率。
+\subsection{正向计算累计质量}
+以 $z_0=(\bm b,\bm w)$ 记出生相空间点，$r_\tau(z_0)$ 表示其向前飞行 $\tau$ 后的半径。Hamilton 流的六维体积 Jacobian 为 1。因此累计质量还有一个独立的正向表示，
+\begin{equation}
+ M_b(<r,t)=m_\chi\int_0^t\!\dd\tau\int\dd^3b\,\dd^3w\,
+ Q_b(z_0)\chi_h(z_0)\Ind_{r_\tau(z_0)<r}.
+ \label{eq:forwardmass}
+\end{equation}
+从观测半径回溯可计算式 \eqref{eq:realmass}，从出生位置出发对壳内粒子计数则计算式 \eqref{eq:forwardmass}。
+
+\partpage
+\subsection{连续性方程和穿过球面的通量}\label{sec:flux}
+将 $f_b$ 在 $\eps\ge0$ 取为零，在整个速度空间积分式 \eqref{eq:boltz}。速度散度在无穷远的表面项消失，逃逸面 $\eps=0$ 是 Hamilton 流的不变面，$\mathrm d\eps/\mathrm dt=0$。这个做法自动包含对随 $r$ 变化的速度域求导时的边界抵消。记 $\J(r,t)=\int v_r f_b\dd^3v=n_bu_r$，在 $n_b=0$ 处用通量本身定义，则
+\begin{align}
+ \boxed{\partial_t n_b+\frac{1}{r^2}\partial_r\!\left(r^2\J\right)=\mathcal C_h(r)},\quad
+ &\mathcal C_h(r)= Q_0 W(r)\!\int_{B_r}\!\chi_h\dd^3v ,\label{eq:continuity}\\
+ \partial_t M_b(<r,t)=m_\chi\!\left[
+ 4\pi\int_0^r b^2\mathcal C_h(b)\dd b-4\pi r^2\J(r,t)\right].& \label{eq:fluxmass}
+\end{align}
+当地增长率等于新生贡献减去净外流散度。在 $H=\infty$ 时 $\mathcal C_h=\mathcal C_{\rm cap}$。球对称只要求平均通量沿径向，允许 $\J\ne0$。刚打开源时通量为零。若源在每条相关轨道上恒定，分布在两个径向分支间始终对称，通量也为零。有限源区一般使两支在过去经历的源区时间不同。把平均分布单独代入通量会丢失这个差异。
+\subsection{年龄、相位平均与动力学相位混合}
+在一条椭圆上写 $W(\theta)$，$\theta(t)=\theta(0)+\Omega t$。平均式 \eqref{eq:char} 的当前相位，平移不改变均匀测度，得到 $\langle f_b\rangle_\theta=Q_0\chi_h t\F$，对任意年龄均成立。若 $t=k\Tr+\delta$，$0\le\delta<\Tr$，则
+\begin{equation}
+ \frac{f_b}{Q_0}=k\Tr\F+\int_0^\delta W(\theta-\Omega\tau)\dd\tau,\quad
+ |f_b-Q_0\chi_h t\F|\le Q_0\chi_h\Tr\F(1-\F)
+ \label{eq:mix}
+\end{equation}
+（左式限于 $\chi_h=1,\eps<0$）。后一界来自周期内 $W-\F$ 的正部与负部，其各自积分的绝对值均为 $\Tr\F(1-\F)$。$t\ll\Tr$ 时只看见一段出生相位。$t\sim\Tr$ 时应保留余段。$t\gg\Tr$ 时累计占据除以 $t$ 的调制很小。整数周期时同一轨道的累计值在所有相位相等，但固定相位的瞬时导数仍为 $Q_0\chi_h W(\theta-\Omega t)$。
+\par
+数学上的平均可立即做。动力学混合还需要频率有展宽，使某观测箱内 $t\,|\Delta\Omega|\gg1$。Kepler 频率仅依赖 $E$。同能量、不同 $j$ 没有频率剪切。当 $E\to0$ 时 $\Tr\to\infty$，不能为所有轨道指定统一的混合时间。对固定 $r>0$，由 \eqref{eq:mix} 的逐轨极限及 $0\le f_b/t\le Q_0$ 的控制收敛可得 $n_b(r,t)/t\to\Gam(r)$。这一步本身不能证明每个相位的瞬时导数收敛。
+\subsection{有限年龄的传播外缘}
+由 $|\dot r|\le v<\sqrt{2\mu/r}$ 对飞行时间积分。年龄 $\le t$ 的粒子全部落在
+\begin{equation}
+ \big[R^{3/2}-\tfrac32\sqrt{2\mu}\,t\big]_+^{2/3}
+ \le r\le r_f(t)\equiv\big[L^{3/2}+\tfrac32\sqrt{2\mu}\,t\big]^{2/3}.
+ \label{eq:front}
+\end{equation}
+若选择 $\chi_h$，上界再与 $H$ 取较小值。从 $L$ 向外的近径向、近抛物线轨道任意逼近未截断上界。固定有限年龄在 $r>r_f$ 的密度和增长率严格为零。
+
+\partpage
+\section{轨道平均后的径向密度与增长率}\label{sec:projection}
+\subsection{由轨道注入谱投影}
+在 $\dd t$ 内，注入到轨道元的粒子数为 $S\chi_h\,\dd\eps\,\dd j\,\dd t$。在该轨道族上均匀平均相位时，落在 $[r,r+\dd r]$ 内的比例是 $p_r\dd r$。不同轨道上的粒子数相加，除以球壳体积 $4\pi r^2\dd r$，便得到
+\begin{equation}
+ \boxed{\Gam(r)\equiv\partial_t\overline n_b(r,t)
+   =\frac{1}{4\pi r^2}\!\int_{\mathcal D(r)}\!S(\eps,j)\chi_h
+     \frac{2}{\Tr|v_r(r;\eps,j)|}\,\dd\eps\,\dd j .}
+ \tag{A}\label{eq:A}
+\end{equation}
+这里及以下，$\overline n_b$ 表示先对分布函数平均轨道相位，再在观测半径取速度积分。其积分域可直接由式 \eqref{eq:vr} 给出
+\begin{equation}
+ \mathcal D(r):\quad -\frac{\mu}{r}<\eps<0,\quad
+ 0\le j\le j_r(\eps)=r\sqrt{2(\eps+\mu/r)}\le j_c(-\eps).
+ \label{eq:Ddomain}
+\end{equation}
+这正是 $r_p\le r\le r_a$。另须与轨道源区有交集，已由 $S$ 自身实现。$\chi_h$ 是对整条轨道的选择。相比之下，截掉观测半径 $r>L$ 会丢失移动到源区外的粒子。
+\subsection{由观测点的速度体积独立推导}
+固定 $\bm r$，先在垂直于径向的速度平面内积分方位角，再把 $v_\perp$ 换为 $j/r$。对 $\pm v_r$ 分别换元 $\eps$。相位平均分布在两分支相同，有
+\begin{equation}
+ \boxed{\overline n_b(r,t)=
+ \frac{4\pi}{r^2}\int_{\mathcal D(r)}
+ \frac{j\,\overline f_{b,h}(\eps,j,t)}{|v_r|}\,\dd\eps\,\dd j},\quad
+ \overline f_{b,h}=\chi_h\,tS/g .
+ \tag{B}\label{eq:B}
+\end{equation}
+此处 $4\pi=2\pi\times2$ 全部来自速度空间，位置固定，无位置球面角积分。一般有限时间的 $f_b$ 要将两个分支的值分别相加。代入 $g=8\pi^2 j\Tr$ 后，式 \eqref{eq:B} 的时间导数逐项化为式 \eqref{eq:A}，因为 $4\pi j/(r^2 g)=1/(2\pi r^2\Tr)$。再代入 \eqref{eq:fbar} 得到对有限源区可计算的形式
+\begin{align}
+ \boxed{\overline n_b(r,t)=\frac{4\pi Q_0t}{r^2}
+  \int_{\mathcal D(r)}\frac{j\F\chi_h}{|v_r|}\,\dd\eps\,\dd j} ,\tag{E}\label{eq:E}\\
+ \boxed{\Gam(r)=\frac{4\pi Q_0}{r^2}
+  \int_{\mathcal D(r)}\frac{j\F\chi_h}{|v_r|}\,\dd\eps\,\dd j}. \tag{F}\label{eq:Fden}
+\end{align}
+$\overline\rho_b=m_\chi t\Gam$。将 \eqref{eq:A} 按体积积到半径 $r$，内层驻留概率即为式 \eqref{eq:cdf}，从而
+\begin{equation}
+ \overline M_b(<r,t)=m_\chi t\int S(\eps,j)\chi_h P_{<r}(\eps,j)\,\dd\eps\,\dd j .
+ \label{eq:mbar}
+\end{equation}
+式 \eqref{eq:A}、\eqref{eq:B}、\eqref{eq:E}、\eqref{eq:Fden} 对相位平均的系综给出严格的线性增长。实际有限年龄下的 $\Gamma,n_b,M_b$ 分别由式 \eqref{eq:exact}、\eqref{eq:realmass}、\eqref{eq:forwardmass} 取得。

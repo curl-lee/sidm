@@ -1,0 +1,143 @@
+\nextp
+\section{能量、角动量与出生轨道}\label{s:orbit}
+\subsection{从中心力方程确定可达半径}
+中心力矩为零，$\dd(\bm r\times\bm v)/\dd t=\bm r\times[-\mu\bm r/r^3]=0$。在轨道平面分解速度 $v^2=v_r^2+v_\perp^2$，有 $j=r v_\perp$。取 $E=-\eps>0$，能量守恒写为
+\begin{equation}
+ v_r^2=2(\mu/r-E)-j^2/r^2,\qquad r^2v_r^2=-2Er^2+2\mu r-j^2.
+ \label{o:vr}
+\end{equation}
+转折点为右端二次式的实根。判别式要求 $\mu^2-2Ej^2\ge0$，由求根公式有
+\begin{equation}
+ a=\frac{\mu}{2E},\quad j_c(E)=\frac{\mu}{\sqrt{2E}},\quad
+ e=\sqrt{1-\frac{2Ej^2}{\mu^2}},\quad
+ r_{p,a}=\frac{\mu\mp\sqrt{\mu^2-2Ej^2}}{2E}=a(1\mp e).
+ \label{o:turn}
+\end{equation}
+势阱内的可达区为二根之间。从 $v_r=j\,(-\dd(1/r)/\dd\phi)$ 及径向牛顿方程得 $(1/r)''+1/r=\mu/j^2$，撇号为极角导数。积分解为 $1/r=(\mu/j^2)[1+e\cos(\phi-\phi_p)]$，由两根可识别 $a,e$ 是椭圆半长轴与偏心率。$j\to0^+$ 时 $r_p\to0,r_a\to2a$，$j=j_c$ 时二根并合为圆。
+\subsection{固定一个观测球与固定一条轨道}
+给定 $r$ 时，$v^2=2(\mu/r-E)\ge0$ 限定 $0<E\le\mu/r$，式 \eqref{o:vr} 又要求 $j^2\le j_r^2=2r(\mu-Er)$。即
+\begin{equation}
+ {\cal D}(r): -\mu/r<\eps<0,\quad 0\le j\le j_r,\qquad
+ j_c^2-j_r^2=\frac{(\mu-2Er)^2}{2E}\ge0 .
+ \label{o:dom}
+\end{equation}
+$\eps=-\mu/r$ 仅有静止末态，连续积分可略。局部与全局边界只在 $a=r$ 相切。$j=j_r$ 时若 $r<a$ 为近心点，若 $r>a$ 为远心点。局部产生的轨道还必须满足出生半径位于窗口内。
+\fig{03_orbits}{.93}{fig:orbits}{左为全局圆轨道界、两个边界半径的局部可达界。右为每单位正束缚能及比角动量的全局注入谱 $S/(Q_0L^2)$，取 $R/L=0.02$。白色在允许域或有源域之外。对数坐标只用于显示。}
+
+\nextp
+\subsection{速度 Jacobian 和局部联合概率}
+在固定 $\bm r$ 处取速度柱坐标 $(v_r,v_\perp,\phi_v)$。速度平面极坐标的行列式为 $v_\perp$，球对称使关于径向轴的 $\phi_v$ 积分给出 $2\pi$。对每一符号支，取有向变量 $(v_r,v_\perp)\mapsto(\eps,j)$：
+\begin{equation}
+ \frac{\pd(\eps,j)}{\pd(v_r,v_\perp)}
+ =\begin{pmatrix}v_r&v_\perp\\0&r\end{pmatrix},\qquad
+ |\det|=r|v_r|,\qquad
+ \dd^3v\big|_\pm=\frac{2\pi j}{r^2|v_r|}\dd\eps\,\dd j .
+ \label{o:jac}
+\end{equation}
+对依赖符号的函数 $A$，积分得到 $(2\pi/r^2)\int_{\mathcal D}j(A_++A_-)\dd\eps\dd j/|v_r|$。对均匀新生源，两个分支相等。于是
+\begin{align}
+ \frac{\dd^2\mathcal C_r}{\dd\eps\,\dd j}
+  &=\frac{4\pi Q_0 W(r) j}{r^2\sqrt{2(\eps+\mu/r)-j^2/r^2}}, \label{o:joint}\\
+ |v_r|&=\frac1r\sqrt{(j_r-j)(j_r+j)}. \nonumber
+\end{align}
+当 $j_r>0$ 时，上界的奇性按 $(j_r-j)^{-1/2}$ 可积。等号处不能对重合的根再按两条独立轨道计数。接下来用归一化的变量检查尺度和角度系数。固定有源半径 $r$，置 $x=\eps/(\mu/r),\,y=j/(r\ve)$。这是对角缩放，行列式绝对值为 $(\mu/r)r\ve$，并有 $|v_r|=\ve\sqrt{1+x-y^2}$。除以 $\Cz=4\pi Q_0\ve^3/3$，用 $\mu/r=\ve^2/2$ 得
+\begin{equation}
+ p(x,y\mid r)=\frac{\dd^2\mathcal C_r}{\Cz\,\dd x\,\dd y}
+ =\frac{3y}{2\sqrt{1+x-y^2}},
+ \quad -1<x<0,\quad 0<y<\sqrt{1+x}.
+ \label{o:xy}
+\end{equation}
+作 $z=1+x-y^2,\ \dd z=-2y\dd y$。固定 $x$ 时 $z$ 从 $1+x$ 降到 0。反过来固定 $y$ 时 $x$ 从 $y^2-1$ 增到 0。因此两个边缘谱与归一化分别是
+\begin{align}
+ p(x)&=\tfrac34\int_0^{1+x}z^{-1/2}\dd z=\tfrac32\sqrt{1+x},&
+ \int_{-1}^{0}p(x)\dd x&=[(1+x)^{3/2}]_{-1}^0=1,\nonumber\\
+ p(y)&=\tfrac32 y\int_{y^2-1}^0\frac{\dd x}{\sqrt{1+x-y^2}}=3y\sqrt{1-y^2},&
+ \int_0^1p(y)\dd y&=\tfrac32\int_0^1\sqrt z\,\dd z=1 .
+ \label{o:marg}
+\end{align}
+局部谱同时允许很弱的束缚能和很小的角动量。它仅给出一个出生球上的条件分布，将不同 $r$ 的条件分布等权叠加会改变总注入谱。
+
+\nextp
+\subsection{局部谱如何叠加为全局注入率}
+记 $s_0$ 为出生半径。其体积元为 $s_0^2\sin\vartheta\,\dd s_0\dd\vartheta\dd\phi$。在球对称源上，$\vartheta\in[0,\pi]$ 和 $\phi\in[0,2\pi)$ 积分给 $4\pi$。将式 \eqref{o:joint} 按此体积而非按半径等权叠加，可见 $s_0^2$ 与速度 Jacobian 的分母抵消：
+\begin{align}
+ S(\eps,j)&=16\pi^2Q_0j\,I,\qquad
+ I=\begin{cases}
+ \displaystyle\int_\ell^u\frac{\dd s_0}{|v_r(s_0;\eps,j)|},&u>\ell,\\
+ 0,&u\le\ell,
+ \end{cases}\nonumber\\
+ \ell&=\max(R,r_p),\qquad u=\min(L,r_a).
+ \label{o:S}
+\end{align}
+这里 $I$ 是一次向外通过的时间，式前因子已含两个符号。表 \ref{tab:limits} 枚举全部非圆轨道。端点相等时取连续极限，单点接触没有正长度的停留时间。
+\begin{center}\small
+\captionof{table}{出生区间的不同交集。仅列有非空内点的四种情形，其余归入末行。}\label{tab:limits}
+\begin{tabular}{@{}lll@{}}\toprule
+轨道相对源界的位置 & 单程积分区间 & 物理含义\\\midrule
+$R\le r_p<r_a\le L$ & $[r_p,r_a]$ & 整轨处于源区\\
+$r_p<R<r_a\le L$ & $[R,r_a]$ & 穿过内界\\
+$R\le r_p<L<r_a$ & $[r_p,L]$ & 穿过外界\\
+$r_p<R<L<r_a$ & $[R,L]$ & 先后穿过两界\\
+$r_a\le R$ 或 $r_p\ge L$ & 空或单点 & 注入为零\\\bottomrule
+\end{tabular}\end{center}
+\par
+还有一个不经 $I$ 的能谱核验。在固定 $s_0$ 上，$v=\sqrt{2(\mu/s_0-E)}$ 给出 $v\,|\dd v|=\dd E$。先积分完整末态方向，后积分位置方向，有
+\begin{equation}
+ S_E(E)=16\pi^2Q_0\int_R^{\min(L,\mu/E)}s_0^2\sqrt{2(\mu/s_0-E)}\,\dd s_0 .
+ \label{o:SE}
+\end{equation}
+若上限不大于 $R$，定义为零。亦可从式 \eqref{o:S} 将 $j$ 积到 $j_{s_0}$，以 $z=j^2/s_0^2$ 换元：
+\[
+ \int_0^{s_0\sqrt U}\frac{j\dd j}{\sqrt{U-j^2/s_0^2}}
+ =\frac{s_0^2}{2}\int_0^U\frac{\dd z}{\sqrt{U-z}}=s_0^2\sqrt U,\quad U=2(\mu/s_0-E).
+\]
+这恢复 \eqref{o:SE}。$\dd E=|\dd\eps|$，正束缚能作横轴时不产生符号翻转的负谱。在数值检验中另沿固定 $E$ 积分轨道谱，81 个能量单元中心的比较见图 \ref{fig:tests}。
+
+\nextp
+\section{六维相空间态密度与周期}\label{s:dos}
+\subsection{两个 delta 函数逐根积分}
+设 $\mathcal H=v^2/2-\mu/r$，$u_\perp$ 是待积分的切向速率。定义全部轨道的几何测度
+\begin{align}
+ g(\eps,j)&=\int\dd^3r\,\dd^3v\,\delta(\eps-\mathcal H)\delta(j-|\bm r\times\bm v|)\nonumber\\
+ &=8\pi^2\int_0^\infty r^2\dd r\int_0^\infty u_\perp\dd u_\perp
+ \int_{-\infty}^{\infty}\dd v_r\,
+ \delta\!\left(\eps+\mu/r-\tfrac12(v_r^2+u_\perp^2)\right)\delta(j-r u_\perp).
+ \label{o:delta}
+\end{align}
+$8\pi^2$ 来自位置方向与速度方位角。$j>0$ 时第二个 delta 有一个正根 $j/r$，导数绝对值为 $r$，所以 $\int u_\perp\dd u_\perp\,\delta(j-ru_\perp)A(u_\perp)=(j/r^2)A(j/r)$。记 $D=2(\eps+\mu/r)-j^2/r^2$。$D>0$ 时余下的两个根为 $\pm\sqrt D$，相应导数为 $\mp\sqrt D$。于是
+\begin{equation}
+ \int_{\mathbb R}\delta((D-v_r^2)/2)\dd v_r=2/\sqrt D,\qquad
+ g=16\pi^2j\int_{r_p}^{r_a}\frac{\dd r}{|v_r|}.
+ \label{o:gint}
+\end{equation}
+$D<0$ 无根，$D=0$ 的简单根公式失效，应先在内点积分，再取端点极限。测度包含每条轨道的取向与相位。
+\subsection{求完整径向周期}
+由式 \eqref{o:vr}、\eqref{o:turn}，$r|v_r|=\sqrt{\mu/a}\sqrt{(r-r_p)(r_a-r)}$。置 $r=a(1-e\cos\psi)$，向外支 $\psi\in(0,\pi)$。有 $\dd r=ae\sin\psi\,\dd\psi$ 及 $\sqrt{(r-r_p)(r_a-r)}=ae\sin\psi$。两者相消，得到
+\begin{align}
+ \dd t=\frac{\dd r}{|v_r|}&=\sqrt{\frac{a^3}{\mu}}(1-e\cos\psi)\dd\psi,\qquad
+ \theta=\psi-e\sin\psi,\quad \Omega=\sqrt{\mu/a^3},\nonumber\\
+ \Tr=2\sqrt{a^3/\mu}\,[\psi-e\sin\psi]_0^\pi
+ &=2\pi\sqrt{a^3/\mu}=\frac{2\pi\mu}{(2E)^{3/2}},\qquad
+ \boxed{g=8\pi^2j\Tr}.
+ \label{o:g}
+\end{align}
+以椭圆扫面积还可检验周期：面积为 $\pi a^2\sqrt{1-e^2}$，面速度为 $j/2$，代入 $j^2=\mu a(1-e^2)$ 恰得同一个 $\Tr$。对一般球对称势，式 \eqref{o:gint} 与 $g=8\pi^2j\Tr$ 仍适用于有完整径向往返的势阱，周期须按该势计算。在本模型 $g\propto jE^{-3/2}$，局部出生率中出现的 $W$ 不进入全轨道态密度。
+
+\nextp
+\subsection{独立的六维体积检验与占据的定义}
+直接对两 delta 的有限单元积分，等价于在相空间中数落入该能量、角动量箱的体积。检验取 $\mu=L=1$，对一个箱 $E\in[E_1,E_2]$ 选 $r_m=1/E_1$ 为包络上限。因为任一束缚速度满足 $v<\sqrt{2/r}$，整个包络体积为
+\begin{equation}
+ V_{\rm env}=\int_0^{r_m}4\pi r^2\dd r\,\frac{4\pi}{3}(2/r)^{3/2}
+            =\frac{32\pi^2}{9}2^{3/2}r_m^{3/2}.
+ \label{o:env}
+\end{equation}
+$r=r_m U_1^{2/3}$、$v=\sqrt{2/r}\,U_2^{1/3}$ 分别逆变换幂为 $3/2$ 和 $3$ 的累计分布。再由四个均匀数生成两个独立空间方向，直接以 $\mu/r-v^2/2$ 和 $|\bm r\times\bm v|$ 判箱。$V_{\rm env}$ 乘命中率给出式 \eqref{o:delta} 的有限体积版本。对同一箱，周期公式预言的体积为
+\begin{equation}
+ V_{\rm per}=4\pi^2\int_{E_1}^{E_2}\Tr(E)
+       [\min(j_2^2,j_c^2(E))-j_1^2]_+\,\dd E ,
+ \label{o:bin}
+\end{equation}
+其中 $j\dd j$ 积分给出平方差的一半。未碰到圆轨道界时，能量原函数为 $-2E^{-1/2}$ 乘以 $\Tr E^{3/2}$。跨界箱在 $E=\mu^2/(2j_i^2)$ 分段。图 \ref{fig:states} 含跨界与低角动量箱，两个算法的归一化分别来自六维包络和周期。
+\fig{states}{.91}{fig:states}{左为态密度在固定能量截面上的形状。右将六维样本估计的箱体积除以周期积分值，四种颜色对应左图能量下界，$E_{\rm hi}=1.5E_{\rm lo}$。最右一组跨越部分能量对应的圆轨道界。}
+\par
+令 $V_6$ 为物理相空间体积，在每个不变量元上按此测度平均 $f_b$ 得到 $\bar f_b$，有 $\dd^2N_b/\dd\eps\dd j=g\bar f_b$。这一步也可用径向相位说明：每条径向支的测度为 $8\pi^2j\dd\eps\dd j\dd r/|v_r|$，取 $\dd r/|v_r|=|\dd\theta|/\Omega$，走满一周即恢复 $g$。因此在球对称系综中，积分掉取向后相位测度是 $g\,\dd\eps\dd j\,\dd\theta/(2\pi)$。这一归一化将在有限时间投影中使用。

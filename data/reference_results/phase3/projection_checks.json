@@ -1,0 +1,47 @@
+{
+  "A_coarse": {
+    "source_L1": 0.013921133373284442,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0034909849763479417
+  },
+  "A_main": {
+    "source_L1": 0.009464642406958726,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.000754479143362795
+  },
+  "A_fine": {
+    "source_L1": 0.008651926460203114,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0005378705474401512
+  },
+  "B_coarse": {
+    "source_L1": 0.024654324857023943,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.014675553463443148
+  },
+  "B_main": {
+    "source_L1": 0.015034643678081565,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0041144110060435425
+  },
+  "B_fine": {
+    "source_L1": 0.01350056437858861,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0022584700750295996
+  },
+  "C_coarse": {
+    "source_L1": 0.029418398355827297,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0032082723662328733
+  },
+  "C_main": {
+    "source_L1": 0.016102711189699453,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0010971523835902196
+  },
+  "C_fine": {
+    "source_L1": 0.016831550452131017,
+    "source_reference": "full isotropic bath on retained orbit space",
+    "density_2methods_L1": 0.0005746753873899201
+  }
+}

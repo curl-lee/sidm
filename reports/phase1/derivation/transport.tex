@@ -1,0 +1,228 @@
+\nextp
+\section{束缚粒子的演化与轨道占据}\label{s:evol}
+\subsection{沿 Hamilton 特征线求有限时间分布}
+令 $z=(\bm r,\bm v)$，单位质量 Hamilton 量 $\mathcal H=v^2/2+\Phi$。其流 $\flow_\lambda$ 满足 $\dot{\bm r}=\pd_{\bm v}\mathcal H=\bm v$ 和 $\dot{\bm v}=-\pd_{\bm r}\mathcal H=-\nabla\Phi$。固定观测点 $(z,t)$，取 $z(s)=\flow_{s-t}z$，则 $z(t)=z$。在不再碰撞、无损失的模型中，球壳窗口 $W=\one_{[R,L]}$ 持续注入。可选的不变量筛选 $\chi=\one_{r_a\le H}$ 允许单独统计一部分轨道，$H=\infty$ 表示统计全部。沿特征线逐项用链式法则，
+\begin{align}
+ \frac{\dd}{\dd s}f_b(z(s),s)
+ &=\pd_s f_b+\dot{\bm r}\cdot\nabla_{\bm r}f_b+\dot{\bm v}\cdot\nabla_{\bm v}f_b\nonumber\\
+ &=\pd_s f_b+\bm v\cdot\nabla_{\bm r}f_b-\nabla\Phi\cdot\nabla_{\bm v}f_b
+ =Q_0\one_{\eps<0}\chi\,W(r(s)). \label{t:chain}
+\end{align}
+$\eps,j,\chi$ 沿流不变。积分 $s=0$ 至 $t$，左端为 $f_b(z,t)-f_b(\flow_{-t}z,0)$。取空初态，将 $\tau=t-s$ 的上下限交换，得到
+\begin{equation}
+ \boxed{ f_b(z,t)=Q_0\one_{\eps<0}\chi\int_0^t W(|\bm r(-\tau)|)\,\dd\tau .}
+ \label{t:char}
+\end{equation}
+右端是这段历史中轨道实际处于散射壳内的时间。$0\le f_b\le Q_0t$。在恒源假设下，对固定的最终 $z$ 求偏导得 $\pd_t f_b=Q_0\one_{\eps<0}\chi W(r(-t))$，即考察反向传播恰好 $t$ 后的位置。若源本身随时刻变动，应在特征积分内保留源的产生时刻。
+\begin{center}\small
+\captionof{table}{球对称条件下四种分布的自变量、积分测度与量纲。$\mathsf L,\mathsf T$ 表示长度与时间，粒子计数视为无量纲。}\label{tab:dists}
+\begin{tabular}{@{}p{.29\linewidth}p{.42\linewidth}l@{}}\toprule
+量 & 定义或计数方法 & 量纲\\\midrule
+$f_b(\bm r,\bm v,t)$ & 乘 $\dd^3r\dd^3v$ 给实际粒子数 & $\mathsf T^3\mathsf L^{-6}$\\
+$f_b(\eps,j,\theta,t)$ & 同一标量沿指定径向相位取值，取向由球对称消去 & $\mathsf T^3\mathsf L^{-6}$\\
+$\bar f_b(\eps,j,t)$ & 按 $\dd\theta/(2\pi)$ 的全周期平均 & $\mathsf T^3\mathsf L^{-6}$\\
+$\dd^2N_b/\dd\eps\dd j$ & 每不变量元的粒子数，等于 $g\bar f_b$ & $\mathsf T^3\mathsf L^{-4}$\\\bottomrule
+\end{tabular}\end{center}
+\par
+由表 \ref{tab:dists}，即便精确分布具有相位结构，$g\bar f_b$ 仍精确计数。把此数直接放入空间球壳时，还必须知道对应年龄的径向相位分布。
+
+\nextp
+\subsection{非圆轨道上的源区时间比例}
+由式 \eqref{o:g}，径向相位 $\theta$ 取近心点为零，向外扫过 $[0,\pi]$、向内扫过 $[\pi,2\pi]$，$\dot\theta=\Omega$ 恒定。定义完整轨道上 $P_{\le}(b)$ 为 $r\le b$ 的时间比例。若 $r_p<b<r_a$，半径为 $b$ 的向外偏近点角及相位分别为
+\begin{equation}
+ \psi_b=\arccos[(1-b/a)/e],\quad m_b=\psi_b-e\sin\psi_b,\quad
+ P_{\le}(b)=\frac{2}{\Tr}\frac{m_b}{\Omega}=\frac{m_b}{\pi}.
+ \label{t:cdf}
+\end{equation}
+$b\le r_p$、$b\ge r_a$ 时分别将 $m_b$ 置为 $0,\pi$。非圆轨道转折点零时间，$\F=P_{\le}(L)-P_{\le}(R)$。对闭窗口一律可写为 $\F=P_{\le}(L)-P_{<}(R)$，从而圆轨道上 $\F=W(a)$，包括 $a=R,L$。结合式 \eqref{o:S} 和 \eqref{o:g} 有
+\begin{equation}
+ \F=\frac1{2\pi}\int_0^{2\pi}W(r(\theta))\dd\theta
+ =\frac{2}{\Tr}\int_\ell^u\frac{\dd b}{|v_r(b)|},\qquad S=Q_0g\F .
+ \label{t:F}
+\end{equation}
+径向积分用于有非空交集的非圆轨道。完全处在源区、部分穿越、完全错过分别给出 $\F=1,\,0<\F<1,\,0$；分离的轨道自然不注入。图 \ref{fig:duty} 展示穿越窗口的轨道族。
+\fig{05_duty}{.88}{fig:duty}{源区在一个周期内所占比例。左为能量与角动量平面上的 $\F$，右为固定偏心率时随半长轴变化的 $\bar f_b/(Q_0t)$。仅在窗口以内的圆轨道有源。}
+\par
+对式 \eqref{t:char} 在末态相位上平均。被积函数在有限矩形 $[0,t]\times[0,2\pi]$ 内有界，可交换积分。平移 $\theta'=\theta-\Omega\tau$ 保持一个完整圆周的均匀测度，于是
+\begin{equation}
+ \bar f_b=\frac{Q_0\chi}{2\pi}\int_0^t\dd\tau\int_0^{2\pi} W(r(\theta-\Omega\tau))\dd\theta
+ =Q_0t\chi\F,\qquad \frac{\dd^2N_b}{\dd\eps\,\dd j}=t\chi S .
+ \label{t:avg}
+\end{equation}
+这里及下文轨道积分只含 $\eps<0$。式 \eqref{t:avg} 在任意年龄都是严格的相位平均。
+
+\nextp
+\subsection{一个窗口原函数与余项的界}
+记 $W_\theta(\theta)=W(r(\theta))$。在一个周期内它等于两个区间 $[m_R,m_L]$ 与 $[2\pi-m_L,2\pi-m_R]$ 的指示函数之和（端点单独接触按零时间计）。设 $d=m_L-m_R$，$[x]_0^d=\min(d,\max(0,x))$。对任意有符号的 $u=2\pi n+w$ 取整数 $n=\lfloor u/(2\pi)\rfloor$、$0\le w<2\pi$。分段计量从 0 到 $u$ 覆盖的有源角度，给出
+\begin{align}
+ A(u)&=2nd+[w-m_R]_0^d+[w-(2\pi-m_L)]_0^d,\nonumber\\
+ f_b(\eps,j,\theta,t)&=\frac{Q_0\chi}{\Omega}
+       \{A(\theta)-A(\theta-\Omega t)\} .
+ \label{t:primitive}
+\end{align}
+第二式由 $\dd\tau=-\dd u/\Omega$ 产生。$d=0$ 或 $\pi$ 直接给出恒零或恒一的窗口。圆轨道应取 $f_b=Q_0t\chi W(a)$；它在指定半径有时间原子，不能把相等的两径向转折点套入非圆轨道的径向积分。
+\par
+令 $t=N\Tr+\lambda,\ 0\le\lambda<\Tr$。前 $N$ 圈的贡献恰为 $N\Tr\F$。设最后一段实际在壳内的时长为 $D_\lambda$，整圈总有源时长是 $\Tr\F$，整圈空白时长是 $\Tr(1-\F)$。故
+\begin{align}
+ \max[0,\lambda-\Tr(1-\F)]&\le D_\lambda\le\min(\lambda,\Tr\F),\nonumber\\
+ |D_\lambda-\lambda\F|&\le\Tr\F(1-\F), \nonumber\\
+ |f_b-Q_0t\chi\F|&\le Q_0\chi\Tr\F(1-\F).
+ \label{t:err}
+\end{align}
+例如正误差的上界是 $\min[\lambda(1-\F),(\Tr-\lambda)\F]$，最大值在 $\lambda=\Tr\F$；负误差用下界同理。对 $\chi\F>0$，相对误差不超过 $(1-\F)\Tr/t$。整数圈时余项恒为零。
+\par
+$t\ll\Tr$ 时，未跨过边界的历史给出 $f_b=0$ 或 $Q_0t$；邻近边界时只有部分历史有源。$t\sim\Tr$ 时窗口平移与终点相位仍决定分布。$t\gg\Tr$ 时累积占据的相对误差变小，但 $\pd_t f_b$ 仍可在 $0$ 与 $Q_0\chi$ 间切换。$\Tr\propto E^{-3/2}$ 在弱束缚端无上界，不能把单轨道的相对误差界当作全系综统一的倍周期近似。下一节先求完整一周的径向概率，再推导指定年龄的概率。
+
+\nextp
+\section{从轨道相位到半径的停留概率}\label{s:res}
+在任意非圆椭圆的向外支，经过 $(r,r+\dd r)$ 的时间为 $\dd r/|v_r|$；对向内支时间相同。把两支在 $r_p<r<r_a$ 上积分，定义的整周期为 $2\int_{r_p}^{r_a}\dd r/|v_r|=\Tr$，式 \eqref{o:g} 给出其数值。按时间均匀观测该轨道时，球壳概率为两段时间之和除以整周期。利用式 \eqref{o:vr} 的因式分解，有
+\begin{equation}
+ \boxed{p_r(r\mid\eps,j)=\frac{2}{\Tr|v_r|}
+ =\frac{r}{\pi a\sqrt{(r-r_p)(r_a-r)}}},\qquad r_p<r<r_a ,
+ \label{r:pr}
+\end{equation}
+区间外取零。归一化时置 $r=a(1-e\cos\psi)$，$p_r\dd r=(1-e\cos\psi)\dd\psi/\pi$，故积分为 $[\psi-e\sin\psi]_0^\pi/\pi=1$。它也是式 \eqref{t:cdf} 的径向导数。近转折点时 $|v_r|\propto\sqrt{|r-r_{\rm turn}|}$，驻留变长。相同小宽度 $\Delta$ 的端点箱概率正比于 $r_{\rm turn}\sqrt{\Delta}$，远心端与近心端之比趋于 $r_a/r_p$（固定 $r_p>0$）。单个点仍没有概率原子。
+\par
+球对称系综中的轨道取向均匀。半径相同的方向由 $\dd\Omega_r/(4\pi)$ 加权，体积元是 $r^2\dd r\dd\Omega_r$，因而
+\begin{equation}
+ p_V=\frac{p_r}{4\pi r^2}=\frac{1}{2\pi r^2\Tr |v_r|},\qquad
+ 4\pi\int r^2p_V\,\dd r=1 .
+ \label{r:pv}
+\end{equation}
+$p_r$ 的单位为逆长度，$p_V$ 为逆体积。单个有固定取向的椭圆只在轨道平面内运动，此体积密度表示经取向平均或测量球壳。圆轨道的极限是 $p_r=\delta(r-a)$。
+\fig{04_residence}{.9}{fig:res}{左为相同半长轴的三条椭圆，标出中心质量。右为连续的驻留概率密度（曲线）及按等间隔时刻推进牛顿方程得到的球壳概率除以壳宽（点）。转折点的定量核验对解析式积分至相同箱边。}
+
+\nextp
+\section{径向数密度增长率}\label{s:rad}
+\subsection{固定观测位置的可测量量}
+在半径 $r>0$ 放置体积元，记 $\mathcal B_r=\{\bm v:v^2<2\mu/r\}$。由式 \eqref{t:char}，在该点的局部速度空间积分给出
+\begin{align}
+ n_b(r,t)&=Q_0\int_{\mathcal B_r}\dd^3v\,\chi
+       \int_0^t W(r_{-\tau})\dd\tau,\qquad
+ \rho_b=m_\chi n_b, \nonumber\\
+ \boxed{\Gamma(r,t)\equiv\pd_t n_b(r,t)
+      =Q_0\int_{\mathcal B_r}\chi\,W(r_{-t})\,\dd^3v,}
+ &\qquad M_b(<r,t)=4\pi m_\chi\int_0^r x^2 n_b(x,t)\dd x .
+ \label{r:exact}
+\end{align}
+$r_{-\tau}=|\bm r(\flow_{-\tau}z)|$ 依赖当前速度方向和大小。窗口有界，有限速度球允许用 Fubini 交换积分；除取值约定的边界外，对时间求导得第二行。偏离源边界时，初始右导数为 $\Gamma(r,0^+)=W(r)Q_0\int_{\mathcal B_r}\chi\dd^3v$。边界上的脉冲源采用闭区间值，单侧时间导数由两侧轨流决定。$\Gamma$ 是持续注入的导数，同时也是\emph{单一年龄} $t$ 的脉冲源响应。$n_b/t$ 则是年龄 $0$ 至 $t$ 的均匀平均。三者 $\Gamma(r,t)$、$n_b/t$、全轨道平均 $\Gm(r)$ 均具有单位数每体积每时间。
+\par
+实际计算式 \eqref{r:exact} 可在局部取 $z_v=v/\ve\in[0,1),\,c=v_r/v\in[-1,1]$。$\dd^3v=2\pi\ve^3z_v^2\dd z_v\dd c$。由 $r=a(1-e\cos\psi_0)$、$\dot r=\sqrt{\mu a}\,e\sin\psi_0/r$，有
+\begin{align}
+ a&=\frac{r}{2(1-z_v^2)},&
+ e\cos\psi_0&=2z_v^2-1,&
+ e\sin\psi_0&=2z_v c\sqrt{1-z_v^2}. \label{r:phase}
+\end{align}
+用双参数反正切取有符号的 $\psi_0$，再取 $\theta_0=\psi_0-e\sin\psi_0$。对于年龄 $\tau$，解 $\psi-e\sin\psi=\theta_0-\Omega\tau$，以 $r_{-\tau}=a(1-e\cos\psi)$ 判窗。对累计量可直接用式 \eqref{t:primitive}，无需时间分箱。相位积分中 $z_v^2\dd z_v=\dd(z_v^3)/3$ 有助于均匀抽取整个速度球。
+\par
+作为初值的细节，在 $r=R$ 或 $L$ 的精确球面上，对几乎所有 $v_r\ne0$，任意短的反向历史立刻走向边界的一侧。因此 $\Gamma(r,0^+)$ 等于边界源值的一半（速度筛选关于 $v_r$ 对称）。单点 $t=0$ 的脉冲源代表值可以指定为 $W(r)$，不改变累计密度或任何有限厚度壳的守恒式。恰好在边界上的圆轨道则全程有源。
+
+\nextp
+\subsection{轨道注入谱的有限年龄投影}
+式 \eqref{t:F} 给出每个不变量元的总注入率 $S$。注入时沿轨道的相位测度从第 \ref{s:dos} 节的相位体积得到，等于 $Q_0g W_\theta(\theta_0)\dd\theta_0/(2\pi)$。在 $\F>0$ 的轨道上除以 $S$ 得条件出生相位密度 $W_\theta(\theta_0)/(2\pi\F)$。年龄 $\tau$ 后，Hamilton 流将这一分布平移至 $\theta=\theta_0+\Omega\tau$。现在把它投影到观测球壳：
+\begin{align}
+ p_\tau(r\mid\eps,j)
+ &=\int_0^{2\pi}\frac{\dd\theta}{2\pi\F}\,
+    W_\theta(\theta-\Omega\tau)\delta(r-r(\theta))\nonumber\\
+ &=\frac{W_\theta(m_r-\Omega\tau)+W_\theta(-m_r-\Omega\tau)}
+          {\Tr\F\,|v_r(r)|},\qquad r_p<r<r_a. \label{r:pt}
+\end{align}
+两个根为 $\theta=m_r,2\pi-m_r$，导数绝对值 $|\dd r/\dd\theta|=|v_r|/\Omega$。因 $\Omega/(2\pi)=1/\Tr$ 得第二行。在支外取零。先积 $\dd r$ 再积 $\dd\theta$ 就得到 $1$，因移相保持整圈测度。不注入的 $\F=0$ 轨道不参与投影。圆轨道只需 $\delta(r-a)$。在转折点附近对球壳直接积分第一行，避免在重根计算 delta 的导数。
+\par
+对半径区间 $[r_1,r_2]$，把出生相位窗口移至年龄 $\tau$，与两段观测相位窗 $[m_{r_1},m_{r_2}]\cup[-m_{r_2},-m_{r_1}]$ 求交；交集的总角长除以 $2\pi\F$ 即得到壳概率。式 \eqref{r:pt} 的归一性使一个年龄组对体积、持续注入对累计密度的贡献分别为
+\begin{align}
+ \Gamma(r,t)&=\frac{1}{4\pi r^2}\int_{\mathcal D(r)}\!\dd\eps\dd j\ \chi S\,p_t(r\mid\eps,j),\nonumber\\
+ n_b(r,t)&=\frac{1}{4\pi r^2}\int_{\mathcal D(r)}\!\dd\eps\dd j\ \chi S
+             \int_0^t p_\tau(r\mid\eps,j)\dd\tau . \label{r:proj}
+\end{align}
+每次注入对应一个新束缚粒子，$\chi S\dd\eps\dd j$ 是数每时间，$p_t\dd r$ 为球壳概率，除以 $4\pi r^2\dd r$ 才是密度增长率。式 \eqref{r:proj} 在源开启后各年龄都适用。图 \ref{fig:phase} 给出同一椭圆随年龄改变径向支撑区的实例。
+
+\nextp
+\subsection{两种投影在同一时间口径下的系数核对}
+对式 \eqref{r:pt} 先均匀平均一个整周期的 $\tau$。两窗口的平均各为 $\F$，从而恢复式 \eqref{r:pr}。由出生谱出发的相位平均方法给出
+\begin{equation}
+ \Gm(r)=\frac{1}{4\pi r^2}\int_{\mathcal D(r)}\chi S\,
+             \frac{2\,\dd\eps\dd j}{\Tr |v_r|}.
+ \label{r:avgA}
+\end{equation}
+另一条路线是在固定 $r$ 的速度空间积分。精确的 $f_\pm=f_b(\eps,j,\pm m_r,t)$ 一般不相等。用式 \eqref{o:jac} 给两个分支分别换元，再将式 \eqref{t:avg} 放入相位平均的速度积分，得到
+\begin{align}
+ n_b(r,t)&=\frac{2\pi}{r^2}\int_{\mathcal D(r)}\frac{j(f_++f_-)}{|v_r|}\dd\eps\dd j,\nonumber\\
+ \overline n_b(r,t)&=\frac{4\pi}{r^2}\int_{\mathcal D(r)}\frac{j\bar f_b}{|v_r|}\dd\eps\dd j,\qquad
+ \boxed{\Gm(r)=\frac{4\pi Q_0}{r^2}\int_{\mathcal D(r)}
+     \frac{j\,\chi\F}{|v_r|}\dd\eps\dd j .} \label{r:avgB}
+\end{align}
+积分限为 $-\mu/r<\eps<0,\ 0<j<r\sqrt{2(\mu/r+\eps)}$。$\F$ 进一步去掉与出生壳无交集的轨道；$\chi$ 去掉远心点超限者。$j/r^2$ 来自横向速度面积，$1/|v_r|$ 来自能量换元。把 $S=8\pi^2Q_0 j\Tr\F$ 代入式 \eqref{r:avgA} 得前因子 $(4\pi r^2)^{-1}8\pi^2\times2=4\pi/r^2$，逐轨道与式 \eqref{r:avgB} 一致。有限年龄时，将同一 $S$ 放入式 \eqref{r:proj}，$\Tr\F$ 抵消，只余每支 $2\pi Q_0 j/(r^2|v_r|)$ 乘其反向窗口，恰是式 \eqref{r:exact} 的两个局部速度分支。
+\fig{phase_kernel}{.85}{fig:phase}{同一轨道 $a=1,e=0.7$，出生壳 $[0.6,1.15]a$。实线是平移相位窗的解析交集，点是显式传播出生相位，虚线是整轨平均。每箱均按径向宽度归一；各年龄的概率总和为一。}
+
+\nextp
+\subsection{在有限体积内精确完成年龄积分}
+实际数密度曲线常由有限体积的计数给出。对任一观测壳 $[r_1,r_2]$，定义 $P_D=P_{\le}(r_2)-P_{\le}(r_1)$，以及体积 $\Delta V=4\pi(r_2^3-r_1^3)/3$。下式可以在每条非圆轨道上严格完成整个年龄积分，且不必在转折点附近采样 $1/|v_r|$。令 $q=\theta/(2\pi)\in[-1/2,1/2)$，用 $B$、$D$ 分别表示出生和观测窗口，二者的总长为 $\F,P_D$。从式 \eqref{r:pt} 的 delta 积分定义，对 $r$ 在观测壳内积分得
+\begin{equation}
+ P_\tau(D)=\frac{1}{\F}\int_{-1/2}^{1/2}
+     \one_B(q)\one_D(q+\tau/\Tr)\dd q
+ =\frac{|(B+\tau/\Tr)\cap D|_{\rm cyc}}{\F}.
+ \label{r:shell}
+\end{equation}
+先处理实轴上的两弧 $[l,u]\subset B,\ [c,d]\subset D$。移位 $s$ 后交长为 $O(s)=\int_l^u\one_{[c,d]}(q+s)\dd q$。置 $x_+=\max(x,0)$，依次对 $s$、$q$ 积分，得
+\begin{align}
+ G(s)&=\int_{-\infty}^s O(w)\dd w
+ =\int_l^u[(s+q-c)_+-(s+q-d)_+]\dd q\nonumber\\
+ &=\tfrac12[(s+u-c)_+^2-(s+l-c)_+^2
+              -(s+u-d)_+^2+(s+l-d)_+^2]. \label{r:area}
+\end{align}
+若观测窗口跨越相位原点，则用周期副本 $[c+k,d+k]$。设 $t/\Tr=N+\lambda,\ N=\lfloor t/\Tr\rfloor,\ 0\le\lambda<1$。每整圈有 $\int_0^1|(B+s)\cap D|_{\rm cyc}\dd s=\F P_D$，这是先对 $s$ 积均匀平移的指示函数，再对 $B$ 积分的结果。因此
+\begin{equation}
+ \int_0^t P_\tau(D)\dd\tau
+ =\frac{\Tr}{\F}\left[N\F P_D+
+        \sum_{[l,u],[c,d],k}\{G_k(\lambda)-G_k(0)\}\right] . \label{r:shellacc}
+\end{equation}
+$G_k$ 用平移了 $k$ 的观测弧计算。在 $0\le s\le1$ 只需 $k=-1,0,1,2$；没有相交的副本给零。用 $\chi S$ 加权式 \eqref{r:shellacc} 再除以 $\Delta V$，就是该壳的累计体积平均密度。若观测覆盖整条轨道，则 $P_\tau(D)=1$，式 \eqref{r:shellacc} 恢复 $t$。当 $t$ 是该轨道周期的整数倍时，结果为 $tP_D$。当 $t\ll\Tr$ 且出生壳、观测壳之间存在正的飞行时间时，积分初段恰为零。
+\par
+独立数值检验没有使用式 \eqref{r:area} 的平方差。交长在 $c-u,c-l,d-u,d-l$ 这四个移位处改变斜率；将残余区间在这些点切开后，每段用梯形面积可精确求积。再与真实随机出生相位、均匀年龄的 Kepler 传播逐箱比较。在图 \ref{fig:phase} 的轨道上，32 个半径箱、6 个非零年龄的累计归一误差小于 $3\times10^{-16}$。逐箱平方差原函数与分段面积最大差为 $3.73\times10^{-14}$，与抽样传播的最大绝对差为 $5.03\times10^{-4}$。
+
+\nextp
+\subsection{源、径向通量与全空间计数}
+将式 \eqref{t:chain} 写成相空间守恒形式。\,$\nabla_{\bm r}\cdot\bm v=0$、$\nabla_{\bm v}\cdot(-\nabla\Phi)=0$。在全部速度空间积分，束缚分布在球外为零，速度散度的外边界项消失。若先截于 $\eps=0$，有 $D\one_{\eps<0}=-\delta(\eps)D\eps=0$，其中 $D=\pd_t+\bm v\cdot\nabla_{\bm r}-\nabla\Phi\cdot\nabla_{\bm v}$；移动速度边界的贡献在输运各项之间抵消。定义
+\begin{align}
+ J(r,t)&=\int v_r f_b\,\dd^3v =\frac{2\pi}{r^2}\int_{\mathcal D(r)}j(f_+-f_-)\dd\eps\dd j,\nonumber\\
+ \pd_t n_b+\frac{1}{r^2}\pd_r(r^2J)&=\mathcal C_h(r)
+ =Q_0 W(r)\int_{\mathcal B_r}\chi\,\dd^3v .
+ \label{r:continuity}
+\end{align}
+有粒子处 $J=n_b u_r$。无筛选时 $\mathcal C_h=W\Cz$。对球积此式，用球心零净通量（点碰撞轨道为零测集），得到
+\begin{equation}
+ \frac{\dd M_b(<r,t)}{\dd t}=m_\chi\left[4\pi\int_0^r \mathcal C_h(x)x^2\dd x
+                -4\pi r^2J(r,t)\right]. \label{r:flux}
+\end{equation}
+这解释了有限体积内的增长为何可小于当地出生总率。源区外可有到达的粒子；在不同年龄，穿过球面的粒子可分别向外和向内。用纯相位平均的分布会在通量积分中把两支相消。有限时间解中有界的相位余项仍能携带输运，故用 $\bar f_b$ 单独检验瞬时通量会丢失这一项。
+\par
+空间全域的计数可沿两条路独立完成。第一条路先对式 \eqref{r:proj} 乘 $4\pi r^2$，按 $r$ 积至无穷；由 $p_t$ 的归一得 $\int\chi S\dd\eps\dd j$。第二条路用式 \eqref{r:exact}，把六维积分变量 $z$ 变为 $\flow_{-t}z$。Hamilton 流散度为零，体积行列式满足 $\dot{\mathcal J}=(\nabla_z\cdot\dot z)\mathcal J=0,\ \mathcal J(0)=1$。因而
+\begin{equation}
+ 4\pi\int_0^\infty r^2\Gamma(r,t)\dd r
+ =\int\chi S\,\dd\eps\dd j=4\pi\int_R^L b^2\mathcal C_h(b)\dd b
+ =\dot N_h,\qquad N_b(t)=t\dot N_h .
+ \label{r:global}
+\end{equation}
+对 $H=\infty$，$\dot N_h$ 等于式 \eqref{m:total} 的总出生率。若有筛选，两边必须使用同一 $\chi$。对有限 $r$，式 \eqref{r:flux} 给出所需的表面修正。
+
+\nextp
+\subsection{最早抵达的半径与长时间极限}
+束缚粒子满足 $|\dot r|\le|\bm v|<\sqrt{2\mu/r}$。乘以 $(3/2)\sqrt r$ 积分，可得从出生半径 $b$ 出发的任意轨道都满足
+\begin{equation}
+ |r^{3/2}-b^{3/2}|\le(3/2)\sqrt{2\mu}\,t .
+ \label{r:front}
+\end{equation}
+外界取 $b=L$ 给出最远上界 $r_f=[L^{3/2}+(3/2)\sqrt{2\mu}\,t]^{2/3}$，内界取 $b=R$ 给出 $[R^{3/2}-(3/2)\sqrt{2\mu}\,t]_+^{2/3}$。无远心筛选时，趋于径向抛物线的轨道可任意逼近这些界。在可达域外 $\Gamma=n_b=0$。相比之下 $\Gm$ 已用整轨的驻留测度，可在任意远处非零。
+\par
+对固定 $r$，式 \eqref{t:err} 给出几乎每个速度点 $f_b/t\to Q_0\chi\F$，同时 $0\le f_b/t\le Q_0$、速度球体积有限。支配收敛得 $n_b(r,t)/t\to\Gm(r)$。这个论证只处理累计平均。下面单独证明持续且能量连续的本模型中，瞬时增长率在每个固定半径也趋于 $\Gm$。
+\par
+在式 \eqref{r:exact} 中改用 $E=\mu/r-v^2/2$ 及 $c=v_r/v$。因 $v^2|\dd v|=v\dd E$，积分权重是 $2\pi\sqrt{2(\mu/r-E)}\,\dd E\,\dd c$，$0<E<\mu/r,-1<c<1$。窗口函数以相位 $\theta_0(E,c)-\Omega(E)t$ 为自变量。先以三角多项式近似窗口，则其中 $k\ne0$ 的项形如
+\begin{equation}
+ \int_0^{\mu/r} A_k(E)e^{-ik\Omega(E)t}\dd E
+ =\int_0^{\Omega(\mu/r)} \!A_k(E(y))\frac{\dd E}{\dd y}e^{-ikyt}\dd y,\quad
+ y=\Omega(E)=(2E)^{3/2}/\mu . \label{r:dephase}
+\end{equation}
+$A_k$ 含 $c$ 积分、相位、筛选及有界窗口系数，故绝对可积。单调换元保持该 $L^1$ 范数，$y=0$ 的逆导数虽发散仍可积。由 Riemann--Lebesgue 引理每个非零项消失，零频项即相位平均。
+\par
+对不连续窗口需控制上述近似。每轨道至多两个区间，先将每段端点向外、向内各移 $\delta$（空集与全圈单列），再各与支撑在 $[-\delta,\delta]$ 的非负光滑周期核卷积。得到原窗口的上下包络，其均值差至多为常数乘 $\delta$，与轨道无关。固定 $\delta$ 时卷积的导数一致有界，可用同阶三角多项式一致近似这族光滑函数，例如取 Fejér 和。先令 $t\to\infty$，再令逼近误差与 $\delta\to0$，两包络的均值夹出 $\lim_{t\to\infty}\Gamma(r,t)=\Gm(r)$。此结论用到了连续的能量权重；单能轨道系综可保持周期振荡。简并的同能椭圆无需互相混合，也没有关于所有半径的一致收敛率。
