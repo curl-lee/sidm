@@ -1,0 +1,22 @@
+name: Scientific validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -e ".[test]"
+      - run: python -m pytest -q
+      - run: python scripts/reproduce_phase1.py --mode quick
+      - run: python scripts/reproduce_phase2.py --mode quick
+      - run: python scripts/reproduce_phase3.py --mode quick --model C
+      - run: python scripts/validate_all.py
