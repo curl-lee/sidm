@@ -1,0 +1,14 @@
+# Validation of the 0.3.0 synthesis
+
+All three production entry points were run in full mode in a separate directory with the packaged code. The independent A/B particle comparison, all 22 orbit models including the matched weak-edge scans, every diagnostic, and all three large sparse operators were recomputed. Each of the six historical figure sets was redrawn (76 vector figures). Seven new synthesis figures were generated. The six archival TeX sources were compiled separately. The original archival PDF bytes are preserved. The 12 pages of the new synthesis were rendered and visually inspected. Source links and file checksums are checked by the validation command.
+
+| Status in this integration | Measurement |
+|---|---|
+| Rerun and passed | 34 test cases exercising source normalization, two independent orbit measures, finite propagation, ejection inverse, waterbag evaporation, momentum and angular momentum, equilibrium, boundaries, budgets, physical scaling and a fresh small evolution |
+| Recomputed vs archive | 8 microscopic, 7 occupation, 38 mature finite-shell, 21 collision-kinetic and 66 orbit-evolution tables/arrays. Largest absolute numeric difference in the early microscopic group was 4.19 × 10⁻¹³ or less, due to arithmetic order. The other four groups matched numerically, including the 22 trajectories. Runtime seconds are excluded. |
+| Independently checked | The rebuilt A/B/C sparse caches have identical component arrays to the original caches. Scientific conclusions use the same full model parameters. The regenerated 19 late-stage figures derive from these new trajectories. |
+| Corrected and tested | An explicitly supplied NumPy array as the integrator's initial occupancy now works and rejects invalid occupancies. Published histories used named starts. |
+| Historical evidence only | The four-page typeset note has no editable source available. Provenance, integration and layout records of the original report releases belong to those releases. |
+| Open | A/B particle controls extend to T=6. A separate long-time independent open-C particle solver, a physical weak-edge asymptotic, coupled free bath and self-gravity have not been validated. |
+
+A finite C energy-remap residual persists even though the instantaneous particle ledger closes to rounding precision. The computed closed-box equilibrium, projected density and open losses have distinct validation criteria. Current scientific quantities are compared with tolerances of 2 × 10⁻⁹ relative and 5 × 10⁻¹¹ absolute in the reproducible archive comparison, including NaN masks. [Comparison output](../data/benchmarks/reproduction.json) · [Independent physics tests](../tests) · [Reproduction](reproducibility.md)

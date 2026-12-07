@@ -1,0 +1,33 @@
+\noindent\textbf{摘要}\quad 中心势中的一次等质量弹性散射可以使一个原先未束缚的粒子落入负机械能轨道，另一个粒子带走正能量。本文从碰撞的微观可逆性出发，求出完整 Maxwell 浴对每单位束缚速度相空间的均匀注入率，并用轨道驻留概率将出生位置与观测位置联系起来。随后把六种碰撞通道投影到比束缚能和角动量上，直接演化轨道粒子数。有限反射盒恢复热平衡。透明 Kepler 轨道穿越有限散射壳时，弱束缚区持续积累；在 $x_{\min}=0.004$、$T=100$ 时有 $N_*=368.820$。在同一散射壳外加入中心吸收与外部流出后，分布达到有通量的数值稳态，$N_*=39.454$，其中 $4.85\%$ 的粒子满足 $E>s^2$。径向密度、动力学分界和可归属于某个天体的质量取决于轨道边界、外部储库和年龄。
+\par\noindent\textbf{关键词}\quad 自相互作用暗物质；引力俘获；轨道平均；Boltzmann 方程；开放系统
+
+\section{研究问题与物理尺度}\label{sec:model}
+最初的束缚粒子从何而来，形成后能停留多久，是两个不同的动力学问题。太阳自俘获研究已讨论已有束缚靶的作用及驱逐通道 \citep{Zentner2009,Gaidau2019}。经典双自由粒子向束缚态的注入亦有文献先例 \citep{Ebadi2026}。这里用同一局部散射定律连接空束缚区的初始增长、有限年龄的轨道输运和六通道长期演化，并在改变边界时保持碰撞模型一致。孤立热传导尖峰的边界与能流条件另见文献 \citep{Shapiro2014}。
+取静态球对称势 $\Psi=-\Phi$，$\Phi(\infty)=0$。机械比能 $\varepsilon=v^2/2-\Psi$，正比束缚能 $E=-\varepsilon>0$，$j=|\bm r\times\bm v|$。给定无穷远数密度 $n_\infty$、质量密度 $\rho_\infty=m_\chi n_\infty$ 和一维速度弥散 $s$。以下假定经典、相同质量、非相对论粒子，$\dd\sigma/\dd\Omega=\sigma_\chi/(4\pi)$，忽略湮灭、重子散射以及束缚晕的势反馈。
+\begin{align}
+ \rh={GM\over s^2},\quad \lambda_\infty={1\over n_\infty\sigma_\chi},\quad
+ \ts={\lambda_\infty\over s},\quad \kappa={\rh\over\lambda_\infty},\quad
+ \eta_g={\rho_\infty\rh^3\over M}.\label{eq:units}
+\end{align}
+以 $R=r/\rh,\ x=E/s^2,\ \ell=j/(\rh s),\ T=t/\ts$ 表示无量纲量，$N_*=N_b/(n_\infty\rh^3)$。点势中 $y=\Psi/s^2=1/R$，Plummer 势中 $y=(R^2+b^2)^{-1/2}$，$b$ 为无量纲核半径。$R=1$ 衡量势深与背景速度弥散的比值，散射窗口和轨道外边界须独立指定。
+\clearpage
+\section{由微观可逆性得到初始俘获率}\label{sec:capture}
+无穷远各向同性 Maxwell 分布沿 Hamilton 流满足 Liouville 定理 \citep{BT2008}。对有无穷远来路的轨道，令 $U=\varepsilon\ge0$，则
+\begin{equation}
+ f_u(\bm r,\bm w)=F_\infty e^{-U/s^2},\quad F_\infty={n_\infty\over(2\pi s^2)^{3/2}},\qquad
+ {n_u(r)\over n_\infty}=e^y\operatorname{erfc}\sqrt y+{2\sqrt y\over\sqrt\pi}.\label{eq:bath}
+\end{equation}
+积分下限为 $\ve=\sqrt{2\Psi}$。式 \eqref{eq:bath} 的密度计入入射和出射两支。吸收中心清空部分出射方向时保留速度分布的方向选择。
+令 $\bm V=(\bm v+\bm w)/2$，$\bm q=(\bm v-\bm w)/2$。等质量散射给出 $\bm v'_\pm=\bm V\pm q\hat{\bm n}$，$\hat{\bm n}$ 在球面均匀。以 $m=\Psi-(V^2+q^2)/2$、$d=Vq$、$\mu=\hat{\bm V}\cdot\hat{\bm n}$ 定义末态比束缚能 $m\mp d\mu$。写 $[z]_0^1=\min(1,\max(0,z))$，则
+\begin{equation}
+ P_{2}=[m/d]_0^1,\qquad P_0=[-m/d]_0^1,\qquad P_1=1-P_0-P_2 .\label{eq:branch}
+\end{equation}
+指标为束缚女儿数。$d=0$ 时直接检验 $m$ 的符号。两个自由母粒子的 $m<0$，当 $d>|m|$ 且 $|\mu|>|m|/d$，恰有一个女儿束缚。相对速度 $2q$ 给出事件权重。
+反向看，固定一个束缚速度 $\bm v$ 与一个自由速度 $\bm w$。夹角平均满足 $\langle|\bm v+\bm w|^{-1}\rangle=1/w$。由式 \eqref{eq:branch}，两者均逃逸的速度加权角平均为 $2(U-E)_+/w$。对自由伴星积分，$w\,\dd w=\dd U$，得到
+\begin{align}
+ \nu_{\rm ej}(E)&=8\pi\sigma_\chi F_\infty\int_E^\infty (U-E)e^{-U/s^2}\dd U
+ ={2\over\ts}\sqrt{2/\pi}\,e^{-x}, \label{eq:ej}\\
+ Q_{uu\to b}(\bm r,\bm v)&=F_\infty e^x\nu_{\rm ej}(E)
+ ={n_\infty^2\sigma_\chi\over\pi^2s^2}\equiv\Q,\qquad 0\le v<\ve .\label{eq:source}
+\end{align}
+第二行以同温 Maxwell 权重延拓至束缚区，用于抵消正反过程的两体 Boltzmann 因子。此处没有假设初始已有热平衡束缚组。无序 $uu$ 入射对的 $1/2$ 与两种末态标签抵消。$\Q$ 的单位是数密度除以速度立方与时间；真实产生率须对速度球积分。若碰撞只在窗口 $W(r)$ 内发生，完整浴的注入密度为 $W\Q$。

@@ -1,0 +1,32 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx,caption,fancyhdr,xcolor,hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{ink}{HTML}{204E68}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={中心引力势中自相互作用暗物质的引力俘获与长期碰撞演化}}
+\ctexset{section={format=\large\bfseries\color{ink},beforeskip=1.4ex,afterskip=.65ex},subsection={format=\normalsize\bfseries,beforeskip=1.1ex,afterskip=.45ex}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small SIDM 引力俘获与碰撞演化}\fancyhead[R]{\small 理论与数值研究}\fancyfoot[C]{\thepage}
+\setlength{\headsep}{8mm}\setlength{\parskip}{.27em}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{Q_0}
+\newcommand{\ts}{\tau_s}
+\newcommand{\rh}{r_h}
+\newcommand{\ve}{v_{\rm esc}}
+\newcommand{\src}{F_{\rm src}}
+\newcommand{\fig}[3]{\par\smallskip\begin{center}\begin{minipage}{.96\linewidth}\centering\includegraphics[width=\linewidth]{../../figures/overview/#1.pdf}\captionof{figure}{#3}\label{#2}\end{minipage}\end{center}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 中心引力势中自相互作用暗物质的\\[3pt]引力俘获与长期碰撞演化\par}
+\vspace{6pt}{\large Gravitational Capture and Long-term Collisional Evolution of\\ Self-interacting Dark Matter in a Central Potential\par}
+\end{center}
+\input{sections/model}
+\input{sections/transport}
+\input{sections/kinetics}
+\input{sections/solutions}
+\input{sections/observables}
+\input{sections/appendices}
+{\small\setlength{\bibsep}{1pt}\bibliographystyle{unsrtnat}\bibliography{references}}
+\end{document}

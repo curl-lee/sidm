@@ -1,0 +1,9 @@
+# SIDM research development
+
+This repository follows identical classical SIDM particles from two-body capture to a six-channel orbit-averaged evolution. Read [notation](docs/notation.md), [boundary models](docs/boundary_conditions.md) and [theory audit](docs/THEORY_AUDIT.md) before changing physics.
+
+- Use positive specific binding E, signed mechanical energy epsilon, and the units in the symbol table. Respect archival APIs documented with signed energy. Distinguish cell counts, relative thermal occupations and orbit-number densities.
+- Public entry points are in src/sidm/capture.py, collision_rates.py, evolution.py and diagnostics.py. Stage-specific modules include independent benchmarks. Configurations, immutable reference outputs, reports and figures live in configs, data, reports and figures.
+- Verify the derivation, measure, pair factor and limiting cases before changing a formula. Preserve source history and the distinct forward vs inverse tests. Changes to kernels require single-event conservation, all-daughter gain/loss, equilibrium and open boundary accounting checks.
+- Run the regression suite and a small fresh trajectory after solver changes. Recompute affected formal results at their documented resolution and seeds. Record new tables, manifests, report figure sources and model domains together.
+- Keep original research outputs. Put new runs into separate directories. Publish only verified calculated quantities, document approximations and maintain compatibility across stages. [Reproduction commands](docs/reproducibility.md)

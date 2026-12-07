@@ -1,0 +1,49 @@
+\clearpage
+\section{混合碰撞与双束缚蒸发}\label{sec:mixed}
+对于一个束缚靶，$\langle 2qP_2\rangle=2(E-U)_+/w$。用与式 \eqref{eq:ej} 相同的相空间权重在 $0<U<E$ 积分，有
+\begin{equation}
+ \nu_{\rm cap}={2k\over\ts}(x-1+e^{-x}),\qquad
+ \gamma_{\rm net}=\nu_{\rm cap}-\nu_{\rm ej}={2k\over\ts}(x-1),\qquad k=\sqrt{2/\pi}.\label{eq:net}
+\end{equation}
+$E_{\rm crit}=s^2$ 判定一个靶与完整浴碰撞后的净粒子数产额。一次自俘获使束缚组多一个粒子，两个女儿总正束缚能为 $E-U$；交换可改变剩余轨道的 $E$ 与 $j$。从新轨道向其他格的流入也会改变每格占据。初始均匀速度球有 $\langle x\rangle=2y/5$，其局部净混合产额在 $R=2/5$ 变号。有限窗混合后的初态、含损失锥的浴和演化后的速度分布须重新积分。
+对 $bb$ 初态，结合能之和为正，最多一个女儿逃逸。若逃逸机械比能为 $U>0$，幸存束缚女儿比能为 $E_1+E_2+U$。对局部 $f_b=C\,{\bf1}_{v<c}$（$c=\ve$），碰撞权重必须含 $\sigma_\chi|\bm v_1-\bm v_2|/2$。由附录 \ref{app:ev} 的积分得到
+\begin{equation}
+ {\cal R}_{bb}={18\over35}n_b^2\sigma_\chi c,\quad
+ {\cal R}_{\rm ev}={6\over35}n_b^2\sigma_\chi c,\quad
+ \langle P_{\rm ev}\rangle_{\rm event}={1\over3},\quad
+ \langle U\rangle_{\rm ev}={c^2\over9} .\label{eq:ev}
+\end{equation}
+蒸发使束缚组的总正束缚能增加，$bb\to bb$ 保持两者总能，同时重排单粒子角动量。任意长期 $f_b$ 的蒸发频率需要对其实际速度对重新加权。
+\fig{collision_rates}{fig:rates}{左为完整浴中的俘获、驱逐及净产额，点为从入射速率、真实开角直接求积的结果。右为均匀速度球中事件概率和平均逃逸能的求积误差。两幅图分别验证式 \eqref{eq:net} 和式 \eqref{eq:ev}。}
+
+\clearpage
+\section{从局部碰撞算符到轨道数谱}\label{sec:operator}
+在固定位置写 $f=f_b+f_u$。未投影的碰撞项为
+\begin{equation}
+ C[f](\bm v_1)=W\sigma_\chi\int\dd^3v_2\,g_{12}\int{\dd\Omega\over4\pi}
+ (f_{1'}f_{2'}-f_1f_2),\quad g_{12}=|\bm v_1-\bm v_2|.\label{eq:strong}
+\end{equation}
+左端输运为 $(\partial_t+\bm v\cdot\nabla_{\bm r}-\nabla\Phi\cdot\nabla_{\bm v})f$。用有相同单位的测试函数 $\varphi(X)$ 乘以束缚投影并对速度和体积积分。一次碰撞的贡献是 $\Delta\varphi=\sum_{\rm out,b}\varphi(X'_k)-\sum_{\rm in,b}\varphi(X_i)$。以 $h_{uu}=h_{bb}=1/2,\ h_{bu}=1$ 定义弱式
+\begin{equation}
+ {\dd\over\dd t}\int\N(X)\varphi(X)\dd X
+ =\sum_{ij}h_{ij}\int\dd^3r\,W\sigma_\chi\int\dd^3v\,\dd^3w\, f_i f_j g_{12}
+ \int{\dd\Omega\over4\pi}\Delta\varphi .\label{eq:weak}
+\end{equation}
+自由库取边界规定的分布；被移除的束缚女儿在保留格上的测试函数为零，另入损失账本。令 $\varphi$ 为格指示或 $\delta(X-X_0)$ 即得到跃迁核。单束缚母轨道的空间权重为 $p_X(r)W(r)\dd r$，双母轨道相遇权重为 $p_X(r)p_Y(r)W(r)\dd r/(4\pi r^2)$，径向支和切向方位均须平均；此处默认两母粒子相位独立。于是
+\begin{equation}
+ \N=g\,\overline f_b,\qquad
+ \partial_t\N=S+\mathcal C_{bu}[\N]+\mathcal C_{bb}[\N,\N] .\label{eq:master}
+\end{equation}
+完整浴的 $S=\Q g\src$。开边界的 $S$ 改用实际角域并筛选女儿。对旧轨道的损失须在全部六通道保留，包括表 \ref{tab:ch} 中净数为零的两行。
+\begin{center}\begin{minipage}{.93\linewidth}\centering\small\captionof{table}{六个通道在两体事件中的束缚粒子与能量记账。}\label{tab:ch}
+\begin{tabular}{llll}\toprule
+通道 & 入射束缚数 & 出射束缚数 & 束缚组的碰撞变化\\\midrule
+$uu\to bu$ & 0 & 1 & 出生，伴星带走正机械能\\
+$bu\to bb$ & 1 & 2 & 自俘获，结合能减少 $U_{\rm in}$\\
+$bu\to uu$ & 1 & 0 & 驱逐，原靶脱离束缚组\\
+$bu\to bu$ & 1 & 1 & 交换，能量与角动量可以跨格\\
+$bb\to bu$ & 2 & 1 & 蒸发，结合能增加 $U_{\rm out}$\\
+$bb\to bb$ & 2 & 2 & 内部散射，结合能重排\\\bottomrule
+\end{tabular}\end{minipage}
+\end{center}
+用 $\varphi=1,E,j^2$ 分别得到数目、正束缚能和标量角动量平方的收支。所有粒子的总角动量矢量之和守恒，$j^2$ 的和通常会变。短时展开 $\N=tS+t^2L[S]/2+t^3(L^2[S]+2B[S,S])/6+\cdots$ 表明初始空态先受线性混合算符 $L$ 修正，二次算符 $B$ 从三阶进入。有限窗中的 $L[S]$ 包含相位占比与女儿重分配。

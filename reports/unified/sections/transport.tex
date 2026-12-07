@@ -1,0 +1,20 @@
+\clearpage
+\section{轨道输运与有限源的径向结构}\label{sec:transport}
+在 $v_r^2=2(\Psi-E)-j^2/r^2>0$ 区间，令 $T_r=2\int_{r_p}^{r_a}\dd r/|v_r|$ 为完整径向周期。先积分位置方向和切向速度方位，再以 $j=rv_t$ 换元并加上两条径向支，
+\begin{equation}
+ \dd^3r\,\dd^3v={16\pi^2j\over|v_r|}\dd r\,\dd E\,\dd j,\quad
+ g(E,j)=8\pi^2jT_r,\quad p_X(r)={2\,{\bf1}_{[r_p,r_a]}\over T_r|v_r|}.\label{eq:orbit}
+\end{equation}
+$X=(E,j)$，$p_X$ 按 $\dd r$ 归一。未截断 Kepler 椭圆有 $a=GM/(2E)$、$e^2=1-j^2/(GMa)$、$T_r=2\pi a^{3/2}/\sqrt{GM}$。从空态出发，仅保留初始源，沿特征线反向传播得
+\begin{equation}
+ f_b^{(0)}(r,\bm v,t)=\Q\int_0^t W[r(-u)]\dd u,\quad
+ \overline f_b^{(0)}(X,t)=\Q t\src(X),\qquad \src=\int p_X(r)W(r)\dd r .\label{eq:char}
+\end{equation}
+第二式是完整相位的平均。有限年龄的单颗粒、局部瞬时密度仍依赖初始相位。$W=1$ 时两式均为 $\Q t$，得到 $n_b^{(0)}=(4\pi/3)\Q t(2GM/r)^{3/2}$；将其积分到无穷远会产生无限总数。
+按出生半径 $b_0$ 分解的相位平均响应为
+\begin{equation}
+ {\dd\overline n_b^{(0)}\over\dd t}
+ ={\Q\over4\pi r^2}\int\dd b_0\,W(b_0)\int\dd X\,g(X)p_X(b_0)p_X(r) .\label{eq:transport}
+\end{equation}
+积分 $4\pi r^2\dd r$ 恢复总出生率。中央透明、无远心筛选且窗口为 $L_i<b_0<L_o$ 时，内区 $r\ll L_i$ 得 $r^{-1/2}$，尺度分离的壳中 $L_i\ll r\ll L_o$ 得 $r^{-3/2}$，远区 $r\gg L_o$ 得 $r^{-4}$。系数和有限年龄前沿见附录 \ref{app:radial}。
+\fig{seed_and_deep}{fig:seed}{左为速度积分的实际径向增长率，使用 $GM=Q_0=L_0=1$。shell、short 的窗口分别为 $(0.02,1)$、$(0.02,0.3)$；halo1 另要求远心点不超过 $1$。右为加入全部碰撞后深束缚粒子占比的时间演化。}
