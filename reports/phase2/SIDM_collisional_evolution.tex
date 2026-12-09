@@ -1,98 +1,285 @@
 \documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
 \newcommand{\notename}{束缚粒子的碰撞动力学}
 \input{../note-style}
-\begin{document}\zihao{4}
+\begin{document}
 \noteTitle{中心引力势中 SIDM 束缚粒子的碰撞动力学}
-\section{从轨道注入谱读出新产生的靶}
-两个未束缚粒子在同一点交换动能。势能在碰撞期间不变，一个粒子的速度降到逃逸速度以下，另一个带走多出的机械能。手稿式（21）给出单位位置体积、单位速度体积的产生率 $Q_0=n_\infty^2\sig/(\pi^2s^2)$。它回答在哪里、以何种速度产生一个粒子。要预言这个粒子下一次碰撞，先要知道它后来在哪里停留。
+\section{初始俘获与束缚相空间分布}
+考虑静止的点质量 $M$ 和质量相同的经典暗物质粒子。取 $\Phi(\infty)=0$，忽略暗物质自引力；无穷远背景各向同性，一维速度弥散为 $s$。一次弹性散射发生在同一空间点。两个未束缚入射粒子可将动能重新分配，使其中一个低于当地逃逸速度。对质心系各向同性、与速度无关的总截面 $\sig$，手稿式（21）给出的产生率为
+\begin{equation}
+ Q_0=\frac{\dd\dot N_b}{\dd^3 r\,\dd^3v}
+     =\frac{n_\infty^2\sig}{\pi^2s^2},\qquad v<\ve .
+\end{equation}
+$Q_0$ 的量纲为数密度除以速度三次方和时间。以下先由注入率构造分布，再让已有粒子作为再次散射的入射态。
 
 沿用手稿式（26），$\Psi=GM/r$，$\varepsilon=v^2/2-\Psi$，$E=-\varepsilon>0$，$j=rv_\perp$。取轨道 $X=(E,j)$，用正测度 $\dd X=\dd E\,\dd j$ 书写手稿式（29）。用 $W(r)$ 标出允许碰撞的位置，手稿式（32）至（34）就给出
 \begin{align}
  p_X(r)&=\frac{2}{T_r|v_r|},\quad F_{\rm src}(X)=\int p_XW\,\dd r,\quad g(X)=8\pi^2jT_r,\\
  S(X)&=16\pi^2jQ_0\int\frac{W\,\dd r}{|v_r|}=gQ_0F_{\rm src}.
 \end{align}
-这里积分限取轨道两转折点；$p_X$ 在它们以外为零。$S$ 是每个能量、角动量区间内的出生数率，$g$ 是同一区间的相空间体积密度。从空态开始，仅有注入时，轨道粒子数谱 $\mathcal N=tS$，分布函数为 $\bar f_b=\mathcal N/g$。将这些轨道按驻留概率放回空间，便回到手稿式（39）：
+这里积分限取轨道两转折点；$p_X$ 在它们以外为零。$S$ 是每个能量、角动量区间内的注入数率，$g$ 是同一区间的相空间体积密度。从空态开始，仅有注入时，轨道粒子数谱 $\mathcal N=tS$，分布函数为 $\bar f_b=\mathcal N/g$。将这些轨道按驻留概率放回空间，便回到手稿式（39）：
 \begin{equation}
  \dot{\bar n}_b(r)=\frac{1}{4\pi r^2}\int S(X)p_X(r)\,\dd X .
 \end{equation}
 整条轨道都有源时，$f_b=Q_0t$ 填充整个当地束缚速度球。对球内容积积分便得
 \begin{equation}
- n_b^{(0)}(r,t)=\tfrac{4\pi}{3}\ve^3 Q_0t\ \propto\ t r^{-3/2}.
+ n_b^{(0)}(r,t)=4\pi\int_0^{\ve}v^2Q_0t\,\dd v=\tfrac{4\pi}{3}\ve^3 Q_0t\ \propto\ t r^{-3/2}.
 \end{equation}
-若只在一个壳内散射，刚出生的粒子仍须飞到观测点；上式对完整周期取平均。实际有限年龄的表达式见补充 A.3。
+若只在一个壳内散射，刚注入的粒子仍须飞到观测点；手稿式（39）给出的是完整周期的平均。实际有限年龄的表达式见补充 A.3。
 
-\clearpage\section{何时需要计入第二次碰撞}
-令 $r_h=GM/s^2$，$\lambda_\infty=(n_\infty\sig)^{-1}$，$\tau_s=\lambda_\infty/s$，$y=r_h/r$，$T=t/\tau_s$。在 $r_h$ 处，单位质量势深与背景的一维速度弥散平方相等。未束缚粒子在内区被加速，也被引力聚焦。手稿式（5）给出完整入、出双支的当地密度
+\section{引力聚焦与局部散射时间}
+令 $r_h=GM/s^2$，$\lambda_\infty=(n_\infty\sig)^{-1}$，$\tau_s=\lambda_\infty/s$，$y=r_h/r$，$T=t/\tau_s$。在 $r_h$ 处，单位质量势深与背景的一维速度弥散平方相等。未束缚粒子在内区被加速，也被引力聚焦。在两条径向支都填满时，未束缚分布由 Liouville 定理沿轨道从无穷远映射到 $r$：
 \begin{equation}
- n_u=n_\infty D(y),\quad D(y)=e^y\operatorname{erfc}\sqrt y+2\sqrt{y/\pi},
- \qquad \frac{n_b^{(0)}}{n_u}=\frac{8\sqrt2}{3\pi}\frac{T y^{3/2}}{D(y)} .
+ f_u(r,\bm w)=F_0e^{-U/s^2}\mathbf1_{w>c},\qquad
+ U=w^2/2-\Psi,\quad c=\ve=\sqrt{2\Psi},\quad F_0=\frac{n_\infty}{(2\pi s^2)^{3/2}}.
 \end{equation}
-深处 $D(y)\sim2\sqrt{y/\pi}$，初始比值随 $Ty$ 增长。这里算得的密度追平时间只是线性外推。单个已束缚靶即使孤立也会被自由浴击中；在势深 $y$、靶速度 $v$ 处，其每靶碰撞频率为
-\begin{equation}
- \nu_{bu}=\frac{\sqrt{2/\pi}}{\tau_s}
- \left(2+2y+\frac{v^2}{3s^2}\right).
-\end{equation}
-在窗口内驻留越久，再碰撞机会越大。沿轨道积分 $W\nu_{bu}$ 得到一圈的预期碰撞数，再除以 $T_r$ 得平均频率。当年龄达到其倒数，粒子就难以保留出生轨道。束缚伙伴还提供 $\nu_{bb}\sim n_b\sig\langle v_{\rm rel}\rangle$；比较两种频率须同时比较当地密度和相对速度。有限壳外即使 $n_b>n_u$，若 $W=0$ 仍没有当地碰撞。
+令 $z=w/(\sqrt2s)$，积分下限是 $\sqrt y$。在 $\int z^2 e^{-z^2}\dd z$ 中分部积分，得到手稿式（5）的两项：
+\begin{align}
+ D(y)=\frac{n_u}{n_\infty}&=\frac{4e^y}{\sqrt\pi}\int_{\sqrt y}^\infty z^2e^{-z^2}\dd z
+ =e^y\operatorname{erfc}\sqrt y+2\sqrt{y/\pi},\\
+ \frac{n_b^{(0)}}{n_u}
+ &=\frac{4\pi Q_0t(2s^2y)^{3/2}}{3n_\infty D(y)}
+ =\frac{8\sqrt2}{3\pi}\frac{Ty^{3/2}}{D(y)} .
+\end{align}
+令此比值为一即得线性积累的等密度时间。在外区 $D\to1$，该时间按 $y^{-3/2}$ 增长；深处 $D\sim2\sqrt{y/\pi}$，它按 $1/y$ 缩短。这只衡量初始积累的尺度：从第一个束缚粒子出现起，它就有与未束缚背景散射的概率。
 
-\clearpage\subsection{在势力半径处检验时间尺度}
-对初始速度球平均，$\langle v^2\rangle=3\ve^2/5$，故
+\subsection{单个束缚粒子的散射频率}
+固定粒子速度 $\bm v$，单位时间扫过伙伴速度元的有效体积为 $\sig|\bm v-\bm w|$。因此当地每靶频率为
+\begin{equation}
+ \nu_{bu}(r,\bm v)=\sig\int_{w>c} f_u(r,\bm w)|\bm v-\bm w|\,\dd^3w .
+\end{equation}
+设 $\xi=\hat{\bm v}\cdot\hat{\bm w}$。各向同性背景的入射角权重为 $\dd\xi/2$。以相对速率 $g=(v^2+w^2-2vw\xi)^{1/2}$ 换元，因 $w>c>v$，
+\begin{equation}
+ \frac12\int_{-1}^1g\,\dd\xi=\frac{1}{2vw}\int_{w-v}^{w+v}g^2\,\dd g
+ =\frac{(w+v)^3-(w-v)^3}{6vw}=w+\frac{v^2}{3w}.
+\end{equation}
+当 $v=0$ 取连续极限 $w$。对速率再积分；利用 $w\dd w=\dd U$，以及指数分布的零阶、一阶矩 $s^2,s^4$，可得
+\begin{align}
+ \nu_{bu}&=4\pi\sig F_0\int_0^\infty e^{-U/s^2}[2(U+\Psi)+v^2/3]\dd U\\
+ &=\frac{k}{\tau_s}\left(2+2y+\frac{v^2}{3s^2}\right),\qquad k=\sqrt{2/\pi}.
+\end{align}
+$\tau_s$ 由远处背景定义，是比较不同环境的单位；当地平均首次碰撞时间由实际频率决定。沿一条无碰撞轨道，首次碰撞前的生存概率为 $\exp[-\int_0^t W\nu_{bu}\,\dd t']$。这说明给定年龄内的散射比例连续增长。
+
+在窗口内驻留越久，再碰撞机会越大。沿轨道积分 $W\nu_{bu}$ 得到一圈的预期碰撞数，再除以 $T_r$ 得平均频率。当年龄达到其倒数，粒子就难以保留注入轨道。束缚伙伴还提供 $\nu_{bb}\sim n_b\sig\langle v_{\rm rel}\rangle$；比较两种频率须同时比较当地密度和相对速度。有限壳外即使 $n_b>n_u$，若 $W=0$ 仍没有当地碰撞。
+
+\subsection{在势力半径处检验时间尺度}
+对初始速度球平均，$\langle v^2\rangle=\int_0^c v^4\dd v/\int_0^c v^2\dd v=3c^2/5$，故
 \begin{equation}
  \tau_s\langle\nu_{bu}\rangle_0=\sqrt{2/\pi}(2+12y/5).
 \end{equation}
 在 $r=r_h$，直接令 $n_b^{(0)}=n_u$ 会得到 $t\simeq1.30\tau_s$。此时按上述单靶频率估计，一个从起点就存在的靶平均已有约 $4.55$ 次混合碰撞的机会。换到 $r=0.1r_h$，追平时间缩至约 $0.0985\tau_s$，当地碰撞时间也同步缩短。深势极限下两者之比趋于 $1.80$。因此即使初始源很快填满当地相空间，能否达到等密度仍要用发生过再次散射的分布回答。
 \plotnote{phase2/07_density_comparison}{左图将初始束缚密度除以当地聚焦密度；实线表示首次混合散射概率尚小的区间。右图分别比较密度相等、每靶频率相等以及单靶再碰撞时间。}
 
-\clearpage\section{一次碰撞能留下几个束缚粒子}
-用手稿式（6）至（9）的质心速度 $\bm V_c$ 和半相对速度 $\bm q$。等质量弹性散射只把 $\bm q$ 转到均匀球面方向 $\hat{\bm n}$，两末态速度为 $\bm V_c\pm q\hat{\bm n}$。令 $d=qV_c$，$\mu=\hat{\bm V}_c\cdot\hat{\bm n}$，保留手稿角度阈值的符号：
+\section{两体散射运动学及末态束缚条件}
+入射粒子的总动量决定 $\bm V_c=(\bm v_1+\bm v_2)/2$。从速度中扣除质心运动后，两粒子速度相反，为 $\pm\bm q=\pm(\bm v_1-\bm v_2)/2$。动能守恒固定 $q$，散射截面 $\dd\sigma/\dd\Omega'=\sig/(4\pi)$ 则给出出射方向的均匀测度。
+
+沿用手稿式（6）至（9）的记号，令 $\hat{\bm n}$ 为散射后的相对速度方向，两末态速度为 $\bm V_c\pm q\hat{\bm n}$。令 $d=qV_c$，$\mu=\hat{\bm V}_c\cdot\hat{\bm n}$，保留手稿角度阈值的符号：
 \begin{equation}
  B=\frac{V_c^2+q^2-\ve^2}{2d},\qquad z'_\pm=\Psi-\tfrac12|\bm V_c\pm q\hat{\bm n}|^2=-d(B\pm\mu).
 \end{equation}
 $z'>0$ 表示束缚。令 $[a]_0^1=\min(1,\max(0,a))$，球面上两个末态都束缚的角域占 $P_2=[-B]_0^1$，都自由的角域占 $P_0=[B]_0^1$，恰有一个束缚的概率为 $P_1=1-P_2-P_0$。$d=0$ 时直接检查两粒子的共同速率。
 
-对一个束缚靶和一个自由伙伴，后者的正机械能记为 $U=w^2/2-\Psi$。能量守恒给 $-2dB=E-U$，混合入射保证 $|B|<1$。若 $E>U$，靠近 $\mu=0$ 的散射可将两粒子的动能分配到逃逸阈值以下，自俘获使数目增一。若 $U>E$，同一角域可使两者同时逃逸，驱逐使数目减一。其他方向留下一个束缚女儿，我们把整个混合末态通道称为交换；它允许留下原靶，也允许以伙伴取代原靶。
-\plotnote{phase2/01_bu_branches}{同一入射对的三种末态概率。左图的角域参数 $m/d$ 等于手稿的 $-B$。右图固定势深，入射速度夹角改变 $qV_c$，从而改变末态可达角域。}
+具体地，同时满足 $B+\mu<0$ 和 $B-\mu<0$ 要求 $|\mu|<-B$；同时自由要求 $|\mu|<B$。在两种条件各自适用的符号区间，与 $[-1,1]$ 的交集长度除以二就是概率。$|B|\ge1$ 时相应角域可能覆盖整个球面，$P_1$ 只计未被前两类覆盖的方向。机械能总和 $\varepsilon'_1+\varepsilon'_2=\varepsilon_1+\varepsilon_2$ 守恒：$uu$ 的和为正，不能同时产生两个束缚态；$bb$ 的和为负，不能同时产生两个自由态。抛物边界的测度为零。
 
-\clearpage\section{对背景速度积分，得到单靶临界能}
-在完整各向同性 Maxwell 浴中，$f_u=F_0e^{-U/s^2}$，$F_0=n_\infty/(2\pi s^2)^{3/2}$，限于 $w>\ve$。碰撞通量要乘 $g_{\rm rel}=2q$。混合对的有符号数目产额为 $-B$，故 $2q(-B)=2(E-U)/|\bm v+\bm w|$。靶速 $v<w$ 使入射方向平均的倒速度恰为 $1/w$。再用 $w\,\dd w=\dd U$，自俘获与驱逐只差积分区间。记 $x=E/s^2$，$k=\sqrt{2/\pi}$，
+对一个束缚靶和一个自由伙伴，后者的正机械能记为 $U=w^2/2-\Psi$。能量守恒给 $-2dB=E-U$，混合入射保证 $|B|<1$。若 $E>U$，靠近 $\mu=0$ 的散射可将两粒子的动能分配到逃逸阈值以下，自俘获使数目增一。若 $U>E$，同一角域可使两者同时逃逸，驱逐使数目减一。其他方向留下一个束缚末态粒子，我们把整个混合末态通道称为交换；它允许留下原靶，也允许以伙伴取代原靶。
+\plotnote{phase2/01_bu_branches}{同一入射对的三种末态概率。左图横轴为 $-B=(E-U)/(2V_cq)$，正半轴对应自俘获，负半轴对应驱逐。右图固定势深，入射速度夹角改变 $qV_c$，从而改变末态可达角域。}
+
+\section{自俘获、驱逐与交换的单粒子频率}
+\subsection{自俘获的角度及能量积分}
+混合入射对满足 $E=\Psi-v^2/2>0$、$U=w^2/2-\Psi>0$，末态的有符号束缚能之和为 $E-U$。原来一个束缚、一个自由，故以原入射方向代入运动学条件有 $|B|<1$。使两个末态均束缚的概率 $P_{\rm cap}$ 在 $0<U<E$ 时为 $-B=(E-U)/(2V_cq)$，在其余入射能区为零。把它乘入真实相对通量：
 \begin{align}
- \nu_{\rm cap}&=8\pi\sig F_0\int_0^E(E-U)e^{-U/s^2}\dd U
- =\frac{2k}{\tau_s}(x-1+e^{-x}),\\
- \nu_{\rm ej}&=8\pi\sig F_0\int_E^\infty(U-E)e^{-U/s^2}\dd U
- =\frac{2k}{\tau_s}e^{-x}.
+ \nu_{\rm cap}&=\sig\int_{w>c}\dd^3w\,f_u\,g_{\rm rel}P_{\rm cap},\\
+ g_{\rm rel}P_{\rm cap}&=2q\,\frac{E-U}{2V_cq}
+ =\frac{2(E-U)}{|\bm v+\bm w|}\quad(0<U<E).
 \end{align}
-相减后指数项抵消，
+这里分母含速度矢量和，来自 $2V_c$。再令 $z=|\bm v+\bm w|$，则 $vw\,\dd\xi=z\,\dd z$。方向积分消去了分母：
 \begin{equation}
- \boxed{\gamma_{\rm net}(E)=\frac{2}{\tau_s}\sqrt{\frac2\pi}\left(\frac{E}{s^2}-1\right)},\qquad E_{\rm crit}=s^2 .
+ \int\frac{\dd\Omega_w}{|\bm v+\bm w|}
+ =\frac{2\pi}{vw}\int_{w-v}^{w+v}\dd z=\frac{4\pi}{w}.
 \end{equation}
-深靶可承担自由伙伴的大部分入射能量，浅靶只需少量输入便可脱束缚。对 Kepler 轨道，临界半长轴为 $a=r_h/2$。它和实际空间中的产额过零半径是两个量；同一半径能通过多种半长轴的轨道。弱靶的自俘获率从 $x^2$ 开始，驱逐率在 $x\to0$ 保持有限。临界点的两率相等，交换频率 $\nu_{bu}-\nu_{\rm cap}-\nu_{\rm ej}$ 仍为正。
+速率测度因此从 $w^2\dd w$ 化为 $w\,\dd w=\dd U$。令 $x=E/s^2$，$u=U/s^2$，则
+\begin{align}
+ \nu_{\rm cap}&=8\pi\sig F_0\int_0^E(E-U)e^{-U/s^2}\,\dd U,\\
+ \int_0^E(E-U)e^{-U/s^2}\dd U
+ &=s^4\left[x(1-e^{-x})-\{1-(1+x)e^{-x}\}\right].
+\end{align}
+公共因子 $8\pi\sig F_0s^4=2k/\tau_s$ 具有频率量纲，于是
+\begin{equation}
+ \boxed{\nu_{\rm cap}(E)=\frac{2k}{\tau_s}(x-1+e^{-x})}.
+\end{equation}
+完整角平均和指数背景一起消去 $v$ 与 $\Psi$ 的独立依赖，只留下 $E$。在 $x\ll1$ 时，可俘获的入射能宽度与角度权重分别给出一个 $x$，展开得 $\tau_s\nu_{\rm cap}=kx^2+O(x^3)$。在 $x\gg1$ 时，背景中的大部分粒子能量都低于 $E$，速率近似正比于 $x-1$。角度缺失、截面随速率变化或前向偏好都会改变以上积分。
+
+\subsection{驱逐与交换}
+两个末态同时自由要求 $U>E$；此时 $P_{\rm ej}=B=(U-E)/(2V_cq)$，其余情况为零。应用相同角积分，令 $z=(U-E)/s^2$，得到
+\begin{align}
+ \nu_{\rm ej}&=\sig\int_{w>c}f_u g_{\rm rel} P_{\rm ej}\,\dd^3w
+ =8\pi\sig F_0\int_E^\infty (U-E)e^{-U/s^2}\,\dd U,\\
+ \int_E^\infty (U-E)e^{-U/s^2}\dd U
+ &=s^4e^{-x}\int_0^\infty ze^{-z}\dd z=s^4e^{-x},\\
+ \boxed{\nu_{\rm ej}(E)=\frac{2k}{\tau_s}e^{-x}}&,\qquad
+ \nu_{\rm ex}=\nu_{bu}-\nu_{\rm cap}-\nu_{\rm ej}.
+\end{align}
+深束缚粒子的驱逐需要能量分布的指数尾部。在混合末态中，原入射的束缚粒子也可能逸出，但另一粒子随即成为束缚态。交换频率包括这类事件；若临时标记原靶，它自身的逃逸频率为 $\nu_{\rm ej}+\nu_{\rm ex}/2$，其中 $1/2$ 来自两标签在各向同性末态中的对称性。
+
+\subsection{三个临界尺度}
+每次自俘获增加一粒，每次驱逐减少一粒，交换贡献零。因此单靶的有符号数目产额为
+\begin{equation}
+ \boxed{\gamma_{\rm net}=\nu_{\rm cap}-\nu_{\rm ej}=\frac{2k}{\tau_s}(x-1)},\qquad
+ E_{\rm crit}=s^2,\quad a_{\rm crit}=\frac{GM}{2E_{\rm crit}}=\frac{r_h}{2}.
+\end{equation}
+临界半长轴标记整条 Kepler 轨道。要在一个观测点判断局部净产额，须计入经过此处的全部轨道。均匀束缚速度球给 $\langle E\rangle_r=\Psi-\langle v^2\rangle/2=2\Psi/5$，故窗口内
+\begin{equation}
+ \left.\dot n_b\right|_{bu}=\int f_b\gamma_{\rm net}\dd^3v
+ =\frac{2kn_b}{\tau_s}\left(\frac{2r_h}{5r}-1\right),\qquad
+ r_{\rm crit,0}=\frac{2r_h}{5}.
+\end{equation}
+这个零点随束缚速度分布演化而移动；局部数目碰撞源进入连续性方程时还须加上粒子流散度的贡献。
 
 \plotnote{phase2/02_bu_rates}{自俘获率在 $x\ll1$ 时受小角域和低入射能量双重抑制；驱逐率随 $x$ 指数下降。图中在不同势深抽取的散射事件落在同一解析曲线上。}
 用 $r_h$ 估计何处能出现正产额时，有必要先固定观测对象。Kepler 势中在半径 $r$ 通过的粒子都满足 $E\le GM/r$。所以 $r>r_h$ 的所有靶均在临界能以下；$r<r_h$ 时深、浅靶同时存在，局部体积净源要对两者的实际占据求和。
 
-\clearpage\section{数目、正束缚能与角动量如何变化}
-自俘获前束缚组只有一个能量 $E$，事后两个女儿满足 $E'_1+E'_2=E-U$。增加一个束缚粒子要付出正束缚能 $U$。反过来，双束缚入射若抛出一个能量为 $U_{\rm esc}>0$ 的逃逸者，幸存者便满足
+\section{束缚粒子对的蒸发与能量输运}
+自俘获前束缚组只有一个能量 $E$，事后两个末态粒子满足 $E'_1+E'_2=E-U$。增加一个束缚粒子要付出正束缚能 $U$。反过来，双束缚入射若抛出一个能量为 $U_{\rm esc}>0$ 的逃逸者，幸存者便满足
 \begin{equation}
  E'_{\rm surv}=E_1+E_2+U_{\rm esc}.
 \end{equation}
 幸存者的半长轴更小；它的近心点还取决于新的 $j'$。两条束缚轨道内部散射虽不改变粒子数，也会交换能量和角动量。
 
-对刚由全空间均匀源填充的速度球，$f_b=C$ 于 $v<\ve$，$n_b=4\pi C\ve^3/3$。两个均匀球的速度差分布给 $\langle g_{\rm rel}\rangle=36\ve/35$。按实际通量加权的蒸发概率是 $1/3$（补充 B.2）。无序粒子对只计一次，因而每体积每时间的事件率为
+\subsection{双束缚入射的通道概率和总事件率}
+两入射粒子的正束缚能之和 $E_1+E_2$ 为正。蒸发要求一粒子的末态能量跨过零，即 $d|\mu|>(E_1+E_2)/2$。因而有
 \begin{equation}
- \boxed{\mathcal R_{\rm ev}=\tfrac12 n_b^2\sig\langle g_{\rm rel}\rangle/3
-             =\tfrac6{35}n_b^2\sig\ve}.
+ P_{\rm ev}=1-P_2=\left[1-\frac{E_1+E_2}{2V_cq}\right]_+ .
 \end{equation}
-每靶参与双束缚碰撞的频率是 $2\mathcal R_{bb}/n_b$。随分布偏离均匀球，分支比也要用新的两体分布计算。
-\plotnote{phase2/05_bb_evaporation}{左图中只有初始动能足够大并且角域开放的速度对才能蒸发。右图显示逃逸者以小正机械能居多，平均带走 $\ve^2/9$。}
+若 $V_cq$ 太小，任何出射方向都无法蒸发；$d=0$ 单独按能量判定。给定当地速度分布，所有 $bb$ 碰撞的体积事件率为
+\begin{equation}
+ \mathcal R_{bb}=\frac{\sig}{2}\iint f_b(\bm v_1) f_b(\bm v_2)\,g_{\rm rel}
+                 \,\dd^3v_1\dd^3v_2 .
+\end{equation}
+每对相同入射粒子有两种排列，故除以二。为求空态早期的基准，取半径为 $c=\ve$ 的均匀速度球，球内 $f_b=C=n_b/V_s$，$V_s=4\pi c^3/3$。指定速度差矢量 $\bm g$，则选取 $\bm v_1$ 后 $\bm v_2=\bm v_1-\bm g$ 已确定。允许的 $\bm v_1$ 构成两球交叠体；每个球冠高 $h=c-g/2$，体积 $\pi h^2(c-h/3)$。所以速度差大小的概率密度为
+\begin{equation}
+ p(g)=\frac{4\pi g^2}{V_s^2}\,\frac{\pi}{12}(4c+g)(2c-g)^2,\qquad 0<g<2c .
+\end{equation}
+设 $z=g/c$，取一阶矩得
+\begin{align}
+ \frac{\langle g\rangle}{c}
+ &=\frac3{16}\int_0^2 z^3(16-12z+z^3)\dd z=\frac{36}{35},\\
+ \mathcal R_{bb}&=\frac{18}{35}n_b^2\sig c,\qquad
+ \langle\nu_{bb}\rangle=\frac{2\mathcal R_{bb}}{n_b}=\frac{36}{35}n_b\sig c .
+\end{align}
+最后一式是单粒子参与频率：每个事件涉及两个束缚入射粒子。
 
-\clearpage\section{从单次事件写出完整跃迁}
-运动学还给出末态去向。设 $m=-dB$，对任一标签 $z'=m\pm d\mu$ 在 $[m-d,m+d]$ 均匀。对两个标签求和，正束缚能区间的女儿数密度为 $1/d$。在给定 $E'$ 上方位角仍自由，决定径向速度 $v'_r$，从而
+\subsection{按事件加权的蒸发积分}
+在上述双积分内乘 $P_{\rm ev}$ 才得到 $\mathcal R_{\rm ev}$。若取 $u_i=v_i/c$，$\xi=\hat{\bm v}_1\cdot\hat{\bm v}_2$，则对任一角概率 $P$ 有
+\begin{equation}
+ \frac{\langle gP\rangle}{c}=\frac92\int_0^1u_1^2\dd u_1\int_0^1u_2^2\dd u_2
+ \int_{-1}^1\dd\xi\,\sqrt{u_1^2+u_2^2-2u_1u_2\xi}\ P.
+\end{equation}
+此处 $P_{\rm ev}$ 中的比值为 $(2-u_1^2-u_2^2)/\sqrt{(u_1^2+u_2^2)^2-4u_1^2u_2^2\xi^2}$。按随机速度对求平均给予每对相同权重；按真实碰撞求平均给予每对 $g$ 权重。后者所需的比值为 $\langle gP_{\rm ev}\rangle/\langle g\rangle$。
+
+可利用弹性散射的可逆性求这个带角域限制的积分。固定逃逸末态速率 $w>c$ 和束缚末态速率 $v$，以逆向角域计入能产生它们的两个束缚入射者。总动能限制 $v<b=\sqrt{2c^2-w^2}$，故 $c<w<\sqrt2 c$。逆过程回到 $bb$ 的概率是混合对的自俘获概率，分子 $E-U=c^2-(w^2+v^2)/2$。可逆测度保持 $g\,\dd^3v_1\dd^3v_2\dd\Omega'$；两个可能的逃逸标签抵消无序入射对的 $1/2$。在 $v<w$ 下用前面的 $4\pi/w$ 角积分，每单位逃逸速度体积的增益为
+\begin{align}
+ G(w)&=\frac{8\pi\sig C^2}{w}\int_0^b v^2\frac{b^2-v^2}{2}\dd v
+      =\frac{8\pi\sig C^2}{15w}(2c^2-w^2)^{5/2},\\
+ \mathcal R_{\rm ev}&=4\pi\int_c^{\sqrt2c}w^2 G(w)\dd w
+ =\frac{32\pi^2\sig C^2}{15}\int_c^{\sqrt2c}w(2c^2-w^2)^{5/2}\dd w .
+\end{align}
+令 $z=2c^2-w^2$，最后一个积分为 $c^7/7$，代入 $C=3n_b/(4\pi c^3)$ 得
+\begin{align}
+ \boxed{\mathcal R_{\rm ev}=\frac6{35}n_b^2\sig c},\qquad
+ \langle gP_{\rm ev}\rangle&=\frac{2\mathcal R_{\rm ev}}{n_b^2\sig}=\frac{12c}{35},\\
+ \langle P_{\rm ev}\rangle_{\rm event}&=\frac{12/35}{36/35}=\frac13,\qquad
+ \mathcal R_{bb\to bb}=\frac{12}{35}n_b^2\sig c .
+\end{align}
+这些系数来自均匀速度球的两体权重。长期解会重新分配速率和入射方向，届时须用当时的 $f_b f_b$ 重新计算分支率。
+
+\subsection{逃逸能谱}
+令 $U=(w^2-c^2)/2$。将 $4\pi w^2G(w)\dd w$ 除以 $\mathcal R_{\rm ev}$ 并用 $w\dd w=\dd U$，得到归一化条件谱
+\begin{equation}
+ p(U\mid{\rm ev})=\frac7{2\Psi}(1-U/\Psi)^{5/2},\quad 0<U<\Psi .
+\end{equation}
+其均值是 $(7\Psi/2)\int_0^1 z(1-z)^{5/2}\dd z=(7\Psi/2)(2/7-2/9)=2\Psi/9=c^2/9$。越接近最高逃逸能，容许的末态相空间体积越小，因此幸存粒子通常只多获得少量正束缚能。每单位体积的束缚能增率为 $\mathcal R_{\rm ev}c^2/9$，与蒸发导致的粒子数负源同时出现。
+
+\plotnote{phase2/05_bb_evaporation}{左图取两入射速度互相垂直，颜色为给定两速率时蒸发概率的最大值。右图对整个均匀速度球按碰撞通量加权，给出逃逸能谱及解析曲线，平均逃逸能为 $\ve^2/9$。}
+
+\section{碰撞频率、事件率与局部数目源}
+前面的 $\nu$ 指一个给定入射粒子的频率，量纲为时间的倒数。将它按靶的实际分布积分得到每体积每时间的事件数。以下先按 $W=1$ 记率，再在方程中统一乘一次 $W$。记 $\mathcal B_r=\{\bm v:v<c\}$，则
+\begin{equation}
+ \mathcal R_a(r)=\int_{\mathcal B_r} f_b(\bm v)\nu_a(E)\,\dd^3v,
+ \qquad a=\mathrm{cap},\mathrm{ej}.
+\end{equation}
+对于交换，同式用依赖于 $r,v$ 的 $\nu_{\rm ex}$。为给出可以直接代入的初始基准，取均匀束缚速度球，置 $z=v/c$，其速率概率为 $3z^2\dd z$，$x=y(1-z^2)$。用分部积分求出驱逐率中指数的平均：
+\begin{align}
+ J(y)&=3e^{-y}\int_0^1z^2e^{yz^2}\dd z
+ =\frac{3}{2y}\left[1-\frac{\sqrt\pi}{2\sqrt y}e^{-y}
+                \operatorname{erfi}\sqrt y\right],\\
+ \operatorname{erfi}(a)&=\frac{2}{\sqrt\pi}\int_0^a e^{u^2}\dd u,\qquad J(0)=1 .
+\end{align}
+利用 $\langle x\rangle_r=2y/5$，三个混合通道的体积事件率成为
+\begin{align}
+ \mathcal R_{\rm ej}&=(2kn_b/\tau_s)J(y),\\
+ \mathcal R_{\rm cap}&=(2kn_b/\tau_s)[\,2y/5-1+J(y)\,],\\
+ \mathcal R_{\rm ex}&=(kn_b/\tau_s)(2+12y/5)-\mathcal R_{\rm cap}-\mathcal R_{\rm ej}.
+\end{align}
+浅势中 $J=1-2y/5+O(y^2)$，捕获率的一次项确实消失。表中 $P_i$ 是在入射对已指定时的末态概率，$\Delta B_b$ 表示一次事件引起的束缚组正比束缚能之和的增量。频率列约定“已有束缚粒子的每靶参与率”，$bb$ 的系数二包括两个入射粒子。
+\begin{center}\small
+\begin{tabular}{@{}llllrl@{}}\toprule
+通道 & 概率 & 每靶频率（平均） & 体积事件率 & $\Delta N_b$ & $\Delta B_b$\\\midrule
+$uu\to bu$ & $P_1$ & — & $Q_0\,4\pi c^3/3$ & $+1$ & $E'_b$\\
+$bu\to bb$ & $P_2$ & $\langle\nu_{\rm cap}\rangle$ & $\mathcal R_{\rm cap}$ & $+1$ & $-U$\\
+$bu\to uu$ & $P_0$ & $\langle\nu_{\rm ej}\rangle$ & $\mathcal R_{\rm ej}$ & $-1$ & $-E$\\
+$bu\to bu$ & $P_1$ & $\langle\nu_{\rm ex}\rangle$ & $\mathcal R_{\rm ex}$ & 0 & $U'-U$\\
+$bb\to bu$ & $1-P_2$ & $2\mathcal R_{\rm ev}/n_b$ & $6n_b^2\sig c/35$ & $-1$ & $U_{\rm esc}$\\
+$bb\to bb$ & $P_2$ & $2\mathcal R_{\rm int}/n_b$ & $12n_b^2\sig c/35$ & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+各行按 $\Delta N_b$ 加权即得实际窗口内的碰撞数目源：
+\begin{align}
+ \left.\partial_t n_b\right|_{\rm coll}
+ &=W(\mathcal R_{uu\to bu}+\mathcal R_{\rm cap}-\mathcal R_{\rm ej}-\mathcal R_{\rm ev})\\
+ &=W\left[\frac{4\pi c^3}{3}Q_0+
+ \frac{2kn_b}{\tau_s}(2y/5-1)-\frac6{35}n_b^2\sig c\right].
+\end{align}
+第一行适用于按实际分布评估各率的系统，第二行限于完整 Maxwell 背景及均匀束缚速度球。在空间密度方程中还要加入 $-\nabla\cdot\int\bm v f_b\,\dd^3v$；它描述无碰撞飞行穿过观测面的粒子流。
+
+\section{末态粒子的联合轨道分布}
+运动学还给出末态去向。设 $m=-dB$，对任一标签 $z'=m\pm d\mu$ 在 $[m-d,m+d]$ 均匀。对两个标签求和，正束缚能区间的末态粒子数密度为 $1/d$。在给定 $E'$ 上方位角仍自由，决定径向速度 $v'_r$，从而
 \begin{equation}
  j'=r\sqrt{2(\Psi-E')-(v'_r)^2}.
 \end{equation}
-这解释了为何即使交换通道数目矩为零，也会填充此前没有粒子的角动量格。低角动量女儿可能穿过吸收中心，高角动量轨道则可能错过产生它的壳层以外的区域。补充 B.3 给出联合核及其归一化。
+这解释了为何即使交换通道数目矩为零，也会填充此前没有粒子的角动量格。低角动量末态粒子可能穿过吸收中心，高角动量轨道则可能错过产生它的壳层以外的区域。补充 B.3 给出联合核及其归一化。
 
-\plotnote{phase2/04_daughter_distribution}{一次给定入射的束缚女儿产额。能量范围由 $m\pm d$ 限制，指定能量后的角动量仍有展宽；对整个产额积分才得到平均女儿数。}
-\clearpage\section{从全部女儿构造碰撞算符}
+给定 $E'$ 时末态速率 $v'=\sqrt{2(\Psi-E')}$，新的 Kepler 轨道满足
+\begin{equation}
+ a'=\frac{GM}{2E'},\quad j'=|\bm r\times\bm v'|,\quad
+ e'=\sqrt{1-\frac{2E'j'^2}{(GM)^2}} .
+\end{equation}
+$\bm r$ 在碰撞时固定，总线动量守恒又给出两粒子总矢量角动量守恒。单个 $j'$ 的大小、两粒子的标量 $j'$ 之和均无相应守恒律。
+
+为了求联合分布，取质心速度为极轴，$\eta=\hat{\bm r}\cdot\hat{\bm V}_c$。选取正号速度末态，对固定 $E'$，散射极角固定为 $\mu=(m-E')/d$，方位角 $\phi$ 仍均匀。于是
+\begin{align}
+ v'_r&=A+D\cos\phi,\quad A=(V_c+q\mu)\eta,\quad
+ D=q\sqrt{1-\mu^2}\sqrt{1-\eta^2},\\
+ p(v'_r|E')&=\big[\pi\sqrt{D^2-(v'_r-A)^2}\big]^{-1},\quad |v'_r-A|<D .
+\end{align}
+分母来自 $\dd v'_r/\dd\phi=-D\sin\phi$ 的两个角根。令 $u_r=(v'^2-j'^2/r^2)^{1/2}$，把正、负径向根的概率相加：
+\begin{equation}
+ Y(E',j')=
+ \frac{\mathbf1_{E'>0,\ |E'-m|<d}}{d}
+ \frac{j'}{r^2u_r}\sum_{\pm}p(\pm u_r|E') .
+\end{equation}
+根超出支持区时该项为零。$D=0$ 时径向速度确定，应直接放置点质量。对 $j'$ 积分恢复正能区的能谱，对 $E',j'$ 积分得到每事件平均束缚末态数 $2P_2+P_1$。这个计数积分可大于一，而选取一个指定标签时的概率积分至多为一。
+
+\plotnote{phase2/04_daughter_distribution}{三组入射构型的束缚末态产额。左图为能量谱，右图为同一组事件对能量积分后的角动量边缘谱。两图均按入射事件归一，各曲线的面积为每事件的平均束缚末态数。}
+\section{Boltzmann 碰撞算符的构建}
+自由飞行守恒相空间密度，碰撞则瞬间改变速度。忽略同一位置的入射对关联，双粒子分布可写成单粒子分布之积。在同一 $(\bm r,t)$ 下，完整动力学方程为
+\begin{align}
+ (\partial_t+\bm v_1\cdot\nabla_r-\nabla\Phi\cdot\nabla_{v_1})f_1&=C[f](\bm v_1),\\
+ C[f](\bm v_1)&=W\int\dd^3v_2\int\dd\Omega'\,
+ \frac{\dd\sigma_\chi}{\dd\Omega'}g_{\rm rel}\,(f'_1f'_2-f_1f_2).
+\end{align}
+不带撇的两速度是一对固定速度，带撇速度由同一质心运动和旋转后的相对速度生成。损失项从固定速度对出发；增益项按其逆过程理解。弹性可逆性保证两个方向有相同的速率和角测度。指定 $\bm v_1$ 的单粒子方程已选定一个标签，故这里无额外 $1/2$。
+
+代入 $f_i=b_i+u_i$，增益给出 $u'_1u'_2$、$b'_1u'_2+u'_1b'_2$ 和 $b'_1b'_2$ 三组。投影到 $v_1<c$ 后，损失中 $u_1=0$，只余 $b_1u_2$ 与 $b_1b_2$。按入射类别分组如下。
+
 在静态势中令 $D_t=\partial_t+\bm v\cdot\nabla_r-\nabla\Phi\cdot\nabla_v$。令 $b_i=f_b(\bm v_i),u_i=f_u(\bm v_i)$，并定义 $\mathcal I[A]=W\sig\int\dd^3v_2\,g_{\rm rel}\int A\,\dd\Omega'/4\pi$。取固定末态速度 $\bm v_1$ 位于束缚区。微观反演可用同一散射角测度书写增益与损失：
 \begin{align}
  D_tb_1&=C_{uu}+C_{bu}+C_{bb},\\
@@ -100,44 +287,133 @@ $z'>0$ 表示束缚。令 $[a]_0^1=\min(1,\max(0,a))$，球面上两个末态都
  C_{bu}=\mathcal I[b'_1u'_2+u'_1b'_2-b_1u_2],\\
  C_{bb}&=\mathcal I[b'_1b'_2-b_1b_2].
 \end{align}
-种子项不依赖已有占据；混合项线性依赖一个母轨道；双束缚项依赖两条轨道在同一位置出现的乘积。乘以整个束缚区的指示函数并积分才得到总数变化。若只对一小轨道格积分，就要对所有跨格流入、流出计数。用 $\gamma_{\rm net}\bar f_b$ 单独演化分布会错过这些变化。
+初始俘获项不依赖已有占据；混合项线性依赖一个入射轨道；双束缚项依赖两条轨道在同一位置出现的乘积。乘以整个束缚区的指示函数并积分才得到总数变化。若只对一小轨道格积分，就要对所有跨格流入、流出计数。用 $\gamma_{\rm net}\bar f_b$ 单独演化分布会错过这些变化。
 
-把测试区域扩大到所有正束缚能轨道，可以对上述算符做一个不依赖网格的核对。下表每一行计一次事件；“加入”和“扣除”指末态束缚女儿和初态束缚母粒子的数目。
-\begin{center}\small
-\begin{tabular}{lrrr}\toprule
-通道 & 加入 & 扣除 & 净变化\\\midrule
-$uu\to bu$ 初次俘获 &1&0&$+1$\\
-$bu\to bb$ 自俘获 &2&1&$+1$\\
-$bu\to uu$ 驱逐 &0&1&$-1$\\
-$bu\to bu$ 交换 &1&1&0\\
-$bb\to bu$ 蒸发 &1&2&$-1$\\
-$bb\to bb$ 内部散射 &2&2&0\\\bottomrule
-\end{tabular}
-\end{center}
-在一小格内，要把表中整数换成相应粒子是否落入该格的指示函数。于是交换事件若跨格，母格少一、女儿格多一；这就是完整跃迁在总数求和后消失、在径向密度预测中仍然起作用的原因。
 
-\clearpage\section{相位平均后的初值问题}
-当 $T_r$ 短于占据显著变化的时间，可把上式沿完整周期平均：$\overline C(X)=T_r^{-1}\oint C\,\dd t$。同一轨道经过一个壳时应平均进、出两支，双母轨道则还需有共同的径向支持（补充 B.4）。从空态出发，写 $Q=Q_0F_{\rm src}$，将混合项记作 $L[\bar f_b]$，双束缚项记作 $K[\bar f_b,\bar f_b]$。对时间求导可得
+例如一次交换散射使入射粒子从能量格 $i$ 转移至 $j\ne i$，事件权为 $w$。两格的改变量分别是 $-w$ 和 $+w$，总数恰好不变。在空格 $j$，局部乘积 $\gamma_{\rm net}(E_j) f_b(E_j)$ 仍为零，真实增益却为正。这就是标量净产额与分布函数演化算符的区别。
+
+\subsection{各向同性速度分布的独立检验}
+对当地只依赖速率的分布，可以直接求每个能量的增益，从而检验轨道跃迁核的能量投影。取 $k_i=v_i^2/2$，以 $1,2$ 和 $3,4$ 表示一对互逆的速度构型，$k_4=k_1+k_2-k_3$。对于给定入射对，带标签的 $k_3$ 在宽为 $2d$ 的区间上均匀。令 $P=|\bm v_1+\bm v_2|$，则 $g_{\rm rel}/(2d)=2/P$。再以 $P\dd P=v_1v_2\dd\xi$ 替代入射夹角积分。允许的 $P$ 必须同时属于两对速度各自的三角区间 $[|v_i-v_j|,v_i+v_j]$。两对的速率平方和相同，速率差较大的对具有较小的速率和，所以交集长度恰为 $2\min_i v_i$。在 $W=1$ 处得到
+\begin{equation}
+ C[f](v_1)=\frac{8\pi\sig}{v_1}
+ \int_0^\infty\dd k_2\int_0^{k_1+k_2}\dd k_3\,
+ \min_i v_i\,(f_3f_4-f_1f_2).
+\end{equation}
+这里 $2\pi$ 来自伙伴的方位角，另两个因子 2 分别来自速度比和交集长度；$v_1=0$ 取连续极限。
+
+固定末态 $x$，令混合入射的束缚、自由能量分别为 $x's^2,us^2$。另一个末态动能为 $(y+x-x'+u)s^2$，非负。四个速率中的最小者必在对应 $x,x'$ 的两个速率中。对 Maxwell 权积分 $\int_0^\infty e^{-u}\dd u=1$，再合并混合入射的两种标签排列。对任意仅依赖速率的当地束缚分布 $b(x')$，有
+\begin{equation}
+ \tau_s L[b](x)=4k\int_0^y
+ \min\!\left(1,\sqrt{\frac{y-x'}{y-x}}\right)b(x')\dd x'
+ -\tau_s\nu_{bu}(x,y)b(x).
+\end{equation}
+对常数输入，增益中的积分为 $x+2(y-x)/3$，抵消损失后恰得 $\tau_s L[1]=2k(x-1)$。对线性输入 $b(x')=x'$，将其拆成 $x+(x'-x)$，并在 $x'=x$ 分开积分，得到
+\begin{equation}
+ \tau_s L[x](x)=2k(x-1)x+4k\left[-\frac{x^2}{2}+\frac{4(y-x)^2}{15}\right].
+\end{equation}
+在 $y=1,x=0.2$，完整线性算符给 $+0.22554$，逐格乘净产额则给 $-0.25532$。其他能格散射进入该能格的粒子足以改变演化方向。若分布还依赖角动量，就须保留联合末态核及径向驻留概率。
+
+\subsection{从逐态增益恢复蒸发的两个矩}
+同一个速率核也可检验双束缚项。令 $b=C$ 填满束缚速度球。$bb\leftrightarrow bb$ 的正、逆速度四元组均有权重 $C^2$，逐点相消。对固定 $E$ 的幸存粒子，两个入射比束缚能满足 $E_3+E_4<E$，逃逸伙伴得到 $E-E_3-E_4$。这个三角形的面积为 $E^2/2$。损失项中，若伙伴初始束缚能为 $E_2$，逃逸能为 $U$，剩下的粒子必须满足 $E+E_2+U\le\Psi$。将速度核中较慢的速率与固定末态速率之比写出，即得
+\begin{align}
+ \frac{C_{bb}(E)}{8\pi\sig C^2}
+ &=\frac{E^2}{2}-2\int_0^{\Psi-E}\dd E_2\int_0^{\Psi-E-E_2}
+        \sqrt{1-\frac{E_2+U}{\Psi-E}}\,\dd U\\
+ &=\frac{E^2}{2}-\frac{8}{15}(\Psi-E)^2.
+\end{align}
+第二项的 2 计入两个可能的逃逸标签。令 $w=(E_2+U)/(\Psi-E)$，积分化为 $2(\Psi-E)^2\int_0^1 w\sqrt{1-w}\dd w$。深束缚端获得粒子，浅束缚端损失粒子，变号发生在 $E/(\Psi-E)=4/\sqrt{15}$。
+
+以 $\dd^3v=4\pi\sqrt{2(\Psi-E)}\,\dd E$ 在 $0<E<\Psi$ 取正向积分测度。对上述多项式分别乘 1 和 $E$ 积分，可用 $\int_0^1 z^p(1-z)^q\dd z=\mathrm B(p+1,q+1)$ 求出两项。代入 $C=3n_b/(4\pi c^3)$ 得
+\begin{align}
+ \int C_{bb}\dd^3v&=-\frac{6}{35}n_b^2\sig c,\qquad
+ \int E C_{bb}\dd^3v=\frac{2}{105}n_b^2\sig c^3 .
+\end{align}
+能量矩除以数目矩的绝对值，给出每个蒸发事件的平均束缚能增量 $c^2/9$，与从逃逸粒子能谱积分的结果一致。逐态损失可以与其他能格的增益同时发生，整个束缚组在此过程中粒子数减少、正束缚能增加。
+
+\section{从局部事件到连续轨道跃迁方程}
+设 $X=(E,j)$ 为入射束缚轨道。轨道平均在完整径向周期内进行。用 $\langle\cdot\rangle_{\rm br}$ 表示在给定 $r,X$ 时对径向进出支等权、对切向方位均匀平均，则
+\begin{equation}
+ \overline A(X)=T_r^{-1}\oint A\,\dd t=\int_{r_p}^{r_a}p_X(r)\langle A\rangle_{\rm br}\dd r .
+\end{equation}
+瞬时末态计数测度为 $Y_{X'}=\sum_{i':E'_{i'}>0}\delta(X'-X_{i'})$。对一条入射轨道和一个自由伙伴作局部散射，分别对方向与背景速度积分，得到每单位目标轨道体积的增益核 $G_1$ 和总损失频率 $\Lambda_1$：
+\begin{align}
+ G_1(X'|X)&=\sig\int p_XW\,\dd r\int\dd^3w\, f_u
+       \langle g_{\rm rel}Y_{X'}\rangle,\nonumber\\
+ \Lambda_1(X)&=\sig\int p_XW\,\dd r\int\dd^3w\,f_u \langle g_{\rm rel}\rangle .
+\end{align}
+角括号还包括各向同性散射方向。$G_1$ 允许一个事件产生零、一、两个束缚态，因而其对末态的积分是按碰撞率加权的末态计数，而 $\Lambda_1$ 每个事件只移除一个入射靶。对两条束缚轨道 $X,Z$，它们在球壳内相遇的权重为两驻留概率之积除以球壳面积：
+\begin{align}
+ G_2(X'|X,Z)&=\sig\int\frac{p_Xp_Z}{4\pi r^2}W\langle g_{\rm rel}Y_{X'}\rangle\dd r,\\
+ \Lambda_2(X,Z)&=\sig\int\frac{p_Xp_Z}{4\pi r^2}W\langle g_{\rm rel}\rangle\dd r .
+\end{align}
+积分只在两个径向支持及散射窗口的交集上非零。$\Lambda_2$ 是一对给定轨道上每一粒子对的碰撞率。定义带符号跃迁核
+\begin{align}
+ L(X'|X)&=G_1(X'|X)-\Lambda_1(X)\delta(X'-X),\\
+ K_2(X'|X,Z)&=G_2(X'|X,Z)-\Lambda_2(X,Z)[\delta(X'-X)+\delta(X'-Z)].
+\end{align}
+态密度 $g=8\pi^2jT_r$ 的作用是把每个相空间体积的占据转换为能量和角动量谱 $\mathcal N=g\bar f_b$。以粒子数谱作为权重相加即得
+\begin{align}
+ \partial_t\mathcal N(X')={}&S(X')+\int L(X'|X)\mathcal N(X)\dd X\\
+ &+\frac12\iint K_2(X'|X,Z)\mathcal N(X)\mathcal N(Z)\dd X\dd Z .\nonumber
+\end{align}
+核的总数矩 $\int L\,\dd X'$ 给每靶净自俘获频率的轨道平均；$\int K_2\,\dd X'$ 给每对的负蒸发频率。既有角动量输运也有数目变化时，这两项检验仍然成立。若有吸收边界，$Y_{X'}$ 只计保留轨道，另记损失频率，数目矩相应包含边界项。
+
+轨道平均需要一圈碰撞光深 $\mathcal P_{\rm orb}=\oint W\nu_{\rm scat}\dd t\ll1$，使轨道在碰撞间近似固定。对于刚在窗口内注入的群体，即使此条件满足，粒子尚可能集中在注入相位。用整周期驻留重建瞬时密度，还要检验群体年龄与 $T_r$ 的关系；很弱束缚轨道的 $T_r$ 可以远长于平均轨道周期。
+
+\subsection{Kepler 椭圆穿越有限散射壳}
+在一条未碰壁的非圆椭圆上，取偏近点角 $u$，则 $r=a(1-e\cos u)$，$\dd t=(1-e\cos u)\dd u/\Omega_K$，其中 $\Omega_K=2\pi/T_r$。将壳的两个边缘裁到轨道支持上，记为 $r_1<r_2$，在向外半圈取 $u_i=\arccos[(1-r_i/a)/e]$。向内支给出相同驻留时间，故
+\begin{equation}
+ F_{\rm src}=\frac{1}{\pi}\big[u_2-u_1-e(\sin u_2-\sin u_1)\big].
+\end{equation}
+壳与轨道无交集时该因子为零；壳覆盖整个轨道则 $u_1=0,u_2=\pi$，积分归一为一。圆轨道直接用 $W(a)$。单轨道的驱逐频率只依赖能量，故轨道平均为 $F_{\rm src}\nu_{\rm ej}$。交换与双束缚碰撞通常还须对碰撞位置、两个速度方向及可达伙伴作积分。图~\ref{fig:phase2/09_orbit_kernels} 比较两种增益核的支持区域。
+\plotnote{phase2/09_orbit_kernels}{散射后的轨道增益密度，相对于 $\dd x'\dd\ell'$ 给出。左：一条 $a/r_h=0.5,e=0.65$ 的轨道与背景散射，率单位为 $\tau_s^{-1}$。右：两条 $(a/r_h,e)=(0.85,0.65),(1.35,0.48)$ 的束缚轨道相遇，每对频率单位为 $\sig s/r_h^3$。曲线给出圆轨道角动量，两幅使用各自的色标。}
+
+\section{相位平均后的初值问题}
+当 $T_r$ 短于占据显著变化的时间，可把上式沿完整周期平均：$\overline C(X)=T_r^{-1}\oint C\,\dd t$。同一轨道经过一个壳时应平均进、出两支，双入射轨道则还需有共同的径向支持（补充 B.4）。从空态出发，写 $Q=Q_0F_{\rm src}$，将混合项记作 $L[\bar f_b]$，双束缚项记作 $K[\bar f_b,\bar f_b]$。对时间求导可得
 \begin{equation}
  \bar f_b=tQ+\tfrac12t^2L[Q]+\tfrac16t^3\{L^2[Q]+2K[Q,Q]\}+O(t^4).
 \end{equation}
-先累积一个靶才会发生混合散射，先累积两个靶才会发生蒸发。对 $W=1$ 的完整浴，初始束缚速度球的平均 $x=2y/5$，因此 $n_b/n_b^{(0)}=1+k(2y/5-1)T+O(T^2)$。内侧 $r<2r_h/5$ 首阶修正为正，外侧为负。这个早期判据会随占据和边界改变。
+具体地，$f(0)=0$ 给 $f'(0)=Q$。对右端求导，双线性项的每一项在 $t=0$ 尚有一个零因子，故 $f''(0)=L[Q]$；再次求导时出现两个 $K[f'(0),f'(0)]$，给出上式的三阶系数。这里每一阶都作用于实际的轨道分布。
+
+先累积一个靶才会发生混合散射，先累积两个靶才会发生蒸发。对全空间均匀源，二阶局部密度项可由线性算子的数目矩直接求得：
+\begin{align}
+ \delta n_b^{(2)}&=\frac{t^2Q_0}{2}\int_{v<c}\gamma_{\rm net}(E)\dd^3v\\
+ &=Q_0t\,\frac{4\pi c^3}{3}\frac{kt}{\tau_s}
+ \left[\frac{\Psi-\langle v^2\rangle/2}{s^2}-1\right].
+\end{align}
+对完整源，$Q$ 为常数，$L[Q]$ 只依赖守恒量 $E$，故自由飞行不改变这两阶结果。占据本身为 $f_b=Q_0t[1+k(x-1)T+O(T^2)]$。除以初始密度得到 $n_b/n_b^{(0)}=1+k(2y/5-1)T+O(T^2)$。内侧 $r<2r_h/5$ 首阶修正为正，外侧为负。对时间求导，瞬时密度增长率的相对修正为 $2k(2y/5-1)T$，是密度相对修正的两倍。展开要求在给定半径有 $t\nu_{bu}\ll1$，不能一致外推到奇异势中心。
 
 \plotnote{phase2/10_initial_correction}{首阶碰撞修正与半径、轨道及源窗口的关系。有限源使 $Q$ 带上角动量依赖，因此对常数输入求得的修正不能逐格直接套用。}
 
-\clearpage\section{用可逆通道校准源项}
-暂只保留产生种子的 $uu\to bu$ 与将其驱逐的逆反应。对给定 $X$，完整自由浴下驱逐频率只依赖 $E$，轨道每圈有 $F_{\rm src}$ 的时间可以碰撞。于是可以不作数值积分，直接从空态求解：
+对图~\ref{fig:phase2/10_initial_correction} 的有限窗口 $0.35<r/r_h<2$，二阶局部密度要从轨道占据投影：
+\begin{equation}
+ \delta\bar n_b^{(2)}(r,t)=\frac{t^2}{8\pi r^2}
+ \int g(X)p_X(r)\,L[Q](X)\,\dd X .
+\end{equation}
+这里 $L$ 是轨道平均线性算符。给定末态反演混合散射时，增益中应使用入射轨道的 $F_{\rm src}$，而固定轨道的损失由自身占据和碰撞频率决定。在同一个 $x=1$ 能层，取 $e=0.20$ 与 $0.75$，数值积分给出的 $\tau_s L[F_{\rm src}]$ 分别为 $-1.6968\pm0.0030$ 和 $-0.6198\pm0.0033$（一个标准误）。在 $x=0.30$，两轨道甚至分居零点两侧。即使单靶数目产额相同，通往给定末态的增益也取决于散射前轨道在窗口内的驻留时间。
+
+\section{详细平衡与轨道平均动力学方程}
+暂只保留 $uu\to bu$ 与将其驱逐的逆反应。对给定 $X$，完整未束缚背景下驱逐频率只依赖 $E$，轨道每圈有 $F_{\rm src}$ 的时间可以碰撞。于是可以不作数值积分，直接从空态求解：
 \begin{align}
  \frac{\partial\bar f_b}{\partial t}
  &= F_{\rm src}(Q_0-\nu_{\rm ej}\bar f_b),\\
  \bar f_b(t)&=\frac{Q_0}{\nu_{\rm ej}}\bigl[1-e^{-F_{\rm src}\nu_{\rm ej}t}\bigr].
 \end{align}
-小时间极限给 $Q_0tF_{\rm src}$，恰好接回手稿；常数极限给 $Q_0/\nu_{\rm ej}$（要求 $F_{\rm src}>0$）。即使两条轨道的终值相同，较少经过散射壳的那条达到终值也更慢。加入交换和双束缚通道后，各轨道互相供给女儿，以上单轨道解只用于校准。
+小时间极限给 $Q_0tF_{\rm src}$，恰好接回手稿；常数极限给 $Q_0/\nu_{\rm ej}$（要求 $F_{\rm src}>0$）。即使两条轨道的终值相同，较少经过散射壳的那条达到终值也更慢。加入交换和双束缚通道后，各轨道互相供给末态粒子，以上单轨道解只用于校准。
 
-在反射边界、两支自由浴都填满时，$f_{\rm eq}=F_0e^{-\varepsilon/s^2}$ 使每对正、逆事件的权重相同。特别是 $F_0 e^x\nu_{\rm ej}=Q_0$，从逆反应独立恢复手稿式（21）。开放边界可持续移走女儿，详细平衡随之失去成立条件。由此得到下一阶段要解的方程：
+取束缚平衡分布 $f_{b,\rm eq}(E)=F_0 e^{E/s^2}$。每对粒子的热权重为 $F_0^2\exp[-(\varepsilon_1+\varepsilon_2)/s^2]$。碰撞守恒机械能之和，正、逆过程的权重因此相等。对 $uu\leftrightarrow bu$ 在给定束缚速度上积分：
+\begin{equation}
+ f_{b,\rm eq}\nu_{\rm ej}=
+ F_0 e^x\frac{2k}{\tau_s}e^{-x}
+ =\frac{n_\infty}{(2\pi s^2)^{3/2}}\,2\sqrt{2/\pi}\,n_\infty\sig s
+ =\frac{n_\infty^2\sig}{\pi^2s^2}=Q_0 .
+\end{equation}
+对 $bu\leftrightarrow bb$ 积遍所有速度，则热分布的自俘获与蒸发事件率相等。反射壁保持速度大小；同一窗口 $W$ 同时乘在正逆反应上，也保持该等式。
+
+上述推导要求背景的入射与出射支都按 Maxwell 分布占据。开放边界可持续移走末态粒子，详细平衡随之失去成立条件。由此得到下一阶段要解的方程：
 \begin{equation}
  \boxed{\frac{\partial\bar f_b(E,j,t)}{\partial t}
  = Q_0 F_{\rm src}(E,j)+\overline C_{bu}+\overline C_{bb}.}
 \end{equation}
-此处第一项适用于完整自由浴。若明确挖去自由损失锥，应以实际 $uu$ 积分和女儿保留条件重算源。长期质量由这个方程、浴的供给和轨道边界共同决定。
+此处第一项适用于完整未束缚背景。若明确挖去自由损失锥，应以实际 $uu$ 积分和末态粒子保留条件重算源。长期质量由这个方程、未束缚粒子的供给和轨道边界共同决定。
 \end{document}

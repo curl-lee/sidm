@@ -1,8 +1,16 @@
 # Validation records
 
-## Research notes · 2026-12-09
+## Physical derivations and research notes · 2026-12-09
 
-The four-page manuscript and the seven archived PDFs match their preceding Git blobs byte for byte. All seven reference documents rebuilt from the relocated sources. The current continuations (10 and 12 A4 pages) and the seven-page supplement compiled with XeLaTeX. Each page was rendered for layout review. The new public entry points and manuscript checksum are checked by the repository validator.
+The Phase 2 and Phase 3 notes are 15 A4 pages each. The supplement is six pages. Their dominant Chinese body font measures 12 pt in the XeLaTeX PDFs. Layout review includes every rendered page, equation references, the orientation of the self-capture branch in figure 2, and the distinction between energy and angular-momentum marginals.
+
+Independent quadrature of the incoming Maxwell speeds and angles reproduces the mixed collision frequencies. The overlap and reverse-event integrals give $36/35$, $6/35$, the event fraction $1/3$ and mean escape energy $v_{\rm esc}^2/9$. The local strong operator recovers the same evaporation number and energy moments. All five channel combinations for A, B and C were compared to the stored cell populations at $T=100$. The open source partition, late-time number balance, thermal density, density slopes and physical apertures were also checked.
+
+All 34 regression tests and the three quick reproduction commands passed. Direct quick quadrature gives an event-weighted evaporation fraction of 0.3333363. The coarse C run conserves number to within $2.5\times10^{-14}$ in its budget units. The documentation and manifest checks cover 23 Markdown documents, both README galleries, 22 configurations and 142 numerical data checksums. The four-page manuscript and seven reference PDFs retain their original bytes.
+
+## Initial research-note reorganization · 2026-12-09
+
+The four-page manuscript and the seven archived PDFs match their preceding Git blobs byte for byte. All seven reference documents rebuilt from the relocated sources. The continuations in that revision (10 and 12 A4 pages) and the seven-page supplement compiled with XeLaTeX. Each page was rendered for layout review. The new public entry points and manuscript checksum are checked by the repository validator.
 
 The 34 regression tests passed. Values quoted in the notes were checked against stored trajectories and diagnostics, including the open-C number ledger, deep fraction, equality times, radial slopes, and the difference between total, enclosed and projected masses. The 142 numerical data files retain their archived checksums. The production scans below belong to the earlier integration. This documentation change did not rerun them.
 

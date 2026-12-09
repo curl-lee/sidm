@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 · Collision and evolution derivations
+
+- Restored the flux integrals, evaporation spectrum and energy moments, orbit kernels, short-time density response, and detailed-balance test in Phase 2. Corrected the sign printed on the analytic branching diagram.
+- Derived the orbit-grid coefficients in Phase 3 and restored channel comparisons, open-system fluxes, density slopes and physical aperture estimates with their boundary conditions. Both notes use the manuscript body size and floating figures.
+
 ## 2026-12-09 · Research notes
 
 - Made the supplied manuscript the Phase 1 entry point. Reorganized the two continuations around its injection spectrum and the orbit-averaged equation. Added a unified technical supplement and preserved prior reports and sources in the [archive](reports/reference/README.md).

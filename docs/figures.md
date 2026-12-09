@@ -1,6 +1,6 @@
 # Figure provenance
 
-Each stage directory retains the original vector PDFs. Figure numbers and captions in the corresponding [historical report](../reports/reference/README.md) identify individual panels. The scripts below write the same names when the full pipeline is run in dependency order. Both the inputs and intermediate run configuration are registered in the [data manifest](../data/manifest.json).
+Each stage directory contains calculated vector figures. The active Phase 2 branching diagram was redrawn from its analytic probability curves to label the horizontal axis $-B$. The archived PDFs preserve the historical illustration. Figure numbers and captions in the corresponding [historical report](../reports/reference/README.md) identify individual panels. The scripts below write the same names when the full pipeline is run in dependency order. Both the inputs and intermediate run configuration are registered in the [data manifest](../data/manifest.json).
 
 | Figure directory | Number | Drawing program and inputs |
 |---|---:|---|

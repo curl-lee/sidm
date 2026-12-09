@@ -13,6 +13,8 @@ A collision between two unbound dark matter particles can leave one on a bound o
 
 [Historical reports and sources](reports/reference/README.md) · [Notation](docs/notation.md)
 
+Phase 2 derives the six collision channels from relative flux and scattering angles, then projects their gains and losses onto orbits. Phase 3 integrates those kernels over an energy and angular-momentum grid and follows the mass, density and boundary flows. [Theory](docs/theory.md) · [Numerical checks](docs/validation.md)
+
 ## Results
 
 In a filled Maxwell bath the net bound-number yield per target changes sign at $E=s^2$. Angular momentum and boundary losses determine what happens next. At $T=100$ the reflecting box A has thermalized, the transparent model B still accumulates weakly bound orbits, and open model C maintains $N_*=39.45$ through continuous injection and loss. The mass unit is $\rho_\infty r_h^3$. [Results and model parameters](docs/results.md)

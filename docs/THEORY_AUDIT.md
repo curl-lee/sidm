@@ -20,3 +20,9 @@ The phase-specific historical audits preserve the context in which the finite-sh
 ## Manuscript cross-check · 2026-12-09
 
 Equations (8), (21), (26)–(29) and (32)–(39) of the four-page manuscript were checked directly. Its angular threshold is the negative of the archived Phase 2 angular parameter. The current continuation consistently uses the manuscript sign and gives the conversion in Supplement B.1. Positive binding uses the absolute energy measure, the radial probability includes both branches, and the local focused free density is used for density comparisons. No coefficient or stored trajectory changed. The filled-bath source is replaced by the directly integrated retained source when the free loss cone is empty.
+
+## Angular sign, event weights and open losses
+
+Phase 2 figure 2 now labels the horizontal coordinate $-B=(E-U)/(2qV_c)$. At positive coordinate both final particles can bind. At negative coordinate both can escape. The plotted probabilities and archived runs use this ordering. The text follows the event-weighted evaporation integral through its number and energy moments and provides a separate check using the local strong operator. [Corrected vector figure](../figures/phase2/01_bu_branches.pdf)
+
+For open model C the gross source of 26.22685 comprises 20.11489 retained plus 0.70368 central and 5.40828 outer losses upon capture. The full ledger either uses the gross source and all losses, or the retained source and losses in subsequent events. The remaining finite-grid binding-energy residual at T=100 is 0.02191 on the main grid and 0.01311 on the fine grid. [Open-source check](../data/reference_results/phase3/open_source.csv) · [Energy and number histories](../data/reference_results/phase3/history.csv)

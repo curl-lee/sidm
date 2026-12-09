@@ -23,17 +23,19 @@ def save(fig,name):
 def legend(ax,**kw):ax.legend(handlelength=1.8,**kw)
 def pair_plot():
     fig,(a,b)=panel()
-    B=np.linspace(-1,1,501)
-    for val,col,label in [(np.maximum(B,0),C[0],r'$bu\to bb$'),(1-abs(B),C[2],r'$bu\to bu$'),
-                          (np.maximum(-B,0),C[1],r'$bu\to uu$')]:
-        a.plot(B,val,color=col,label=label)
-    a.set(xlabel=r'$B=(E-U)/(2Vq)$',ylabel='Outcome probability',ylim=(-.02,1.05));legend(a,loc='lower center',bbox_to_anchor=(.5,1.0),ncol=3)
+    yield_bu = np.linspace(-1, 1, 501)
+    branches = [(np.maximum(yield_bu, 0), C[0], r'$bu\to bb$'),
+                (1 - abs(yield_bu), C[2], r'$bu\to bu$'),
+                (np.maximum(-yield_bu, 0), C[1], r'$bu\to uu$')]
+    for probability, color, label in branches:
+        a.plot(yield_bu, probability, color=color, label=label)
+    a.set(xlabel=r'$-B=(E-U)/(2V_c q)$',ylabel='Outcome probability',ylim=(-.02,1.05));legend(a,loc='lower center',bbox_to_anchor=(.5,1.0),ncol=3)
     gamma=np.linspace(-1,1,601);y=1.
     for x,u,style in [(.8,.15,'-'),(.45,.45,'--'),(.3,1.3,'-.')]:
         v,w=np.sqrt(2*(y-x)),np.sqrt(2*(y+u))
         d=.25*np.sqrt((v*v+w*w)**2-(2*v*w*gamma)**2)
-        B=(x-u)/(2*d)
-        b.plot(gamma,B,style,label=rf'$x={x:g},\,U/s^2={u:g}$')
+        net_yield=(x-u)/(2*d)
+        b.plot(gamma,net_yield,style,label=rf'$x={x:g},\,U/s^2={u:g}$')
     b.axhline(0,c='0.6',lw=.6)
     b.set(xlabel=r'Opening-angle cosine $\hat v\cdot\hat w$',ylabel=r'$\langle\Delta N_b\rangle$',ylim=(-.95,.95));legend(b,loc='center',bbox_to_anchor=(.5,.625),fontsize=7,labelspacing=.23)
     save(fig,'01_bu_branches')

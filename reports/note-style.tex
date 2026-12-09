@@ -3,9 +3,14 @@
 \hypersetup{hidelinks,pdfauthor={}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small SIDM 引力俘获与碰撞演化}\fancyhead[R]{\small\notename}\fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{.3pt}\raggedbottom
-\ctexset{section={format=\Large\bfseries\raggedright,beforeskip=14pt,afterskip=6pt},subsection={format=\large\bfseries\raggedright,beforeskip=10pt,afterskip=4pt}}
-\setlength{\parskip}{.35em}\setlength{\emergencystretch}{2em}
+\ctexset{section={format=\large\bfseries\raggedright,beforeskip=11pt,afterskip=5pt},subsection={format=\normalsize\bfseries\raggedright,beforeskip=8pt,afterskip=3pt}}
+\setlength{\parskip}{.18em}\setlength{\emergencystretch}{2em}
 \captionsetup{font=small,labelfont=bf,labelsep=quad}
 \newcommand{\dd}{\mathrm d}\newcommand{\ve}{v_{\rm esc}}\newcommand{\sig}{\sigma_\chi}
 \newcommand{\noteTitle}[1]{\hypersetup{pdftitle={#1}}\begin{center}{\LARGE\bfseries #1\par}\end{center}}
-\newcommand{\plotnote}[2]{\begin{center}\begin{minipage}{.97\linewidth}\centering\includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{../../figures/#1.pdf}\captionof{figure}{#2}\end{minipage}\end{center}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}}
+\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.85}
+\newcommand{\plotnote}[2]{\begin{figure}[htbp]\centering
+  \includegraphics[width=.96\linewidth,height=.34\textheight,keepaspectratio]{../../figures/#1.pdf}
+  \caption{#2}\label{fig:#1}\end{figure}}
