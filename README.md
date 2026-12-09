@@ -1,91 +1,39 @@
-# SIDM Gravitational Capture and Collisional Evolution
+# SIDM capture and collisional evolution
 
-An orbit-resolved kinetic framework for the formation and evolution of self-interacting dark matter minihalos in central gravitational potentials.
+[中文](README_zh.md)
 
-[中文](README_zh.md) · [Unified research report, in Chinese](reports/SIDM_unified_research.pdf) · [Numerical results](docs/results.md) · [Reproduce the calculation](docs/reproducibility.md)
+A collision between two unbound dark matter particles can leave one on a bound orbit. The notes follow capture into orbital phase space, build the collision operator for subsequent scattering, and use it to predict radial density and mass. The four PDFs are in Chinese.
 
-## Project overview
+| Stage | Research notes |
+|---|---|
+| Phase 1 | [Initial capture, orbit injection and density growth](reports/phase1/SIDM_initial_capture.pdf) |
+| Phase 2 | [Self-capture, ejection, evaporation and the orbit-averaged equation](reports/phase2/SIDM_collisional_evolution.pdf) |
+| Phase 3 | [Long-term nonlinear evolution, density and mass](reports/phase3/SIDM_long_term_evolution.pdf) |
+| Supplementary | [Derivations, computational methods and validation](reports/supplementary/SIDM_supplementary_notes.pdf) |
 
-A pair of initially unbound particles can scatter in a central potential and leave one particle on a bound orbit. This project calculates where these particles are injected, which orbits they occupy, and how subsequent collisions and escape determine the enclosed mass. The three stages share the same classical, elastic, equal-mass scattering law.
+[Historical reports and sources](reports/reference/README.md) · [Notation](docs/notation.md)
 
-```mermaid
-flowchart TD
- A[Unbound Maxwell bath] --> B[Elastic two-body scattering]
- B --> C[Gravitational capture] --> D[Phase-space injection]
- D --> E[Orbital transport] --> F[Secondary collisions]
- F --> G[Orbit-averaged Boltzmann equation] --> H[Long-term occupation]
- H --> I[Density and mass profiles] --> J[Astrophysical scaling]
-```
+## Results
 
-## Key results
+In a filled Maxwell bath the net bound-number yield per target changes sign at $E=s^2$. Angular momentum and boundary losses determine what happens next. At $T=100$ the reflecting box A has thermalized, the transparent model B still accumulates weakly bound orbits, and open model C maintains $N_*=39.45$ through continuous injection and loss. The mass unit is $\rho_\infty r_h^3$. [Results and model parameters](docs/results.md)
 
-- In a filled isotropic Maxwell bath with constant cross section, the source per bound velocity volume is $Q_0=n_\infty^2\sigma_\chi/(\pi^2s^2)$. An all-space seed gives $n_b\propto t r^{-3/2}$. A transparent finite source shell instead has phase-mixed inner and outer growth slopes of −1/2 and −4.
-- For one bound target in the filled bath, net bound-number production changes sign at $E=s^2$. Self-capture, ejection and evaporation change the number. Exchange and internal scattering transport energy and angular momentum. One third of collisions evaporate a particle for the initial uniform bound velocity ball.
-- At $T=100$, the reflecting box A reaches $N_*=60.495$. Transparent B has $N_*=368.820$ for $x_{\min}=0.004$ and continues growing. Absorbing C reaches $39.454$ with continuing throughput; 4.85% of particles have $E>s^2$. C crosses 95% of its final mass by $T=8.69$ and meets all three stationarity tests from $T=20$. Its fixed sink geometry determines these values. Plummer boxes D provide an extended-potential equilibrium control. [Conditions and data](docs/results.md)
+![Mass history by boundary condition](figures/overview/mass_history.png)
 
-## Research gallery
+![Energy and angular momentum occupation](figures/overview/occupation.png)
 
-![Target capture, ejection and the event-weighted evaporation integral](figures/overview/collision_rates.png)
+![Bound and free radial density](figures/overview/density_profiles.png)
 
-![Mass histories and weak-binding cutoff dependence](figures/overview/mass_history.png)
+## Run and reproduce
 
-![Energy and angular-momentum occupation in B and C](figures/overview/occupation.png)
-
-![Density histories inside and outside the scattering shell](figures/overview/density_profiles.png)
-
-![Competition between collision channels and the signed production boundary](figures/overview/dynamical_regions.png)
-
-## Installation and quick start
-
-Python 3.11 or newer. Run from the checkout. The quick C trajectory uses 8 × 3 cells and 2¹⁴ proposals.
+From the repository root with Python 3.11 or later, run
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -e ".[test]"
 python -m pytest -q
-python examples/initial_capture.py
 python scripts/reproduce_phase3.py --mode quick --model C
-```
-
-```python
-from sidm.capture import capture_source
-from sidm.collision_rates import self_capture_rate, ejection_rate
-from sidm.evolution import evolve_distribution
-from sidm.diagnostics import reconstruct_density
-
-print(capture_source(), self_capture_rate(1.), ejection_rate(1.))
-state = evolve_distribution("C", [0, .1, 1], ne=8, nj=3, level=14)
-density = reconstruct_density(state, [.3, 1.])
-```
-
-## Reproducing the results
-
-```sh
-python scripts/reproduce_phase1.py --mode quick
-python scripts/reproduce_phase2.py --mode quick
-python scripts/reproduce_phase3.py --mode standard --model C
-python scripts/reproduce_figures.py
 python scripts/validate_all.py
-sh scripts/build_report.sh
 ```
 
-The standard C run uses the published 24 × 9 grid and 2²¹ proposals. Phase III full mode recomputes all 22 models, independent particle runs, fine and cutoff scans, diagnostics, operator caches and all 19 stage figures. New numerical products go under `runs/`. The synthesis uses XeLaTeX, BibTeX, ctex and Fandol. [All commands, computational settings and validation status](docs/reproducibility.md)
-
-## Repository and reports
-
-| Directory | Contents |
-|---|---|
-| [src/sidm](src/sidm) · [examples](examples) | Public API, independent integrals, solver, particle method and runnable examples |
-| [configs](configs) · [scripts](scripts) | Boundary and physical inputs, commands for each stage |
-| [data](data) · [figures](figures) | Registered benchmarks, trajectories, scientific tables and figures |
-| [tests](tests) · [workflow](.github/workflows/tests.yml) | Physics regression suite and continuous validation |
-| [docs](docs) · [reports](reports) | Symbol table, theory audit, original manuscripts and synthesis |
-
-The historical report sequence comprises [initial capture](reports/phase1/capture/initial_capture.pdf), [orbital occupation](reports/phase1/occupation/orbital_occupation.pdf), [radial density](reports/phase1/density/capture_density.pdf), [full derivation](reports/phase1/derivation/SIDM_capture_density_full_derivation.pdf), [collision kinetics](reports/phase2/SIDM_collisional_evolution.pdf) and [long-term evolution](reports/phase3/SIDM_long_term_evolution.pdf). [Unified source](reports/unified/main.tex) · [Theory](docs/theory.md) · [Numerics](docs/numerical_methods.md) · [Verification](docs/validation.md)
-
-## Status and limitations
-
-Ongoing research, version 0.3.0, without formal peer review. The reservoir and potential are prescribed. Young or weakly bound orbits may retain their phases. The density slopes depend on boundary conditions. Physical mass and lensing estimates require checking self-gravity and the actual target geometry. The author has not selected a public distribution license. [Limitations](docs/limitations.md) · [Roadmap](ROADMAP.md)
-
-The two-free-particle source, solar self-capture and steady conduction cusps have distinct antecedents. [Ebadi & Tanin](https://arxiv.org/abs/2507.11601) · [Zentner](https://doi.org/10.1103/PhysRevD.80.063501) · [Shapiro & Paschalidis](https://doi.org/10.1103/PhysRevD.89.023506) · [Literature guide](docs/literature.md)
+For all three production runs, dependencies and PDF builds, see the [reproduction guide](docs/reproducibility.md). The potential and external bath are prescribed. The weak-binding cutoff, young orbital phases and physical loss boundaries limit mass predictions. This is ongoing research. License selection remains with the rights holder. [Validation](docs/validation.md) · [Roadmap](ROADMAP.md)

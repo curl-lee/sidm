@@ -1,4 +1,12 @@
-# Validation of the 0.3.0 synthesis
+# Validation records
+
+## Research notes · 2026-12-09
+
+The four-page manuscript and the seven archived PDFs match their preceding Git blobs byte for byte. All seven reference documents rebuilt from the relocated sources. The current continuations (10 and 12 A4 pages) and the seven-page supplement compiled with XeLaTeX. Each page was rendered for layout review. The new public entry points and manuscript checksum are checked by the repository validator.
+
+The 34 regression tests passed. Values quoted in the notes were checked against stored trajectories and diagnostics, including the open-C number ledger, deep fraction, equality times, radial slopes, and the difference between total, enclosed and projected masses. The 142 numerical data files retain their archived checksums. The production scans below belong to the earlier integration. This documentation change did not rerun them.
+
+## Validation of the 0.3.0 synthesis
 
 All three production entry points were run in full mode in a separate directory with the packaged code. The independent A/B particle comparison, all 22 orbit models including the matched weak-edge scans, every diagnostic, and all three large sparse operators were recomputed. Each of the six historical figure sets was redrawn (76 vector figures). Seven new synthesis figures were generated. The six archival TeX sources were compiled separately. The original archival PDF bytes are preserved. The 12 pages of the new synthesis were rendered and visually inspected. Source links and file checksums are checked by the validation command.
 

@@ -4,7 +4,7 @@ The source column is relative to the original SIDM research workspace. Destinati
 
 ## Missing or restricted material
 
-- The supplied four-page document identifies itself as a typeset transcription. It is preserved at [the typeset note](../reports/phase1/manuscript_typeset.pdf). A separate raw handwritten scan, the specific file names `sidm.pdf` and `SIDM_handwritten_derivation.pdf`, and an editable source for this note were not found in the research directories or their ZIP releases.
+- The supplied four-page document identifies itself as a typeset transcription. It is preserved at [the typeset note](../reports/phase1/SIDM_initial_capture.pdf). A separate raw handwritten scan, the specific file names `sidm.pdf` and `SIDM_handwritten_derivation.pdf`, and an editable source for this note were not found in the research directories or their ZIP releases.
 - No distinct `SIDM_density_growth_concise.pdf` was found. The 20-page density study and the 37-page full derivation are identifiable historical reports in their own right.
 - Third-party articles and extracted full text are local reference materials. The project supplies bibliographic links. Large sparse operator caches, redundant delivery ZIPs and reproducible sample clouds remain local. The previous archived builds and the independent integration run are distinguished in the [validation record](validation.md).
 - The local interpreter, TeX tools, font caches, private build helpers, previous PDF page renders, OS metadata and package bytecode are excluded. Per-run caches were never part of the scientific deliverables. Source duplicates identified as byte-identical point to a single destination.
@@ -24,12 +24,12 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_capture_and_density_profile/figures/08_mass.pdf` | I | Included | formal vector figure | `figures/phase1/density/08_mass.pdf` |
 | `SIDM_capture_and_density_profile/figures/09_time.pdf` | I | Included | formal vector figure | `figures/phase1/density/09_time.pdf` |
 | `SIDM_capture_and_density_profile/figures/10_validation.pdf` | I | Included | formal vector figure | `figures/phase1/density/10_validation.pdf` |
-| `SIDM_capture_and_density_profile/report/appendices.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/density/appendices.tex` |
-| `SIDM_capture_and_density_profile/report/collision_orbit.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/density/collision_orbit.tex` |
-| `SIDM_capture_and_density_profile/report/density.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/density/density.tex` |
-| `SIDM_capture_and_density_profile/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/density/main.tex` |
-| `SIDM_capture_and_density_profile/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/phase1/density/references.bib` |
-| `SIDM_capture_and_density_profile/report/results.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/density/results.tex` |
+| `SIDM_capture_and_density_profile/report/appendices.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/density/appendices.tex` |
+| `SIDM_capture_and_density_profile/report/collision_orbit.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/density/collision_orbit.tex` |
+| `SIDM_capture_and_density_profile/report/density.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/density/density.tex` |
+| `SIDM_capture_and_density_profile/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/density/main.tex` |
+| `SIDM_capture_and_density_profile/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/density/references.bib` |
+| `SIDM_capture_and_density_profile/report/results.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/density/results.tex` |
 | `SIDM_capture_and_density_profile/results/backward_checks.csv` | I | Mapped | identical earlier table | `data/reference_results/phase1/derivation/backward_checks.csv` |
 | `SIDM_capture_and_density_profile/results/collision.csv` | I | Mapped | identical earlier table | `data/reference_results/phase1/derivation/collision.csv` |
 | `SIDM_capture_and_density_profile/results/density_convergence.csv` | I | Mapped | identical earlier table | `data/reference_results/phase1/derivation/density_convergence.csv` |
@@ -63,7 +63,7 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_capture_and_density_profile/src/selected_age.py` | I | Adapted | relocated research implementation | `src/sidm/density/selected_age.py` |
 | `SIDM_capture_and_density_profile/src/spectrum_check.py` | I | Adapted | relocated research implementation | `src/sidm/density/spectrum_check.py` |
 | `SIDM_capture_and_density_profile/src/verify_results.py` | I | Adapted | relocated research implementation | `src/sidm/density/verify_results.py` |
-| `SIDM_capture_and_density_profile.pdf` | I | Included | original report, byte-for-byte | `reports/phase1/density/capture_density.pdf` |
+| `SIDM_capture_and_density_profile.pdf` | I | Included | original report, byte-for-byte | `reports/reference/phase1/density/capture_density.pdf` |
 | `SIDM_capture_density_full_derivation/README.md` | I | Mapped | Stage reader guide superseded by bilingual index, data dictionary and figure guide | `docs/reproducibility.md` |
 | `SIDM_capture_density_full_derivation/figures/01_capture.pdf` | I | Included | formal vector figure | `figures/phase1/derivation/01_capture.pdf` |
 | `SIDM_capture_density_full_derivation/figures/02_birth.pdf` | I | Included | formal vector figure | `figures/phase1/derivation/02_birth.pdf` |
@@ -82,13 +82,13 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_capture_density_full_derivation/figures/states.pdf` | I | Included | formal vector figure | `figures/phase1/derivation/states.pdf` |
 | `SIDM_capture_density_full_derivation/figures/three_methods.pdf` | I | Included | formal vector figure | `figures/phase1/derivation/three_methods.pdf` |
 | `SIDM_capture_density_full_derivation/figures/years.pdf` | I | Included | formal vector figure | `figures/phase1/derivation/years.pdf` |
-| `SIDM_capture_density_full_derivation/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/main.tex` |
-| `SIDM_capture_density_full_derivation/report/microscopic.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/microscopic.tex` |
-| `SIDM_capture_density_full_derivation/report/orbits.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/orbits.tex` |
-| `SIDM_capture_density_full_derivation/report/profiles.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/profiles.tex` |
-| `SIDM_capture_density_full_derivation/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/references.bib` |
-| `SIDM_capture_density_full_derivation/report/transport.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/transport.tex` |
-| `SIDM_capture_density_full_derivation/report/verification.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/derivation/verification.tex` |
+| `SIDM_capture_density_full_derivation/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/main.tex` |
+| `SIDM_capture_density_full_derivation/report/microscopic.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/microscopic.tex` |
+| `SIDM_capture_density_full_derivation/report/orbits.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/orbits.tex` |
+| `SIDM_capture_density_full_derivation/report/profiles.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/profiles.tex` |
+| `SIDM_capture_density_full_derivation/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/references.bib` |
+| `SIDM_capture_density_full_derivation/report/transport.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/transport.tex` |
+| `SIDM_capture_density_full_derivation/report/verification.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/derivation/verification.tex` |
 | `SIDM_capture_density_full_derivation/results/accumulated_kernel.csv` | I | Included | published reference output | `data/reference_results/phase1/derivation/accumulated_kernel.csv` |
 | `SIDM_capture_density_full_derivation/results/backward_checks.csv` | I | Included | published reference output | `data/reference_results/phase1/derivation/backward_checks.csv` |
 | `SIDM_capture_density_full_derivation/results/collision.csv` | I | Included | published reference output | `data/reference_results/phase1/derivation/collision.csv` |
@@ -145,7 +145,7 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_capture_density_full_derivation/src/selected_age.py` | I | Adapted | relocated research implementation | `src/sidm/derivation/selected_age.py` |
 | `SIDM_capture_density_full_derivation/src/spectrum_check.py` | I | Adapted | relocated research implementation | `src/sidm/derivation/spectrum_check.py` |
 | `SIDM_capture_density_full_derivation/src/verify_results.py` | I | Adapted | relocated research implementation | `src/sidm/derivation/verify_results.py` |
-| `SIDM_capture_density_full_derivation.pdf` | I | Included | original report, byte-for-byte | `reports/phase1/derivation/SIDM_capture_density_full_derivation.pdf` |
+| `SIDM_capture_density_full_derivation.pdf` | I | Included | original report, byte-for-byte | `reports/reference/phase1/derivation/SIDM_capture_density_full_derivation.pdf` |
 | `SIDM_capture_density_full_derivation_sources.zip` | I | Local only | Original delivery archive, 82 members; individual research products inventoried here | — |
 | `SIDM_capture_phase1/MANIFEST.sha256` | I | Mapped | Prior release checksum or validation snapshot. Integration verified separately | `docs/validation.md` |
 | `SIDM_capture_phase1/README.md` | I | Mapped | Stage reader guide superseded by bilingual index, data dictionary and figure guide | `docs/reproducibility.md` |
@@ -170,9 +170,9 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_capture_phase1/figures/fig10_finite_region.pdf` | I | Included | formal vector figure | `figures/phase1/capture/fig10_finite_region.pdf` |
 | `SIDM_capture_phase1/figures/fig10_finite_region.png` | I | Mapped | Raster preview of the archived vector figure | `figures/phase1/capture/fig10_finite_region.pdf` |
 | `SIDM_capture_phase1/report/main.bbl` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
-| `SIDM_capture_phase1/report/main.pdf` | I | Included | original report, byte-for-byte | `reports/phase1/capture/initial_capture.pdf` |
-| `SIDM_capture_phase1/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/capture/main.tex` |
-| `SIDM_capture_phase1/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/phase1/capture/references.bib` |
+| `SIDM_capture_phase1/report/main.pdf` | I | Included | original report, byte-for-byte | `reports/reference/phase1/capture/initial_capture.pdf` |
+| `SIDM_capture_phase1/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/capture/main.tex` |
+| `SIDM_capture_phase1/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/capture/references.bib` |
 | `SIDM_capture_phase1/requirements.txt` | I | Mapped | Runtime dependencies consolidated | `pyproject.toml` |
 | `SIDM_capture_phase1/results/angular_convergence.csv` | I | Included | published reference output | `data/reference_results/phase1/capture/angular_convergence.csv` |
 | `SIDM_capture_phase1/results/build.log` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
@@ -228,10 +228,10 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_phase_space_occupation/report/main.blg` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
 | `SIDM_phase_space_occupation/report/main.log` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
 | `SIDM_phase_space_occupation/report/main.out` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
-| `SIDM_phase_space_occupation/report/main.pdf` | I | Mapped | Byte-identical alternate location | `reports/phase1/occupation/orbital_occupation.pdf` |
-| `SIDM_phase_space_occupation/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/phase1/occupation/main.tex` |
+| `SIDM_phase_space_occupation/report/main.pdf` | I | Mapped | Byte-identical alternate location | `reports/reference/phase1/occupation/orbital_occupation.pdf` |
+| `SIDM_phase_space_occupation/report/main.tex` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/occupation/main.tex` |
 | `SIDM_phase_space_occupation/report/main.toc` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
-| `SIDM_phase_space_occupation/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/phase1/occupation/references.bib` |
+| `SIDM_phase_space_occupation/report/references.bib` | I | Adapted | source, figure paths relocated | `reports/reference/phase1/occupation/references.bib` |
 | `SIDM_phase_space_occupation/requirements.txt` | I | Mapped | Runtime dependencies consolidated | `pyproject.toml` |
 | `SIDM_phase_space_occupation/results/build.log` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
 | `SIDM_phase_space_occupation/results/delivery_checks.json` | I | Local only | Prior build log, generated environment/QA record or TeX intermediate | — |
@@ -254,11 +254,11 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `SIDM_phase_space_occupation/src/occupation.py` | I | Adapted | relocated research implementation | `src/sidm/occupation/occupation.py` |
 | `SIDM_phase_space_occupation/src/validate.py` | I | Adapted | relocated research implementation | `src/sidm/occupation/validate.py` |
 | `SIDM_phase_space_occupation/tests/test_occupation.py` | I | Adapted | Tests ported to package imports | `tests/test_orbital_transport.py` |
-| `SIDM_phase_space_occupation.pdf` | I | Included | original report, byte-for-byte | `reports/phase1/occupation/orbital_occupation.pdf` |
+| `SIDM_phase_space_occupation.pdf` | I | Included | original report, byte-for-byte | `reports/reference/phase1/occupation/orbital_occupation.pdf` |
 | `derivation_audit.md` | I | Adapted | Original audit with relocated links | `docs/audit_phase1.md` |
 | `output/README.md` | II | Mapped | Stage reader guide superseded by bilingual index, data dictionary and figure guide | `docs/reproducibility.md` |
-| `output/SIDM_collisional_evolution.pdf` | II | Included | original report, byte-for-byte | `reports/phase2/SIDM_collisional_evolution.pdf` |
-| `output/SIDM_collisional_evolution.tex` | II | Adapted | source, figure paths relocated | `reports/phase2/SIDM_collisional_evolution.tex` |
+| `output/SIDM_collisional_evolution.pdf` | II | Included | original report, byte-for-byte | `reports/reference/phase2/SIDM_collisional_evolution.pdf` |
+| `output/SIDM_collisional_evolution.tex` | II | Adapted | source, figure paths relocated | `reports/reference/phase2/SIDM_collisional_evolution.tex` |
 | `output/data/balance_cells.csv` | II | Included | published reference output | `data/reference_results/phase2/balance_cells.csv` |
 | `output/data/balance_channels.csv` | II | Included | published reference output | `data/reference_results/phase2/balance_channels.csv` |
 | `output/data/bb_spectrum.npz` | II | Included | published reference output | `data/reference_results/phase2/bb_spectrum.npz` |
@@ -290,7 +290,7 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `output/figures/08_timescales.pdf` | II | Included | formal vector figure | `figures/phase2/08_timescales.pdf` |
 | `output/figures/09_orbit_kernels.pdf` | II | Included | formal vector figure | `figures/phase2/09_orbit_kernels.pdf` |
 | `output/figures/10_initial_correction.pdf` | II | Included | formal vector figure | `figures/phase2/10_initial_correction.pdf` |
-| `output/references.bib` | II | Adapted | source, figure paths relocated | `reports/phase2/references.bib` |
+| `output/references.bib` | II | Adapted | source, figure paths relocated | `reports/reference/phase2/references.bib` |
 | `output/src/bb_scattering.py` | II | Adapted | relocated research implementation | `src/sidm/phase2/bb_scattering.py` |
 | `output/src/bu_scattering.py` | II | Adapted | relocated research implementation | `src/sidm/phase2/bu_scattering.py` |
 | `output/src/build_pdf.sh` | II | Mapped | Historical build replaced by one archive driver | `scripts/build_stage_reports.py` |
@@ -302,8 +302,8 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `output/src/validation.py` | II | Adapted | relocated research implementation | `src/sidm/phase2/validation.py` |
 | `output_long_term/README.md` | III | Mapped | Stage reader guide superseded by bilingual index, data dictionary and figure guide | `docs/reproducibility.md` |
 | `output_long_term/SHA256SUMS` | III | Mapped | Prior release checksum or validation snapshot. Integration verified separately | `docs/validation.md` |
-| `output_long_term/SIDM_long_term_evolution.pdf` | III | Included | original report, byte-for-byte | `reports/phase3/SIDM_long_term_evolution.pdf` |
-| `output_long_term/SIDM_long_term_evolution.tex` | III | Adapted | source, figure paths relocated | `reports/phase3/SIDM_long_term_evolution.tex` |
+| `output_long_term/SIDM_long_term_evolution.pdf` | III | Included | original report, byte-for-byte | `reports/reference/phase3/SIDM_long_term_evolution.pdf` |
+| `output_long_term/SIDM_long_term_evolution.tex` | III | Adapted | source, figure paths relocated | `reports/reference/phase3/SIDM_long_term_evolution.tex` |
 | `output_long_term/THEORY_AUDIT.md` | III | Adapted | Original audit with relocated links | `docs/audit_phase3.md` |
 | `output_long_term/configs/physical.json` | III | Included | archived | `configs/physical.json` |
 | `output_long_term/configs/runs.json` | III | Included | archived | `configs/runs.json` |
@@ -396,7 +396,7 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `output_long_term/figures/17_physical.pdf` | III | Included | formal vector figure | `figures/phase3/17_physical.pdf` |
 | `output_long_term/figures/18_ages.pdf` | III | Included | formal vector figure | `figures/phase3/18_ages.pdf` |
 | `output_long_term/figures/19_critical.pdf` | III | Included | formal vector figure | `figures/phase3/19_critical.pdf` |
-| `output_long_term/references.bib` | III | Adapted | Also supplies reports/unified/references.bib | `reports/phase3/references.bib` |
+| `output_long_term/references.bib` | III | Adapted | Also supplies reports/reference/unified/references.bib | `reports/reference/phase3/references.bib` |
 | `output_long_term/src/analyze.py` | III | Adapted | relocated research implementation | `src/sidm/phase3/analyze.py` |
 | `output_long_term/src/benchmarks.py` | III | Adapted | relocated research implementation | `src/sidm/phase3/benchmarks.py` |
 | `output_long_term/src/build_pdf.sh` | III | Mapped | Historical build replaced by one archive driver | `scripts/build_stage_reports.py` |
@@ -431,6 +431,6 @@ The source column is relative to the original SIDM research workspace. Destinati
 | `references/2507.11601v2.txt` | I–III | Local only | Third-party article or extracted full text; bibliographic identifiers only | — |
 | `references/2607.05504v1.pdf` | I–III | Local only | Third-party article or extracted full text; bibliographic identifiers only | — |
 | `references/2607.05504v1.txt` | I–III | Local only | Third-party article or extracted full text; bibliographic identifiers only | — |
-| `手稿/sidm散射俘获.pdf` | I | Included | supplied typeset note, original binary | `reports/phase1/manuscript_typeset.pdf` |
+| `手稿/sidm散射俘获.pdf` | I | Included | supplied typeset note, original binary | `reports/phase1/SIDM_initial_capture.pdf` |
 
 This table covers 419 source files. A further 53 stage-directory files are machine caches, QA page renders, or OS metadata. The top-level tool and environment trees are excluded as directories.

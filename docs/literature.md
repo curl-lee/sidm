@@ -6,4 +6,4 @@
 - S-star orbits constrain enclosed extended mass over an observed radial range. Compare models on that radial range. [GRAVITY Collaboration (2024)](https://doi.org/10.1051/0004-6361/202452274)
 - Spherical Hamiltonian orbits and phase-space distributions follow standard stellar dynamics. [Binney & Tremaine, Galactic Dynamics](https://press.princeton.edu/books/paperback/9780691130279/galactic-dynamics)
 
-Bibliographic records retain the identifiers used in each original manuscript. Third-party full papers are available from the publishers or arXiv. [Unified BibTeX](../reports/unified/references.bib)
+Bibliographic records retain the identifiers used in each original manuscript. Third-party full papers are available from the publishers or arXiv. [Unified BibTeX](../reports/reference/unified/references.bib)

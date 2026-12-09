@@ -1,4 +1,4 @@
-"""Rebuild all six stage PDFs in a separate directory from their archived TeX."""
+"""Rebuild all seven reference PDFs in a separate directory from their archived TeX."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import os
@@ -33,8 +33,8 @@ def main():
     p.add_argument("--output",type=Path,default=Path("runs/reports"))
     p.add_argument("--jobs",type=int,default=1)
     args=p.parse_args()
-    sources=[*sorted((ROOT/"reports/phase1").glob("*/main.tex")),
-             *sorted((ROOT/"reports/phase2").glob("*.tex")),*sorted((ROOT/"reports/phase3").glob("*.tex"))]
+    sources=[*sorted((ROOT/"reports/reference/phase1").glob("*/main.tex")),
+             *sorted((ROOT/"reports/reference/phase2").glob("*.tex")),*sorted((ROOT/"reports/reference/phase3").glob("*.tex")), ROOT/"reports/reference/unified/main.tex"]
     with ThreadPoolExecutor(args.jobs) as pool:
         list(pool.map(lambda source:build(source,args.output),sources))
 if __name__=="__main__":

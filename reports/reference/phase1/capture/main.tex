@@ -18,7 +18,7 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\vinf}{n_\infty}
 \newcommand{\abs}[1]{\left|#1\right|}
-\newcommand{\fig}[4]{\begin{figure}[tbp]\centering\includegraphics[width=#3\linewidth]{../../../figures/phase1/capture/#1.pdf}\caption{#4}\label{#2}\end{figure}}
+\newcommand{\fig}[4]{\begin{figure}[tbp]\centering\includegraphics[width=#3\linewidth]{../../../../figures/phase1/capture/#1.pdf}\caption{#4}\label{#2}\end{figure}}
 \title{\bfseries 球对称中心引力势中自相互作用暗物质的\\两体散射俘获及能量—角动量相空间分布\\[0.8em]\large Two-Body Scattering Capture of Self-Interacting Dark Matter\\in a Spherically Symmetric Gravitational Potential:\\Capture Rates and Energy--Angular Momentum Distributions}
 \author{第一阶段理论研究报告}\date{}
 \begin{document}
@@ -492,7 +492,7 @@ $\Gamma(3/2)=\sqrt\pi/2$、$\Gamma(5/2)=3\sqrt\pi/4$、$\Gamma(4)=6$，得 $B(3/
 \begin{table}[tbp]\centering\caption{独立入射变量积分。率以 $\vinf^2\sig s$ 为单位，显示位数与最后一列的内部计算精度不同。}\label{tab:quad}
 \begin{tabular}{rrrr}\toprule
 $\esc/s$ & 解析率 & 数值率 & 相对差\\\midrule
-\csname @@input\endcsname ../../../data/reference_results/phase1/capture/quadrature_table.tex 
+\csname @@input\endcsname ../../../../data/reference_results/phase1/capture/quadrature_table.tex
 \bottomrule\end{tabular}\end{table}
 
 \subsection{局部分布抽样与显式碰撞}
@@ -514,7 +514,7 @@ $\esc/s$ & 解析率 & 数值率 & 相对差\\\midrule
 \begin{table}[tbp]\centering\caption{显式碰撞 Monte Carlo。率单位同表\ref{tab:quad}；$z$ 为与解析值之差除以均值标准误差。}\label{tab:mc}
 \begin{tabular}{rrrrr}\toprule
 $\esc/s$ & 抽样率 & 95\%半宽 & 相对差(\%) & $z$\\\midrule
-\csname @@input\endcsname ../../../data/reference_results/phase1/capture/mc_table.tex 
+\csname @@input\endcsname ../../../../data/reference_results/phase1/capture/mc_table.tex
 \bottomrule\end{tabular}\end{table}
 
 $\alpha=1$ 的点对应 $z=2.23$，略超出单点95\%区间的阈值2.20；其余五点在区间内。多点检验中这种偶然越界与统计波动相容，不据此调整随机种子或筛选数据。弱势点相对误差较大是俘获稀少的结果，而非修改解析系数的依据。

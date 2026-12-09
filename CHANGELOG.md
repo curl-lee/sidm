@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 · Research notes
+
+- Made the supplied manuscript the Phase 1 entry point. Reorganized the two continuations around its injection spectrum and the orbit-averaged equation. Added a unified technical supplement and preserved prior reports and sources in the [archive](reports/reference/README.md).
+
 ## 0.3.0 · 2026-12-07
 
 - Integrated the six research reports from Phases I–III and the supplied typeset note, with a new Chinese synthesis and bilingual entry pages.

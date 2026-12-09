@@ -16,3 +16,7 @@
 The integrator's legacy custom-array initial condition evaluated an array equality in a scalar branch. The release dispatches named and numeric inputs separately and validates the occupancy vector. A new test starts from an explicit thermal array. All published runs used named initial conditions. Recomputed phase III trajectory arrays and physical tables agree with the stored reference. The shared source formula changes floating-point evaluation order for a microscopic quadrature control at roundoff level. No analytic coefficient was adjusted to match a fit. [Quantitative comparison](validation.md)
 
 The phase-specific historical audits preserve the context in which the finite-shell and loss-cone corrections were first made. [Phase I record](audit_phase1.md) · [Phase III record](audit_phase3.md) · [Remaining limitations](limitations.md)
+
+## Manuscript cross-check · 2026-12-09
+
+Equations (8), (21), (26)–(29) and (32)–(39) of the four-page manuscript were checked directly. Its angular threshold is the negative of the archived Phase 2 angular parameter. The current continuation consistently uses the manuscript sign and gives the conversion in Supplement B.1. Positive binding uses the absolute energy measure, the radial probability includes both branches, and the local focused free density is used for density comparisons. No coefficient or stored trajectory changed. The filled-bath source is replaced by the directly integrated retained source when the free loss cone is empty.

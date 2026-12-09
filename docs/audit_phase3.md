@@ -54,4 +54,4 @@
 - 局部正向散射、逆向强算符、C 缺锥种子与计算证据分别存于 [局部验证](../data/reference_results/phase3/independent_audit.json)、[双束缚强算符](../data/reference_results/phase3/strong_BB.csv)、[C 的独立种子](../data/reference_results/phase3/open_source.csv)。
 - 格数目矩、独立详细平衡与动力学交叉验证见 [逐列账本](../data/reference_results/phase3/column_checks.csv)、[单向残差](../data/reference_results/phase3/balance_raw.csv)、[粒子法对照](../data/reference_results/phase3/mc_comparison.csv)、[累计各通道收支](../data/reference_results/phase3/cumulative_budgets.csv)。
 - 首达时延及条件光深、区域反馈和真实临界面分别见 [终态首达统计](../data/reference_results/phase3/actual_loss_flight_C.csv)、[阈值与跨区影响](../data/reference_results/phase3/flagged_feedback.csv)、[实际零点](../data/reference_results/phase3/critical_radius.csv)。
-- 推导中使用的天体物理文献及正式出版信息见 [参考文献库](../reports/phase3/references.bib)。关于 S2 的数值和轮廓条件以原论文为准。[GRAVITY 原文](https://doi.org/10.1051/0004-6361/202452274)
+- 推导中使用的天体物理文献及正式出版信息见 [参考文献库](../reports/reference/phase3/references.bib)。关于 S2 的数值和轮廓条件以原论文为准。[GRAVITY 原文](https://doi.org/10.1051/0004-6361/202452274)

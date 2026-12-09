@@ -2,7 +2,7 @@
 
 | Phase and status | Question and available basis | Technical work and deliverable | Validation standard |
 |---|---|---|---|
-| I · complete in model | Empty-state capture and finite-age transport | Source normalization, orbit measure, radial kernel, four reports | Independent microscopic, velocity-space and residence integrals |
+| I · complete in model | Empty-state capture and finite-age transport | Source normalization, orbit measure, radial kernel, manuscript and archived derivations | Independent microscopic, velocity-space and residence integrals |
 | II · complete in model | All bound/free channel yields | Analytic target rates, waterbag evaporation, weak kernel and short-time coefficients | Forward/inverse scattering, raw detailed balance and event-weighted moments |
 | III · complete in model | Nonlinear orbital population through T=100 | Two-integral solver, A–D trajectories, budgets, projections | Grid/seed/time scans, A/B independent particles, closed equilibrium, open ledgers |
 | IV · planned | What fixes the weak-edge asymptote? B cutoff sequence and C first passage provide baselines | Energy- and angle-resolved escape with physical tidal boundaries and matched small-x asymptotics | Independent cutoff, age and boundary refinement; recover existing A–C limits |

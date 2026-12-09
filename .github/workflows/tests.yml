@@ -19,4 +19,5 @@ jobs:
       - run: python scripts/reproduce_phase1.py --mode quick
       - run: python scripts/reproduce_phase2.py --mode quick
       - run: python scripts/reproduce_phase3.py --mode quick --model C
-      - run: python scripts/validate_all.py
+      - name: Validate data, report entry points and documentation links
+        run: python scripts/validate_all.py

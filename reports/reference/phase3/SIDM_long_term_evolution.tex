@@ -1,0 +1,462 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=21mm,headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,graphicx,xcolor,caption,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{ink}{HTML}{174D5B}\definecolor{slate}{HTML}{53636B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={中心引力势中自相互作用暗物质迷你晕的长期碰撞演化},pdfsubject={轨道平均 Boltzmann 方程的数值求解与动力学结构}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{slate}中心引力势中的 SIDM 迷你晕}\fancyhead[R]{\small\color{slate}长期碰撞演化}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=2pt,afterskip=9pt},subsection={format=\large\bfseries,beforeskip=7pt,afterskip=4pt}}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=ink},labelsep=quad,skip=4pt}
+\setlength{\parskip}{3.2pt}\setlength{\parindent}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom\numberwithin{equation}{section}
+\newcommand{\dd}{\mathrm d}\newcommand{\ve}{v_{\rm esc}}\newcommand{\sig}{\sigma_\chi}
+\newcommand{\one}{\mathbf1}\newcommand{\eps}{\varepsilon}\newcommand{\Tr}{T_r}
+\newcommand{\av}[1]{\langle #1\rangle}\newcommand{\nstar}{N_*}
+\newcommand{\be}{\mathcal E_*}\newcommand{\bu}{\mathrm{bu}}\newcommand{\bbt}{\mathrm{bb}}
+\newcommand{\page}{\clearpage}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.99\linewidth]{../../../figures/phase3/#1.pdf}\captionof{figure}{#3}\label{#2}\end{minipage}\par\smallskip}
+\newcommand{\capof}[1]{\captionof{table}{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{slate}理论天体物理与动力学理论\quad / \quad 数值研究}\\[9pt]
+{\zihao{2}\bfseries 中心引力势中自相互作用暗物质迷你晕的\\[3pt]长期碰撞演化}\\[5pt]
+{\Large 轨道平均 Boltzmann 方程的数值求解与动力学结构}\\[8pt]
+{\small\itshape Long-term collisional evolution of a self-interacting dark matter minihalo\\
+in a central potential: an orbit-averaged Boltzmann calculation}\\[7pt]
+{\small 2026 年 12 月 1 日}
+\end{center}
+\noindent{\bfseries\color{ink}摘\quad 要}\quad
+两个未束缚粒子在中心势中弹性散射，可以留下一个束缚粒子。我们从空态积分束缚粒子的能量与角动量联合分布，保留种子产生、驱逐、交换、自俘获、蒸发及内部散射。有限反射盒从空态和过量初态趋于同一 Maxwell--Boltzmann 平衡。吸收中心与外流边界同时存在时，系统在固定粒子库中达到有通量的稳态。以 $n_\infty r_h^3$ 为数目单位，以 $\tau_s$ 为时间单位，主网格在 $T=100$ 给出稳态占据 $39.454$，其中 $1.912$ 位于 $E>s^2$。在 $R=0.3$，局部束缚密度于约 $1.0\tau_s$ 超过当地自由密度；在 $R=1$，终值仅为其约 $0.41$。同一散射壳若允许粒子沿完整轨道自由穿越，弱束缚轨道在 $T=100$ 仍在积累。反射盒和两种开放边界产生不同的密度斜率。所得解没有确定非零恒定热光度或普适的 $r^{-3/4}$ 尖峰。相空间求积、独立粒子模拟、收支与边界飞行时间给出误差及适用范围。高密度低速算例在固定势失效后产生的形式质量不能用作天体预言。
+
+\medskip\noindent{\small\textbf{关键词}\quad 自相互作用暗物质；散射俘获；轨道平均；碰撞蒸发；损失锥}
+\medskip
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}\toprule
+共同从空态出发 & $\nstar(1)$ & $\nstar(10)$ & $\nstar(100)$ & 晚期行为\\\midrule
+A\quad 内外反射 & 43.291 & 60.495 & 60.495 & 逐轨道格详细平衡\\
+B\quad 自由穿越，$x_{\min}=0.004$ & 22.774 & 128.858 & 368.820 & 向远轨道持续积累\\
+C\quad 内吸收、外流出 & 14.757 & 38.242 & 39.454 & 持续注入与损失相抵\\\bottomrule
+\end{tabular}
+\capof{完整碰撞通道的三种时间序列。$r_h=GM/s^2$，$R=r/r_h$，$T=t/\tau_s$。B 的总数对弱束缚端敏感。}
+\end{center}
+\page
+\section{中心势、外部粒子库与相空间源}
+单种粒子的质量为 $m_\chi$。外势静态而球对称，除指定的有限核对照外取 $\Psi=-\Phi=GM/r$。无穷远背景相对中心静止，一维速度弥散为 $s$。分布 $f$ 的积分测度为 $\dd^3r\,\dd^3v$。采用正比束缚能 $E=\Psi-v^2/2$ 和机械比能 $\eps=-E$。自由粒子用 $U=\eps>0$。忽略湮灭及与普通物质的散射，采用非相对论等质量弹性碰撞、稀薄气体分子混沌、常数总截面与质心系各向同性微分截面 $\dd\sig/\dd\Omega=\sig/(4\pi)$。轨道面取向均匀，轨道内暂取相位混合。上述动力学近似的量级见第 \ref{sec:valid} 节。
+\begin{align}
+ r_h&=GM/s^2,\quad\lambda_\infty=(n_\infty\sig)^{-1},\quad\tau_s=\lambda_\infty/s,\quad
+ \kappa=r_h/\lambda_\infty,\quad\eta_g=\rho_\infty r_h^3/M,\\
+ (R,x,\ell,T)&=(r/r_h,E/s^2,j/(r_hs),t/\tau_s),\quad y=\Psi/s^2,\quad
+ \widetilde f=s^3f/n_\infty,\quad k=\sqrt{2/\pi}. \label{eq:scales}
+\end{align}
+沿未受遮挡的双曲轨道应用 Liouville 定理，令 $F_0=n_\infty/(2\pi s^2)^{3/2}$、$\ve=\sqrt{2\Psi}$，得到
+\begin{equation}
+ f_u=F_0 e^{-U/s^2}\one_{v>\ve},\qquad
+ \frac{n_u}{n_\infty}=e^y\operatorname{erfc}\!\sqrt y+2\sqrt{y/\pi}.
+ \label{eq:bath}
+\end{equation}
+中心若吸收粒子，自由出射速度球面缺一角锥，此式需乘方向选择函数再积分。反射盒中的自由组也由外库维持上述占据。模型给定的是未束缚支的相空间密度，不包含预存的束缚晕。\cite{BT2008,Zentner2009,Gaidau2019}
+
+在同一点引入 $\bm V=(\bm v_1+\bm v_2)/2$、$\bm q=(\bm v_1-\bm v_2)/2$、$g=2q$。新方向 $\hat{\bm n}$ 在球面均匀。令 $m=(E_1+E_2)/2$ 为有符号比束缚能的均值、$d=Vq$、$\mu=\hat{\bm V}\cdot\hat{\bm n}$，则
+\begin{align}
+ \bm v'_\pm&=\bm V\pm q\hat{\bm n},\qquad E'_\pm=m\mp d\mu,\\
+ P_2&=[m/d]_0^1,\qquad P_0=[-m/d]_0^1,\qquad P_1=1-P_2-P_0 . \label{eq:branch}
+\end{align}
+这里 $[z]_0^1=\min(1,\max(0,z))$。在 $d=0$ 用两个能量的共同符号。不同入射类别允许的末态数分别为 $uu:0,1$，$bu:0,1,2$，$bb:1,2$。事件以 $g\sig$ 加权，同类无序对乘 $1/2$，末态两个标签各计一次。
+\page
+\section{从原始碰撞积分复核局部系数}
+对于给定束缚靶，混合入射满足 $|m/d|<1$。$P_2-P_0=m/d$，故 $g(P_2-P_0)=2(E-U)/|\bm v+\bm w|$。各向同性自由浴有 $w>v$，对入射夹角均匀积分得到 $\av{1/|\bm v+\bm w|}=1/w$。令 $u=U/s^2$，$w\,\dd w=s^2\dd u$。在 $0<u<x$ 积 $(x-u)e^{-u}$、在 $u>x$ 积 $(u-x)e^{-u}$ 即得
+\begin{align}
+ \tau_s\nu_{\rm cap}&=2k(x-1+e^{-x}),&
+ \tau_s\nu_{\rm ej}&=2ke^{-x},&
+ \tau_s\gamma_{\rm net}&=2k(x-1), \label{eq:rates}\\
+ \tau_s\nu_{bu}(r,\bm v)&=k[2+2y+v^2/(3s^2)],&
+ \nu_{\rm exch}&=\nu_{bu}-\nu_{\rm cap}-\nu_{\rm ej}. \nonumber
+\end{align}
+$\nu_{\rm ej}$ 计 $bu\to uu$ 事件。若给原靶贴标签，离开束缚组的频率另含 $\nu_{\rm exch}/2$。利用每对的微观可逆性与 $f_{1,\rm eq}f_{2,\rm eq}=f_{3,\rm eq}f_{4,\rm eq}$，在给定末态速度上将 $uu\to bu$ 与驱逐逆配，得到绝对归一化
+\begin{equation}
+ Q_0=F_0 e^x\nu_{\rm ej}=\frac{n_\infty^2\sig}{\pi^2 s^2},\quad
+ \widetilde Q_0=\pi^{-2},\qquad
+ \frac{n_b^{(0)}}{n_\infty}=\frac{8\sqrt2}{3\pi}T y^{3/2}. \label{eq:q}
+\end{equation}
+末式要求完整背景、空态、全轨道持续注入且无再次散射。一个半径壳的总注入率只能确定 $Q_0$ 的速度积分。手稿整理版式 (21) 的逐速度常数可由上述逆反应及图 \ref{f:seed} 的正向分箱独立确定。
+
+对均匀束缚速度球 $f_b=C\one_{v<\ve}$，两球体积卷积为 $V_{\rm ov}=\pi(4c+g)(2c-g)^2/12$，$c=\ve$。积分 $4\pi\int_0^{2c}g^3 V_{\rm ov}\dd g/(4\pi c^3/3)^2$ 得 $36c/35$。以同样的碰撞权重积式 \eqref{eq:branch}，有
+\begin{equation}
+ \mathcal R_{bb}=\tfrac{18}{35}n_b^2\sig c,\quad
+ \mathcal R_{\rm ev}=\tfrac6{35}n_b^2\sig c,\quad
+ \av{P_{\rm ev}}_{\rm event}=\tfrac13,\quad\av{U_{\rm esc}}_{\rm ev}=c^2/9.
+ \label{eq:evap}
+\end{equation}
+指定 $v_1$ 后，局部速率各向同性时，令 $k_i=v_i^2/2$、$k_4=k_1+k_2-k_3$。对入射总动量的容许区间取交集，其长度为 $2\min_i v_i$，从而 $C[f]=(8\pi\sig/v_1)\int\dd k_2\int_0^{k_1+k_2}\dd k_3\,\min_i v_i(f_3f_4-f_1f_2)$。据此
+\begin{align}
+ \tau_s L[b](x)&=4k\int_0^y\min\!\left(1,\sqrt{(y-z)/(y-x)}\right)b(z)\dd z-\tau_s\nu_{bu}b(x),\\
+ B[C,C]/(8\pi\sig C^2)&=E^2/2-8(\Psi-E)^2/15. \label{eq:strong}
+\end{align}
+在 $y=1,x=0.2$，$\tau_s L[x]=+0.22554$，而 $x\tau_s\gamma_{\rm net}=-0.25532$。局部数目矩与逐格演化甚至可以异号。晚期须重新积分实际速度分布。
+\page
+\section{轨道测度与连续跃迁方程}
+写 $X=(E,j)$、$\dd X=\dd E\,\dd j$。在固定 $r$，$v_t=j/r$，两支 $v_r=\pm\sqrt{2(\Psi-E)-j^2/r^2}$。积分空间方向、速度切向方位及径向双支，得到
+\begin{equation}
+ \dd^3r\,\dd^3v=\frac{16\pi^2j}{|v_r|}\dd r\,\dd X,\quad
+ g_X=8\pi^2j\Tr,\quad p_X(r)=\frac{2\one_{[r_-,r_+]}}{\Tr|v_r|},\quad
+ \mathcal N(X)=g_X\bar f_b(X). \label{eq:g}
+\end{equation}
+实际周期为 $\Tr=2\int_{r_-}^{r_+}\dd r/|v_r|$。对于自由 Kepler 轨道，
+\begin{equation}
+ a=GM/(2E),\qquad e=\sqrt{1-j^2/(GM a)},\qquad \Tr=2\pi a^{3/2}/\sqrt{GM}.
+\end{equation}
+源区在轨道上的占时为 $F_X=\int Wp_X\dd r$。相位平均的种子分布为 $tQ_0F_X$；实际新生粒子的位置还取决于出生相位和飞行时间。
+
+以 $K$ 表示每一碰撞的所有保留束缚女儿的微分产额乘频率，$\Lambda$ 表示总事件频率。离开保留域的女儿进入另外的通量计数器。以 $\delta_i=\delta(X'-X_i)$ 简记，主方程为
+\begin{align}
+ \partial_t\mathcal N(X')={}& S(X')+\int\dd X_1\,\mathcal N_1
+          [K_{bu}(X'|1)-\Lambda_1\delta_1]\nonumber\\
+ &+\tfrac12\int\dd X_1\dd X_2\,\mathcal N_1\mathcal N_2
+       [K_{bb}(X'|1,2)-\Lambda_{12}(\delta_1+\delta_2)] . \label{eq:master}
+\end{align}
+$S=g_XQ_0F_X$ 适用于完整浴。混合核从 $\int\dd r\,p_1 W\int \dd^3w\, f_u\,\sig g$ 出发；在每个速度组上均匀积分质心末态方向，并乘 $\sum_{b',{\rm retained}}\delta(X'-X'_i)$。双束缚核把径向测度换成
+\begin{equation}
+ \frac{p_1(r)p_2(r)}{4\pi r^2}\dd r\,W(r)
+ \frac14\sum_{\pm,\pm}\int_0^{2\pi}\frac{\dd\varphi}{2\pi}\,\sig|\bm v_1-\bm v_2|.
+ \label{eq:overlap}
+\end{equation}
+取向独立，切向相对角为 $\varphi$；没有共同可达半径的母轨道对没有碰撞。删去女儿和式即得 $\Lambda$。全束缚域上两核的净数目矩依次为 $F_X\gamma_{\rm net}$（完整浴）和 $-\Lambda_{{\rm ev},12}$。在保留域上须再减中心、外边界或数值截断的负机械能女儿数。两次全幅速度旋转可连接相距很远的格，本文直接计算这些跳跃。
+\page
+\section{四种边界问题与初始条件}
+三个主模型从 $\bar f_b=0$ 出发。窗口 $W$ 同乘全部正反通道。在一次碰撞处的观察半径、散射半径、轨道远心点和数值能量下限分别记录。
+\begin{center}\small
+\begin{tabular}{@{}l p{3.45cm} p{4cm} p{4.2cm}@{}}\toprule
+模型 & 势与碰撞位置 $R$ & 束缚轨道 & 自由组、主要用途\\\midrule
+A & Kepler，$0.5$ 至 $4$ 全盒 & 两壁镜面反射，另试内壁 $0.35$ & 完整 Maxwell 浴；有限质量平衡\\
+B & Kepler，$0.35$ 至 $2$ & 完整椭圆，透明中心 & 完整浴；考察弱束缚远轨道\\
+C & 同 B & $R_p\ge0.02,\ R_a\le8$ 的长寿轨道 & 外来入射浴，出射自由损失锥为空\\
+D & Plummer，$0$ 至 $4$，$b/r_h=0.35,0.70$ & 正则中心，外壁镜面反射 & 完整浴；检验有限中心势\\\bottomrule
+\end{tabular}
+\capof{各模型只有碰撞窗口可达的束缚格接受注入。其余不可达轨道由空初态保持空占据。}
+\end{center}
+A 每条轨道的内外积分端截到反射面。B 中散射新生的极弱束缚粒子可以飞到任意远；$x<x_{\min}$ 的产额计入数值通量。C 对同时交两壁的女儿按出生时的 $v_r$ 判定首次到达哪一壁。自由粒子若 $v_r>0$ 且 $\ell^2<2R_i(1+R_i U/s^2)$，其反向轨迹来自吸收面，入射权为零。强制填满这一角锥的对照记为 C$_{\rm iso}$。流经中心前的碰撞概率和抵达时延在第 \ref{sec:valid} 节单独检验。
+
+在窗口 $[R_l,R_h]$ 中，定义 $\ell^2_h(x)=\max_{R_l\le R\le R_h}2R^2(y-x)$；最大点为夹到窗口的圆轨道半径。A、B、D 的 $\ell_l=0$。C 的另外两个约束给出
+\begin{equation}
+ \ell_l^2=\max[0,\,2R_i(1-R_i x),\,2R_o(1-R_o x)],\quad
+ (R_i+R_l)^{-1}\ge x\ge(R_o+R_h)^{-1}. \label{eq:cone}
+\end{equation}
+只在 $\ell_h>\ell_l$ 时取格。对 D，$y=(R^2+b_*^2)^{-1/2}$，用 $2x=y_c+b_*^2y_c^3$ 求圆轨道，再解两根 $2R^2(y-x)=\ell^2$。在实际势中积分径向周期和态密度。D 的热平衡可直接作全空间速度积分。
+
+碰撞率按 $\tau_s^{-1}$ 归一化后，式 \eqref{eq:master} 中无显式 $\kappa$；$\kappa$ 出现在 $\Tr/\tau_s$ 和飞行光深中。$\eta_g$ 将 $M_b/(\rho_\infty r_h^3)$ 转为 $M_b/M$。改变 $\sig/m_\chi$ 重新缩放年龄和适用性，不改变给定 $T$ 的主方程。
+\page
+\section{保正离散与独立粒子方法}
+在 $(x,u)$ 上取有限格，$u=(\ell^2-\ell_l^2)/(\ell_h^2-\ell_l^2)$。能量边严格包含 $x=1$；B 在其下取几何网格，A 和 D 包含 $x=0$ 边。近、远转向点用偏近点角 $R=a_*(1-e\cos\theta)$，时间原函数为 $a_*^{3/2}(\theta-e\sin\theta)$；D 在两根间作 $\sin^2$ 代换。可积平方根端点留在单元积分内。
+\begin{equation}
+ h_i=\widetilde f_b/\widetilde f_{\rm eq}\ \ (X\in i),\quad H_i=\int_i\widetilde f_{\rm eq}\,4\pi^2 T_{r,*}\dd x\,\dd\ell^2,\quad
+ N_i=H_i h_i,\quad \widetilde f_{\rm eq}=(2\pi)^{-3/2}e^x . \label{eq:cell}
+\end{equation}
+这里 $T_{r,*}$ 以 $r_h/s$ 计。用两个标准三维正态速度作重要性抽样，$R$ 在窗口内均匀，出射方向各向同性。局部完整热分布的两个乘积给出每个无序事件的测度
+\begin{equation}
+ \dd\mu=\tfrac12\,4\pi R^2\dd R\, e^{2y}\,\dd P(\bm v_1)\dd P(\bm v_2)\,g_*\,\dd\Omega'/4\pi.
+\end{equation}
+反向事件与之对称配权，每个方向各占一半。一次更新量为 $\Delta_i=\#i_{\rm out}-\#i_{\rm in}$。积分前再乘两个入射组的 $h$，自由供给的权为 1、空损失锥或已删轨道为 0。这样得到
+\begin{equation}
+ \dot N_i=S_i+\sum_j A_{ij}N_j+\tfrac12\sum_{jk}B_{ijk}N_jN_k .
+\end{equation}
+每个混合母格除以 $H_j$，双母格除以 $H_jH_k$。程序将 $(j,k)$ 排序存入唯一列，非对角列合并两种顺序，等格同类对仍含 $1/2$。一个固定扰乱的 Sobol 网在所有 RHS 调用间复用，只存有支持的列与稀疏增益。C 主计算的 216 个格对应 19,231 个占据单项式和 715,141 个逐通道稀疏非零元。轨道无交叠不会生成对应系数。
+
+三阶 SSP Runge--Kutta 用当前母格损失频率选步，每个子级检验非负，失败时缩步重算。另用 DOP853 与半步长独立检验。空态开始时的 $\dot N$ 只含种子，$bu$ 从一阶占据起自然进入，$bb$ 从二阶进入。独立粒子法保留每个粒子的连续 $(x,\ell^2)$，种子按解析源 Poisson 注入。混合碰撞由逐轨道指数时钟触发，位置按 $p_XW\nu_{bu}$ 抽取，自由伙伴按 $f_u g$ 抽取；系统将两个末态分别分类。双束缚事件在实际共同径向壳内随机配对，比较两档粒子权、壳宽和步长。独立法只在 A、B 作了定量演化比较。
+\page
+\section{无再次散射与简化逆反应基准}
+有限窗相位平均后，空态的首项有两条相互独立的投影路径。一条对解析 $p_X$ 在散射窗内积分并置入轨道格，另一条在目标半径的速度球内对 $F_X$ 积分。模型 A 在全盒得到式 \eqref{eq:q} 的 $R^{-3/2}$ 形状；模型 B 同一首项已经在碰撞壳内外改变形状。正向计算在 $y=1$ 将束缚速度球按 $x\in(0,0.3),(0.3,0.7),(0.7,1)$ 分箱，所得每速度体积源依次为 $0.10067(28),0.10135(19),0.10139(37)$，解析值 $1/\pi^2=0.10132$。
+\fig{01_source_rates}{f:seed}{左为 A、B 空态的径向注入响应，曲线为连续速度积分，符号为 $24\times9$ 轨道求解器首阶导数。右为独立正向碰撞抽样的相对偏差，每项为八组扰乱的均值及一个标准误；依次列出三档种子、单靶自俘获与驱逐、均匀球相对速率、蒸发率、蒸发概率和逃逸能量。}
+从 $uu\leftrightarrow bu$ 构造可解的人工模型。完整浴中在每条轨道上
+\begin{equation}
+ \bar f_b(E,j,t)=F_0e^x[1-\exp(-F_X\nu_{\rm ej}t)] . \label{eq:case1}
+\end{equation}
+用五个半径和四个年龄检验 A 的密度，最大相对偏差 $0.76\%$。Case 0 在离散源下严格线性。A、B 主网格逐格源对解析 $gQ_0F_X$ 的相对绝对和误差为 $0.95\%,1.50\%$。C 需要显式自由损失锥；独立前向积分得到总种子 $26.221\pm0.022$、保留种子 $20.093\pm0.026$，与主核 $26.227,20.115$ 相符。C 的散射壳、中心吸收和外部删失均保留在这一检验中。
+
+局部 $bu$ 的角积分在七组 $(x,y)$ 下对三个解析率的最大绝对差为 $1.4\times10^{-14}$；在初始速度球中，正向检验给 $\av{P_{\rm ev}}=0.33338(30)$、$\av{U_{\rm esc}}/\ve^2=0.11086(12)$。对 $B[C,C]$ 用两个独立三角域直接积分，四点与式 \eqref{eq:strong} 后式的归一化差均小于 $2.2\times10^{-11}$。一次微观散射的三分量动量、机械能与矢量角动量残差均小于 $8.1\times10^{-15}$（无量纲）。
+\page
+\section{短时间展开与详细平衡}
+以 $Q,L,B$ 分别表示实际轨道平均的种子、线性项、对称双线性项。空态出发作时间导数得
+\begin{equation}
+ \bar f_b=tQ+\tfrac12t^2L[Q]+\tfrac16t^3\{L^2[Q]+2B[Q,Q]\}+O(t^4).
+ \label{eq:tay}
+\end{equation}
+全轨道均匀源时 $Q=Q_0$，$L[1]=2k(x-1)/\tau_s$。初始球的 $\av{x}_r=2y/5$。二阶分布与密度相对于首项的修正分别为 $k(x-1)T$ 和 $k(2y/5-1)T$。因此全供给 Kepler 情形的早期斜率为 $\alpha=3/2+2kT/(5R)+O(T^2)$。A 的 28 个半径上，二阶相对系数与解析式的绝对差中位数为 $0.0024$，最大 $0.0224$。三阶时 $L^2[1]$ 和 $B[1,1]$ 在同一 $x$ 下还依赖 $y(r)$；必须先按轨道投影再迭代。
+\fig{02_series_balance}{f:series}{左为 A 的独立 DOP853 轨迹对一次、二次、三次展开的绝对粒子数范数，分母为热平衡总数。用最小四个 $T$ 拟合误差幂次为 $1.997,2.999,3.999$。右为单向、未作逆配的独立热浴碰撞计数；横轴为轨道格数及 $\log_2$ 样本数。}
+对 $h_i=1$，完整 Maxwell 分布使局部正逆反应严格相等。A 的成对估计在种子与驱逐、自俘获与蒸发、交换、内部四组中，各格净产额的最大绝对值为 $1.1\times10^{-15}$。这项对称性是离散构造的性质。用未配对的独立样本重新积分，固定 216 格从 $2^{19}$ 增至 $2^{21}$ 时，总残差 $\sum_i|G_i-L_i|/\sum_i(G_i+L_i)$ 由 $0.01359$ 降到 $0.00632$。384 格、$2^{22}$ 点得到 $0.00622$；较少见的自俘获与蒸发组为 $0.0244$。固定粒数加密网格会增加单格噪声。绝对守恒与单格统计精度属两种不同检验。
+
+从 $h=0$ 及处处高于平衡的各向异性初态 $h=1.8+0.45\sin(2\bar x_i)(2u_{\rm tag}-1)$ 分别演化 A，两者在 $T=100$ 的 $\max_i|h_i-1|<4\times10^{-15}$。C 在 $h=1$ 时保留格有真实净损失，不能用反射盒的逐格平衡判定开放稳态。
+\page
+\section{空间、时间与随机误差}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & $12\times5$ & $24\times9$ & $32\times12$ & 更换主网扰乱 & 双重密度误差 & 数目收支残差\\\midrule
+A &60.492&60.495&60.501&60.495&$0.075\%$&$1.43\,10^{-13}$\\
+B &374.995&368.820&367.757&369.037&$0.411\%$&$3.74\,10^{-14}$\\
+C &39.295&39.454&39.502&39.488&$0.110\%$&$2.60\,10^{-14}$\\\bottomrule
+\end{tabular}
+\capof{$T=100$ 的 $\nstar$。三种网格各用 $2^{18},2^{21},2^{22}$ 个基础样本。B 固定 $x_{\min}=0.004$。倒数第二列为主网格两种密度投影的体积加权 $L^1$ 差，末列为全历程最大绝对数目收支误差。}
+\end{center}
+\fig{03_convergence}{f:conv}{左为总数相对 384 格结果的偏差。中为 A 的时间积分全状态相对 $L^1$ 差，只画大于 $10^{-13}$ 的可分辨差异。右为连续轨道粒子法相对轨道格解的总数和总束缚能偏差，八个独立实现各贡献一次测量，误差棒为均值的一个标准误。}
+主时间步与半步对 A 全状态的最大相对偏差为 $5.8\times10^{-5}$；与 DOP853 在 $T=0.1,1,3,10$ 的最大差为 $2.4\times10^{-5}$。各主模型最小子级占据为零，没有负值截断。逐母格或母格对逐通道还原边界损失后的计数残差小于 $7.2\times10^{-14}$。用独立驻留积分比较混合核母格的解析净产额，A 与 B 的 $\sum_i|\Delta_i|/\sum_i|q_{i,\rm an}|$ 为 $1.48\%,2.59\%$。
+
+粒子细档每粒权 $0.0125$，$\Delta T=0.00625$，窗内 28 个径向壳。粗档为 $0.025,0.0125,18$。$T=6$ 时 A 给 $60.150\pm0.234$ 对 $60.444$；B 给 $92.49\pm0.31$ 对 $93.34$。B 总数的差约 $2.8$ 个抽样标准误。五个年龄上总数和能量的细档相对偏差最大分别为 $2.01\%,1.71\%$。稀少深束缚粒子数相对偏差可达 $13.4\%$，$\sum\ell^2$ 的个别点达 $3.9$ 个标准误。该比较也包含有限步长、径向配对宽度和轨道网格的系统误差。达到平衡的判断另取长期导数与通量，并未把早期粒子比较外推到 $T=100$。
+\page
+\section{能量与角动量的联合分布}
+图 \ref{f:phase} 的边缘由式 \eqref{eq:cone} 与可达窗口共同决定。白色区域的轨道或者不能存活，或者从空态无法在窗中产生。颜色表示普通六维相空间密度的无量纲值，每格取相体积平均 $N_i/\int_i g\,\dd X$。在弱束缚端，一个格的相体积可很大，所以颜色不能直接解读为其中的粒子数。
+\fig{04_phase_density}{f:phase}{C 的完整二维演化；四图共用色标，横轴为正束缚能，纵轴为角动量大小。虚线 $x=1$ 对应自由浴中单靶混合净数目产额变号。中心吸收去掉小角动量轨道，外流在低能端进一步压缩存活区。}
+在 $T=0.01$，相位体积占据主要由窗口内停留时间和种子分布决定。$T\gtrsim10$ 时 C 的形状变化已渐缓，深部仍有密集碰撞。$T=100$ 活跃格中 $h$ 从 $0.160$ 到 $0.772$，均低于完整热浴的 $h=1$。把自由损失锥以外库填满，使 C 的终值从 $39.454$ 变为 $39.614$。直接剥离越界束缚女儿产生的耗尽远大于这一特定开角的浴修正。中心、边缘的角向选轨在数据中仍清晰。
+\page
+\subsection{数谱、能量边缘化和降维误差}
+定义 $\mathcal N_{x\ell}=\dd^2\nstar/(\dd x\,\dd\ell)$、$\mathcal N_E=\int\mathcal N_{x\ell}\dd\ell$。图 \ref{f:spec} 中每个二维格的数目除以它在 $(x,\ell)$ 中的实际面积。能量壳上的平均分布为 $\int g_X\bar f_b\dd j/\int g_X\dd j$。数谱和这个平均分布的量纲及物理意义不同。
+\fig{05_orbit_spectrum}{f:spec}{上为 C 的粒子数谱，色标按 $\dd x\,\dd\ell$ 归一化。左下每曲线的面积为该时刻 $\nstar$。右下比较强制同一能量层内角占据均衡的动力学与二维完整解；曲线为相对粒子数 $L^1$ 差。A 在热平衡处两解重合，低于纵轴下限。}
+能量模型在每次 RHS 评价后，以 $H_i$ 加权把同一能层的 $\dot h_i$ 投影回共同值，故保持该层净产额。B 在 $T=1,100$ 的全分布误差分别为 $10.7\%,9.8\%$，终值总数误差仅为 $+2.04\%$。C 的相应状态误差为 $8.9\%,2.9\%$，终值总数偏差 $-0.17\%$。A 在平衡时各向同性。对于有限窗，角动量影响通过窗口的时间、两轨道重合区和截失条件，只看总数会漏掉这一误差。
+\page
+\section{长期积累能否持续}
+五组实验依次保留种子，种子与驱逐，种子与所有混合通道，种子与所有双束缚通道，最后保留全部通道。后三者的非线性演化均用本组自身的时变占据计算。除了完整组，这些实验仅用来识别机制。
+\fig{06_masses}{f:mass}{左为 C 的五种通道组合，中为不同几何的完整解，D035、D070 分别为两种 Plummer 核。右为 B 改变 $x_{\min}$ 的有限年龄总数；末三点在 $36\times10$、$2^{23}$ 设定下比较。所有 $N_*$ 的同一量纲质量等于 $N_*\rho_\infty r_h^3$。}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$T=100$ & Case 0 & Case 1 & Case 2 & Case 3 & Case 4\\\midrule
+A & 7694.78 & 60.49 & 63.32 & 333.71 & 60.50\\
+B，$x_{\min}=0.004$ & 2617.20 & 266.85 & 444.11 & 474.60 & 368.82\\
+C & 2011.49 & 58.17 & 48.24 & 100.05 & 39.45\\\bottomrule
+\end{tabular}
+\capof{各模型与无再次散射模型作同口径比较，Case 0 已包含首次产生时的边界筛选。}
+\end{center}
+B 的总注入有限，在碰撞壳之外却能储存粒子。$x_{\min}=0.004$ 下终态有 $344.22/368.82$ 的粒子在窗外，半质量半径为 $25.04r_h$。将 $x_{\min}$ 降至 $0.001,0.00025,0.0000625,0.000015625$，$T=100$ 的总数依次为 $410.65,420.13,423.58,425.16$。最后两级相差 $0.37\%$，仍保留向最弱束缚格以下的通量。基准 B 的表中精度仅适用于给定截断。
+
+在 $x\to0$ 取一段横穿窗口的非切触 $\ell$ 区间。该区间 $\Tr\propto x^{-3/2}$，单次窗内通行时间保持有限；$g_XF_X$ 和逐 $\dd x\,\dd\ell$ 的种子源趋于非零常数。若窗内总碰撞率有界，则单轨损失频率至多为 $C x^{3/2}$。稳态的非负增益要求 $\mathcal N(X)\ge S(X)/\Lambda_{\rm loss}(X)\gtrsim x^{-3/2}$，其积分发散。因而在这些条件下，无截断 B 不能有有限总质量稳态，即使固定小半径内的密度可能渐近稳定。
+\page
+\section{事件率与开放系统的数目收支}
+对所有碰撞，先在整个束缚末态集合中计数，再扣去物理或数值边界带走的女儿。在时间单位 $\tau_s$ 和数目单位 $n_\infty r_h^3$ 下有
+\begin{equation}
+ \dot\nstar=S_{\rm all}+C_{\rm cap}-C_{\rm ej}-C_{\rm ev}
+                   -F_{\rm center}^{b}-F_{\rm outer}^{b}-F_{\rm cut}^{b}. \label{eq:budget}
+\end{equation}
+当使用已经保留的种子数 $S_{\rm ret}$ 时，应从右端边界项扣掉新生粒子的那部分损失。正机械能的产生已反映在各通道的计数变化中。
+\fig{07_channels}{f:channels}{C 的全空间事件率和净粒子数贡献，率单位为 $n_\infty r_h^3/\tau_s$。交换与内部碰撞的数目矩为零，却能将女儿送入中心或外部损失通道。右图的边界数包括初次俘获后随即离域的女儿。}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+$T=100$ & 种子 & 驱逐 & 交换 & 自俘获 & 蒸发 & 内部 & 中心 & 外界/截断\\\midrule
+A &76.95&76.95&78.58&5.19&5.19&18.41&0&0\\
+B &26.38&25.00&57.48&7.31&6.85&36.27&0&0.603\\
+C &26.23&13.39&29.80&3.02&1.69&7.27&3.268&10.898\\\bottomrule
+\end{tabular}
+\capof{前六列为无序事件率；后两列为流出的束缚粒子率，B 最后一列为能量截断。}
+\end{center}
+C 的混合净数目矩为 $3.020-13.391=-10.371$，在全球范围驱逐超过自俘获。其稳态靠持续种子供给维持。$T=100$ 的外来及产出自由粒子数分别为 $98.669,84.502$，其中 $0.253$ 个正机械能女儿飞向中心、$84.249$ 个可飞向外界。该统计只涵盖涉及束缚组的六个通道，包含交换后的自由女儿；它不等于净蒸发或全背景穿越率。碰撞使自由组净失 $14.166$，恰好补给了两个负机械能边界损失。B 基准仍有 $\dot N_*=1.243$。累积至 $T=100$，C 发生 $2622.68$ 次种子、$297.73$ 次自俘获、$1314.83$ 次驱逐和 $164.37$ 次蒸发。逐个 Runge--Kutta 子级积分的各项与终态留存数闭合。
+\page
+\section{能量、角动量与跨临界面的输运}
+定义 $\be=\mathcal E_b/(m_\chi n_\infty r_h^3s^2)=\sum_i\bar x_iN_i$、$\av{x}_b=\be/\nstar$；$\bar x_i$ 为格内按热基底加权的能量。碰撞前后精确能量另行累加。一个自俘获事件中，$\Delta\sum_b E=-U_{\rm in}$；一个蒸发事件中，$\Delta\sum_b E=+U_{\rm out}$；交换给出 $U_{\rm out}-U_{\rm in}$。双束缚内部散射恰好守恒两束缚能之和，仍可改变 $\sum j^2$。
+\fig{08_energy}{f:energy}{前两图为各主模型的总正束缚能与平均比束缚能。右图为 C 的实际碰撞能量交换及负机械能女儿流出的束缚能。能量率单位为 $m_\chi n_\infty r_h^3s^2/\tau_s$。}
+C 在 $T=100$ 的六项精确正束缚能变化为 $+9.863,-5.453,+0.386,-0.823,+0.553,0$，顺序同表 5 的六个事件列；它们也是相应自由组机械能增量。实际自由入、出机械能为 $119.758,124.284$。中心与外边界带走正束缚能约 $3.930,0.618$。全局数目闭合到舍入精度，物理能量还存在有限格偏差
+\begin{equation}
+ \delta_{\rm bin}=\sum_i\bar x_i\dot N_i-
+ \big(\dot{\mathcal E}_{b,\rm all}^{\rm collision}
+ -\dot{\mathcal E}_{\rm center}-\dot{\mathcal E}_{\rm outer}-\dot{\mathcal E}_{\rm cut}\big).
+ \label{eq:defect}
+\end{equation}
+其 $T=100$ 值从主格 $0.02191$ 降到细格 $0.01311$，约为主格六项绝对通量和的 $0.13\%$。离散稳态中的这一精度决定了能量闭合可报告的位数。C 的六项 $\Delta\sum_b\ell^2$ 分别为  $26.879$、$-12.445$、$0.630$、$3.935$、$-1.755$、$-0.171$。标量平方和可向各组交换；逐碰撞守恒的是两粒子的矢量角动量和。三个空态全通道主解均未见总质量持续下降而平均束缚能上升的阶段；开放 B 的晚期总数增长而平均束缚能下降。A 的过量初态给出另一种情形。从初态到 $T=1$，总数从 $109.44$ 降至 $73.65$，平均能量从 $0.2564$ 升至 $0.2727$。
+\page
+\subsection{强弱束缚粒子之间的输运}
+令 $D=\{x>1\},\,W_e=\{0<x<1\}$。双母双女儿按等质量粒子的交换对称性各以 $1/2$ 权配临时标签；每个有序配对若从 $D$ 到 $W_e$ 就在跨越计数中加一份相应权重。反向同理。对末态以女儿的正束缚能加权，可得以下图中的两条能量跨越率。
+\fig{09_pools}{f:deep}{C 的深浅两区、标签平均双向数通量及到达女儿携带的正束缚能。右图虚线按全部通道直接累计各区内入、出能量差。两者的差额包括碰撞改变量、出生、转为自由和边界损失。}
+一般地，
+\begin{equation}
+ \dot N_D=\sum_{\rm events}w(n^{D}_{\rm out,ret}-n^{D}_{\rm in}),\qquad
+ F_{D\to W_e}=\sum_{\rm events} w\, n^D_{\rm in}n^{W_e}_{\rm out,ret}/2 .
+\end{equation}
+这一定义还允许标签从自由组进入深浅组，或从深浅组进入自由组及损失边界。因而两个标签跨越率之差只给深区数目预算的一部分。在 C 稳态，$N_D=1.912,\,N_{W_e}=37.542$。$D\to W_e$ 与逆向分别为 $3.369,3.639$，产生的女儿束缚能率分别为 $2.025,5.052$。混合自俘获贡献 $0.930$ 的深到浅标签率，蒸发贡献 $0.807$ 的浅到深标签率，双束缚内部散射两向均约 $1.6$。蒸发的幸存者更深，自俘获得到两个女儿后其束缚能总和较母靶小；两种选择效应可以同时出现。
+
+按入射靶的能区分解，C 在 $T=100$ 时深/浅靶的自俘获为 $1.342/1.678$，驱逐为 $0.538/12.853$。蒸发的深/浅入射参与次数为 $0.360/3.020$，两数之和等于两倍蒸发事件数。整个 $D$ 的粒子数已稳定，但逐事件仍以有限速率进出。$x=1$ 所定义的是完整浴中一个靶的净产额阈值；深束缚末态及浅束缚入射始终由非对角核连通。
+\page
+\section{径向结构、速度弥散与形状变化}
+对任意有占据的轨道，
+\begin{align}
+ n_b(r)&=\frac{1}{4\pi r^2}\int\mathcal N(X)p_X(r)\dd X
+ =\frac{4\pi}{r^2}\int_{D(r)}\frac{j\bar f_b}{|v_r|}\dd E\,\dd j,\\
+ M_b(<r)&=4\pi m_\chi\int_0^r r'^2 n_b(r')\dd r',\qquad
+ \alpha=-\partial\ln n_b/\partial\ln r.\label{eq:density}
+\end{align}
+第一种重建在轨道坐标计算每个径向壳内的驻留时间。第二种在局部对速度大小和方向积分，再对壳体积平均。两者独立计算，误差见表 3。D 的中心有限，在完整浴中期末 $n_b(0)/n_\infty=e^{1/b_*}\mathrm{erf}(1/\sqrt{b_*})-2/\sqrt{\pi b_*}$；$b_*=0.35,0.70$ 分别约为 $15.2,2.45$。这两个核心的有限平台由正则势及反射热平衡共同决定。
+\fig{10_profiles}{f:profiles}{空态注入后的五个无量纲年龄。A、B、C 的径向覆盖随各自轨道支持区而定；C 的保留晕从吸收面外开始。右下同一年龄比较全部边界和两种有限核，黑点线为 A 的连续热密度。}
+A 早期沿全窗近于 $R^{-3/2}$，随后由内向外表现出不同程度的变陡。B、C 的出生相位被平均到整个轨道，一开始就与全窗种子不同。C 的最内层密度在 $R\simeq0.034$ 的数值壳达到峰值，向吸收面回落。外部剥离和蒸发均会减少外层占据，只有在相同边界下切换通道才可单独归因。以 C 的 Case 2 和 Case 4 作比较，完整双束缚通道使终态全球数从 $48.24$ 降到 $39.45$。
+\page
+\subsection{局部斜率与各向异性}
+\fig{11_space}{f:space}{完整三模型 $T=100$ 的密度比、累计质量和局部斜率。C 的自由密度使用实际缺锥分布。水平点线分别为两组等密度和 $\alpha=3/4$；斜率图限制显示区间以突出内部形状。}
+在 $T=100$ 对 $\ln n_b$ 对 $\ln R$ 作等壳权线性回归，C 在 $0.05$--$0.25$、$0.42$--$1.55$、$2.4$--$5.5$ 三段的 $\alpha_{\rm fit}$ 依次为 $0.684\pm0.019,\,1.871\pm0.003,\,2.770\pm0.043$。对应 B 为 $0.896\pm0.010,\,2.116\pm0.039,\,2.382\pm0.003$。误差为回归标准误，未包含边界系统差。三个区间均位于距实际壁有限距离的同一碰撞窗内或窗外，无区间跨过窗边；内外段仍感受边界选轨和曲率。C 在细网格的三值为 $0.684,1.872,2.770$。B 改变弱束缚下限与径向取样后，中段拟合可移至 $2.20$。A 在 $0.55$--$1.0$ 的早期 $T=0.001$、$1$、$100$ 斜率为 $1.476,1.873,2.174$。单个局部数值接近 $3/4$ 不能检出恒光度弛豫区。
+\fig{13_kinematics}{f:beta}{二阶速度矩。$\sigma_t^2$ 为两个切向分量之和。左在 $T=100$ 比较 $\sigma_r/s$ 与单个切向分量的弥散；右为三模型晚期及 C 的两个早期时刻。吸收面附近最内壳 $\beta<-2.5$，超出图窗。}
+用式 \eqref{eq:density} 的第二个积分分别加权 $v_r^2,v_t^2$，定义 $\beta=1-\sigma_t^2/(2\sigma_r^2)$。A 平衡为 $\beta=0$；B 在 $R\simeq4.9$ 得 $0.70$，远处主要由高偏心率穿窗轨道供给。C 在 $R\simeq1$ 得约 $-0.10$，贴近吸收面的幸存轨道排除径向运动，切向偏置更强。
+\page
+\section{势力范围内外与实际局部分界}
+\fig{12_regions}{f:regions}{C 的半径与时间诊断。上排依次为束缚密度、束缚对自由密度比、壳间局部斜率；下排只展示有碰撞的窗口，依次为 $(\mathcal R_{\rm cap}-\mathcal R_{\rm ej})/(\mathcal R_{\rm cap}+\mathcal R_{\rm ej})$、$\nu_{bb}/\nu_{bu}$ 和 $\mathcal R_{\rm ev}\tau_s/n_\infty$ 的对数（第一项为线性色标）。靠近窗边的速率是整壳体积平均。}
+共同窗口外碰撞率严格为零，粒子仍可通过轨道输运在那里建立高密度。体积事件率转换为每靶频率时，$\nu_{bu}=\mathcal R_{bu}/n_b$，$\nu_{bb}=2\mathcal R_{bb}/n_b$。C 在 $T=1$ 的内侧窗壳内 $\nu_{bb}/\nu_{bu}$ 最大约 $0.69$，$T=100$ 增至 $1.32$；B 的相应晚期峰值约 $3.72$。这些峰值依赖窗口，并不意味着整个 $R<1$ 区域均由双束缚散射主导。
+
+比较演化解的当地密度，C 在 $R=0.05$ 约于 $T=0.57$ 首次超过实际自由浴，晚期为其 $3.20$ 倍；在 $R=0.3,0.5$ 的首达时间分别约为 $1.00,2.56$。$R=0.8,1,2$ 到 $T=100$ 始终未达，$R=1$ 的点值约 $0.408$，壳平均后插值约 $0.411$。气态分子混沌和固定背景近似的独立条件须另检验；局部超过背景本身不会自动导致自引力占优。
+\page
+\subsection{三个几何尺度及临界半径的移动}
+若 $x>1$，必有 $y>1$，故 $r_h$ 是 Kepler 完整浴中可容纳净正产额靶的外限；$a=r_h/2$ 是同一条件的轨道表达。初始均匀速度球的平均能量为 $2y/5$，使局部混合数目源在 $R=2/5$ 过零。实际平均能量随选轨与年龄变化。完整浴中积分给
+\begin{equation}
+ \dot n_{b,\rm coll}^{bu}=\frac{2k}{\tau_s} W n_b(\av{x}_r-1);
+ \qquad
+ \gamma_{\rm cone}(\bm v)=\gamma_{\rm net}
+ -\sig\int_{\rm missing}f_u\frac{2(E-U)}{|\bm v+\bm w|}\dd^3w . \label{eq:critical}
+\end{equation}
+第二式的 $f_u$ 是缺失角域若被填满时的 Maxwell 值。对 C，在保留速度分布上积分此式，分别处理两个径向支。这样可把角锥的真实物理作用与局部事件直方图的噪声分开。
+\fig{19_critical}{f:crit}{左为实际混合净数目源的零点，点线标出完整初始速度球的 $0.4r_h$。A 早期过零位置在盒外，曲线从盒内产生零点时开始。右为 C 各过程消耗的深、浅入射束缚靶参与次数；同类双母蒸发每个事件贡献两次参与。}
+B 在 $T=10^{-4},1,100$ 的实际零点为 $0.454,0.512,0.534$；C 分别为 $0.419,0.475,0.477$。C 若只取 $\av{x}_r=1$，终态为 $0.4774$，实际确定性缺锥积分为 $0.4766$。同一实际角锥积分在细网格和独立主网扰乱上分别得 $0.4770,0.4773$。边界间差别大于该数值散布，最后几位用于展示同一占据上的配对比较。$r_h$ 内侧也有净驱逐区。一个壳的数目碰撞源、该壳随时间的密度导数、靶能区的净人口导数，是三种不同的量。
+\page
+\section{稳态、机械能流与导热解的比较}
+同时采用三个指标判别数值稳态，
+\begin{equation}
+ D_f=\frac{\sum_i|\dot N_i|}{\nstar},\quad
+ D_\rho=\frac{\int|\partial_T n_b|\dd^3R}{\nstar n_\infty},\quad
+ D_{\mathcal E}=\frac{|\dot{\be}|}{\be}.
+\end{equation}
+三者均小于 $10^{-3}$，并在随后所有快照至 $T=100$ 且至少跨越一倍年龄仍满足时，A 从 $T=7$、C 从 $T=20$ 起达标。C 达到最终质量 $95\%$ 的插值年龄约为 $8.69$。在 $T=30$，C 的 $D_f\simeq6\times10^{-5}$；在 $T=100$ 为 $8.5\times10^{-11}$。此精度反映离散解的静止程度；开放稳态的物理能量闭合精度见式 \eqref{eq:defect}。对主核在终态线性化，A、C 最慢本征值的实部分别为 $-1.133,-0.189$，两者全部离散模均衰减。B 的主格 $D_f=0.00337$，最低截断仍随年龄变化。
+\fig{16_relaxation}{f:heat}{A、B、C 的无量纲变化指标及 $10^{-3}$ 参考线。右为 A 细网格由连续性重建的向外机械能光度，阴影是六组独立局部交换积分均值的两个标准误，未包含轨道重映射误差。单位 $m_\chi n_\infty r_h^3s^2/\tau_s$。}
+反射盒内同一半径的进出两支权重相同。直接用 $\bar f_b$ 计算奇速度矩，得到 $\int v_r\eps\bar f_b\,\dd^3v=0$。若利用零内壁通量作边界条件，可从实际碰撞产生的局部正束缚能率 $q_b$ 和存储的能量密度 $e_b>0$ 重建机械能光度，
+\begin{equation}
+ L_{\eps}(r)=4\pi\int_{r_i}^{r} r'^2\,[\partial_t e_b(r')-q_b(r')]\dd r' . \label{eq:heat}
+\end{equation}
+此量包括轨道上的机械能输运。在 A 热平衡时各处均为零。有限年龄的外反射壁应有零光度，细网格重建在 $T=0.5,2$ 的端点为 $0.0266\pm0.0046,0.0072\pm0.0014$；该残差约束了瞬态小信号的解释。对 C 的留存轨道可重建同类预算，但要得到物理总热流，还需要短寿女儿的相位、自由粒子库与体流焓、势能的分离。
+
+Shapiro 与 Paschalidis 的长平均自由程传导流体在准静力 Kepler 区取近恒定光度。$v\sim r^{-1/2}$、$\sig\propto v^{-p}$，尺度上 $L\propto r^3\rho^2v^{3-p}$，于是 $\rho\propto r^{-(3+p)/4}$。在本文，窗中持续注入与取走能量，C 有双边界损失，A 平衡的热光度为零。本文解不能据斜率反推恒定热光度。\cite{Shapiro2014}
+\page
+\section{轨道平均、未混合群体和边界飞行}\label{sec:valid}
+以单个轨道一周期的碰撞期望数衡量稀碰撞近似，
+\begin{equation}
+ \mathcal P=\kappa T_{r,*}(\tau_s\bar\nu_{bu}+\tau_s\bar\nu_{bb}),\qquad
+ \bar\nu_{bb}\propto\sum_j h_j \,(\hbox{母轨道对参与率}) .
+\end{equation}
+图 \ref{f:orbit} 以格均周期乘格均频率，随网格细化逼近逐轨道定义。C 终态的 $\mathcal P/\kappa$ 从 $0.254$ 到 $34.83$，数目加权均值 $18.58$。低角动量并不在所有能量层都有最大频率。例如 $x$ 的左边为 $1.00$ 的一层中，低、中、高三档角动量的 $\tau_s\bar\nu$ 约为 $5.42,5.89,10.03$；在左边为 $1.99$ 的一层则为 $6.24,5.68,2.71$。一次近心通过的高碰撞率需乘它在窗内的停留时间。
+\fig{14_orbit_validity}{f:orbit}{前两图为 C 在 $(x,\ell)$ 上的晚期碰撞概率和弛豫频率；左下为穿越该壳粒子的占据加权 $\mathcal P$。右下为三模型 $T=100$ 超过三个阈值的质量分数，采用各自完整解计算双束缚靶率。}
+$\kappa=10^{-6}$ 的主模型终态均无 $\mathcal P>0.01$ 的有质量格；$\kappa=0.01$ 时 A、B、C 超过 $0.1$ 的质量比例为 $98.0\%,89.5\%,92.3\%$。B 的弱束缚轨道周期极长，但其碰撞频率含下降的窗内占时。另需检验年龄是否长于周期。我们把每格最近一个周期内的所有注入与再散射女儿积分，并与当时 $N_i$ 取小，得到可能尚未混合群体比例的上界估计。用保存时刻线性积分，参考 $\kappa=10^{-6}$ 时 $T=100$ 的 A、B、C 分别为 $3.76,2.79,1.86$ 乘 $10^{-5}$；早期可明显更高。另以 $\kappa=0.01$、阈值 $0.1$ 评估反馈。C 中有 $62.3\%$ 的事件包含至少一个越阈值母靶；只在诊断中置零这些母靶，余下格的净导数绝对差和达 $2.24$。原演化保留了这些耦合。
+\page
+\subsection{首次碰壁的适用范围}
+C 的立即删失是消去短寿命轨道的近似。对任一生于窗口的被删负机械能轨道，若 $a_*\le8$，首次到壁时间小于 $2\pi8^{3/2}\,r_h/s$；若 $a_*>8$，$R_p\le2$，且在 $R\le8$ 有 $R_a-R\ge 2a_*-10\ge0.75a_*$。用 $\dd t_*=\sqrt{a_*}R\,\dd R/\sqrt{(R-R_p)(R_a-R)}$ 积至 8，一次向外及可能的回转两段合计小于 105。故所有被删女儿满足 $t_{\rm hit}/\tau_s<142.2\kappa$。
+
+只有 $0.35<R<2$ 内可以再次碰撞。以 $a_*=2.3$ 分割，用相同估算，窗内总时间上界为 $\max(2\pi\,2.3^{3/2},8\sqrt2/\sqrt{2-4/2.3})<22.2$ 个动力学时间。由 $h\le1$ 的实际主解，局部总靶密度和速率可用完整热分布控制，$\tau_s\nu\le e^{1/0.35}[\sqrt{2/0.35}+\sqrt{8/\pi}]<69.5$。在采用的格模型中由此得
+\begin{equation}
+ \mathcal T_{\rm loss}<1.55\times10^3\,\kappa .
+\end{equation}
+在 $T=100$ 对实际被删女儿独立作正向加权抽样，内、外首次飞行时间的中位数为 $0.66,14.89$，第 99 百分位为 $30.39,26.83$（单位 $r_h/s$）。按各轨道实际窗内时间乘上述统一速率上界，第 99 百分位光深上界分别为 $337\kappa,272\kappa$。全体上界与分位估计作用不同。参考 $\kappa=10^{-6}$ 的长期通量满足近似；$T=10^{-4}$ 的最初快照仍可能与真实抵达通量有时延。在大 $\kappa$ 系统必须传播至首次边界或下一次真实碰撞。
+
+\fig{15_bath_gravity}{f:bath}{左为 $U=s^2$、近心半径 $0.8r_h$ 的一条完整自由飞掠在窗口内的光深系数。中为 C 用高密度环境 $\eta_g=0.02096$ 换算的束缚自引力诊断，数值超出微扰时仅作失效标志。右为最近一周期流入各格的女儿所占质量分数上界估计。}
+\page
+\subsection{粒子库与中心势的反馈}
+对图 \ref{f:bath} 的自由轨道，按实际 $\pm v_r$ 分支以及散射伙伴的切向方位积分
+\begin{equation}
+ \mathcal T_u=\sig\int_{\rm fly}W\,\dd t\int \dd^3w\,(f_u+\bar f_b)|\bm v-\bm w| .
+\end{equation}
+A、B、C 从空态到终态的 $\mathcal T_u/\kappa$ 分别由 $15.79,8.32,8.31$ 增到 $20.83,12.36,10.56$。这是一条特定穿窗轨道；不同的近心点和无穷远速率可有不同光深。若采用静止完整入射浴，C 外球面的一侧入射率是 $8\pi^2(2\pi)^{-3/2}R_o^2(1+1/R_o)/\kappa$，约 $361/\kappa$。六个通道在 C 稳态的净消耗只占其 $0.0392\,\kappa$；有足够的总入流不保证方向占据不被扰动。空自由损失锥已显式计入。高光深时可取 $f_u(\bm r,\bm v,t)$ 也为未知，指定外边界来流和内边界吸收，同时用同一两体算符更新自由与束缚支，并保留首次通过的相位。
+
+若在每个束缚速度上填满形式平衡 $F_0e^x$，直接对速度积分得到
+\begin{equation}
+ \frac{n_{b,\rm eq}}{n_\infty}=e^y\operatorname{erf}\sqrt y-2\sqrt{y/\pi}
+ \ \sim\ \frac{4}{3\sqrt{\pi}}y^{3/2}\quad(y\to0).
+\end{equation}
+无界 Kepler 势中，中心 $y\to\infty$ 的指数增长和外层 $y^{3/2}$ 尾部均使质量发散。有限反射盒 A 同时去除两个发散端，D 的正则势另外产生中心平台。透明壳 B 即便只填充能穿窗的角动量，其弱束缚总数仍发散。C 则因物理损失在远低于填满状态时达到通量平衡。
+
+固定势要求实际半径上附加包围质量小于中心源。在 $R\le8$ 内将 $M_b+\int4\pi r^2\rho_u\dd r$ 分别与 $M$ 比较，浴质量只对 C 的域内积分，另需实际普通物质剖面。高密度低速算例仅域内自由组就约为 $51.1M$，即使无束缚组，外部点势也不自洽；$T=100$ 的形式束缚质量又达 $0.827M$。在这个例子中，把固定势积分推进到更晚并不能预测中心天体真的获得相应质量。逐系统阈值的首次保存时间随数据给出。
+
+当附加引力重要时，需要
+\begin{equation}
+ \nabla^2\Phi=4\pi G(\rho_{\rm central}+\rho_{\rm ordinary}+\rho_u+\rho_b),
+ \qquad \frac{\dd\eps}{\dd t}=\partial_t\Phi
+\end{equation}
+与两组分的输运同时求解。慢变时可在径向作用量 $J_r$ 和 $j$ 上搬运粒子，再更新 $\Tr,g_X$ 与核；快变时应回到含轨道相位的方程。真实星团势需要其恒星密度剖面。若中心质量已经表示星团总质量，就不能把同一质量再作为独立引力分量加入。
+\page
+\section{从无量纲解映射到五类天体}
+取指定的五组 $(M,\rho_\infty,s)$，分别采用 $\sig/m_\chi=0.1,1,10\ {\rm cm^2\,g^{-1}}$。$\rho_\infty$ 为探索参数，质量单位换算取 $1\,\mathrm{GeV}/c^2=1.78266\times10^{-24}\,\mathrm g$。每一物理年龄先算 $T=t\rho_\infty(\sig/m_\chi)s$，再取 C 的解。$T<100$ 在已保存快照间线性插值；超过 100 时延用已验证的 C 稳态，条件是环境和势长期维持。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+系统 & $M/M_\odot$ & $\rho_\infty$ & $s$ & $r_h$ (pc) & $\tau_s$ (Gyr) & $20\tau_s$ (Gyr)\\\midrule
+太阳 &1 &0.4&150&$1.91\,10^{-7}$&2.963&59.25\\
+球状星团 & $10^5$&10&20&1.075&0.889&17.78\\
+中等质量黑洞 & $10^4$&10&20&0.1075&0.889&17.78\\
+银河中心黑洞 & $4.3\,10^6$&100&150&0.822&0.01185&0.237\\
+高密度低速 & $10^5$&1000&10&4.301&0.01778&0.356\\\bottomrule
+\end{tabular}
+\capof{代表参数，密度单位 $\mathrm{GeV}/c^2/\mathrm{cm}^3$，一维弥散单位 $\mathrm{km\,s^{-1}}$。两时间列取 $\sig/m_\chi=1\ \mathrm{cm^2\,g^{-1}}$，其他截面下反比缩放。最后一列为 C 的操作弛豫判据，依赖边界。}
+\end{center}
+无穷远 Maxwell 气体的单粒子平均自由碰撞时间为 $\sqrt\pi\,\tau_s/4$。轨道平均散射时间另以 $\nstar/\sum_i N_i(\bar\nu_{bu,i}+\bar\nu_{bb,i})$ 定义，为当时参与率倒数；五例在 10 Gyr、中间截面处分别为 $1.628,0.539,0.539,0.00729,0.01094$ Gyr。到达 $R=0.3$ 当地自由密度的时间约为 $\tau_s$，$R=1$ 在 C 的终态仍达不到。相同维数时间下，束缚质量和半质量半径分别为
+\begin{equation}
+ M_b=\rho_\infty r_h^3\nstar,\qquad
+ M_b(<r_{50})=\tfrac12 M_b,\qquad r_{50,\rm C}^{\rm ss}=2.770\,r_h.
+\end{equation}
+\fig{18_ages}{f:age}{左为星团条件下 C 对相同边界 Case 0 质量之比；截面只改变物理时钟和适用性。右为中等质量黑洞参数的四个物理年龄，固定截面质量比 $1\ \mathrm{cm^2\,g^{-1}}$。}
+\page
+\subsection{无损失基线与引力扰动}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+系统 & $M_b(10\,{\rm Gyr})/M_\odot$ & $M_b^{\rm ss}/M_\odot$ & $M_b/M_b^{(0)}$ & $a_b/a_M$ & $\hat\alpha_b$ ($\mu$as)\\\midrule
+太阳 & $2.16\,10^{-21}$ & $2.90\,10^{-21}$ & 0.431 & $3.77\,10^{-22}$ & $1.24\,10^{-16}$\\
+球状星团 &12.60&12.92&0.170&$1.89\,10^{-5}$&0.113\\
+中等质量黑洞 &0.0126&0.0129&0.170&$1.89\,10^{-7}$&0.00113\\
+银河中心黑洞 &57.71&57.71&0.00232&$1.98\,10^{-6}$&0.669\\
+高密度低速$^\dagger$ &$8.27\,10^4$&$8.27\,10^4$&0.00349&0.122&183\\\bottomrule
+\end{tabular}
+\capof{C 的条件性映射，$\sig/m_\chi=1\ {\rm cm^2\,g^{-1}}$。$M_b^{(0)}$ 为相同边界的无再次散射积累；末两列在 $r=\xi=r_h$。$^\dagger$ 势与稀碰撞近似失效。银河中心一行还受首达删失精度限制。}
+\end{center}
+第一阶段的全源无损失式为
+\begin{equation}
+ M_b^{(0)}(<r)=\frac{32\,2^{3/2}}9\,\rho_\infty^2(\sig/m_\chi)t
+           (GM)^{3/2}r^{3/2}/s^2 .
+\end{equation}
+它在指定观察半径内有限。表中采用同窗、同边界的 Case 0，随附物理表另列 $r_h$ 内对全源旧式的比。C 稳态的总质量取决于两壁及粒子库；太阳 10 Gyr 的年龄只有 $3.38\tau_s$，尚未达到其模型稳态。
+\fig{17_physical}{f:physical}{左为 0.001 至 10 Gyr 的 C 束缚质量，中为 10 Gyr 时物理弯折角随冲击参量变化，右为包围质量造成的引力加速度比。全部采用 $\sig/m_\chi=1\ \mathrm{cm^2\,g^{-1}}$。虚线高密度例只显示固定势模型如何失效。}
+我们重建的 $\rho_b$ 单指后天散射俘获的束缚物质。纯引力聚焦产生的 $n_u$、独立初始尖峰、恒星暗遗迹和背景晕均应另列。表中的点质量近似在星团的半质量半径以内、或穿过太阳内部的轨道上需换用实际 $\Phi(r)$。对黑洞，工程内壁 $0.02r_h$ 与相对论俘获边界尺度不同。银河中心参数的典型 $99\%$ 首达光深上界约 $0.12$--$0.15$，全轨道保守上界约 $0.70$；因而该数值仍是指定删失闭合下的量级。
+\page
+\section{投影、轨道进动与银河中心约束}
+对每一径向壳采用守质量的常密度投影；柱半径 $\xi$ 内一颗球的体积是 $(4\pi/3)[r^3-(r^2-\xi^2)_+^{3/2}]$。相邻球相减，得到
+\begin{equation}
+ \Sigma_b=2\int_\xi^\infty\frac{\rho_b(r)r\,\dd r}{\sqrt{r^2-\xi^2}},
+ \quad M_{\rm 2D}=2\pi\int_0^\xi \Sigma_b(u)u\,\dd u,\quad
+ \hat\alpha_b=\frac{4GM_{\rm 2D}}{c_{\rm light}^2\xi},\quad
+ \frac{a_b}{a_M}=\frac{M_b(<r)}{M}.
+\end{equation}
+弯折角还需透镜几何才能转换为像位。取示例距离 $D_l=4$ kpc、$D_s=8$ kpc，临界面密度为
+\begin{equation}
+ \Sigma_{\rm crit}=\frac{c_{\rm light}^2D_s}{4\pi G D_l(D_s-D_l)}.
+\end{equation}
+同一银河中心质量参数若置于这一几何，在 $\xi=r_h$ 的附加会聚度为 $4.5\times10^{-9}$。这不是一条实际银河中心视线。
+
+小扰动的示踪 Kepler 椭圆有
+\begin{equation}
+ \Delta\omega=\frac1e\int_0^{2\pi}
+ \frac{M_b(<a(1-e^2)/(1+e\cos f))}{M}\cos f\,\dd f .
+\end{equation}
+它给穿过扩展物质的轨道逆行进动。取示例 $a=r_h,e=0.5$，表 7 中间截面、10 Gyr 的中等质量黑洞例为 $-0.153$ 角秒每圈；这表示轨道面内近心点角度，一圈很长，不可直接当作天球位置偏移。太阳例 $r_h=0.0394$ AU，C 的外界 $8r_h=0.315$ AU，完全位于地球轨道之内；给该轨道的引力是与中心质量简并的单极项。星团示踪星的线视速度弥散还需解球对称 Jeans 方程
+\begin{equation}
+ \frac{\dd(\nu_\star\sigma_{r,\star}^2)}{\dd r}
+ +\frac{2\beta_\star}{r}\nu_\star\sigma_{r,\star}^2
+ =-\nu_\star G M_{\rm tot}(<r)/r^2 .
+\end{equation}
+给定示踪密度、各向异性及恒星自身势才能预测测得的弥散。中间截面的星团条件下，$r_h$ 处圆速相对增量约 $9.5\times10^{-6}$。
+
+GRAVITY 的多星轨道拟合考察 S2 近远心点间约 $0.6$--$9.4$ mpc 的扩展质量。对其幂律密度斜率 $s_{\rho}\lesssim-1.2$ 或 Plummer 尺度 $a\lesssim8$ mpc，给出的 $1\sigma$ 上限约 $1200M_\odot$。银河中心参数下，C 的内壁约 16.4 mpc，整条 S2 轨道在其内。另将 B 的实际 $f$ 在该径向区间重新作速度积分，$T=100$、主网与细网得到 $0.001721,0.001720\,M_\odot$。量级远低于该观测比较值，但域内外轮廓、吸收与测量模型均不同。是否可探测需把指定 $\rho_b$ 与恒星和其他扩展组分共同拟合；现有计算不支持由这些例子主张可探测的 S2 信号。\cite{Gravity2024}
+\page
+\section{文献关系与结论}
+Zentner 对太阳中已有靶粒子的自俘获作过定量研究，Gaidau 与 Shelton 同时处理天体环境中的自俘获、驱逐和其他损失项。这些工作说明单独使用增长项会误判积累。本文取消预设的束缚靶速度分布，从两个自由粒子开始建立轨道占据。\cite{Zentner2009,Gaidau2019}
+
+Ebadi 与 Tanin 已在致密天体周围讨论由空束缚态形成碰撞种子，并研究随后引力热积聚。他们附录 D 的局部各向同性四速度最小值核与式 \eqref{eq:strong} 的起点一致，给出了碰撞时间尺度的估计。本文保留有限窗口、显式角动量与自由损失锥，解有边界通量的主方程。他们的流体热演化和本研究的固定势、固定浴轨道解具有不同的外界条件与闭合。\cite{Ebadi2026}
+
+Shapiro 与 Paschalidis 的弱碰撞传导模型给出的 $r^{-(3+p)/4}$ 是有确定热流条件的解。SIDM 的天体检验与模型依赖可参见 Adhikari 等。Zier 等的粒子散射实现讨论如何处理实际散射几率和相对运动；本文的粒子交叉检验在轨道空间工作，仍采用原始等质量两体运动学。上述文献并未给出本文特定边界下的数值常数。\cite{Shapiro2014,Adhikari2025,Zier2026}
+
+本项目此前确立了局部种子归一化、混合通道临界能量、初始均匀球蒸发矩和前两阶密度响应。此次直接求解得到如下结论。
+\begin{enumerate}
+\item 反射盒的有限质量热平衡可从空态和过量初态到达。开放 C 的稳定总数则对应持续的粒子与能量交换；数目、分布、密度、能量导数及双边界通量共同给出判据。
+\item 在同一有限碰撞壳，允许任意长轨道时总数持续增长。固定年龄的总质量可随弱束缚端细化逐渐收敛，长期全局平衡受发散的轨道态密度限制。真实外部剥离条件对于预测总质量不可或缺。
+\item 束缚密度可以超过当地自由密度。C 的零净自俘获半径向外移动到约 $0.477r_h$，深浅两能区之间始终有双向大幅跃迁。局部密度、各向异性和斜率随边界改变。
+\item 在合理的稀碰撞、弱自引力范围内，示例的附加引力很小。高密度低速例呈现的大形式质量同时破坏给定中心势。本文尚未求解自由浴反馈、自引力、真实吸积边界或一阶相位热流；这些量决定可否把特定系统映射为真实天体。
+\end{enumerate}
+所有数值均针对指定模型。可检验的新结果是同口径边界实验、二维联合分布、各项通量和误差范围；尚无依据将这些结果提升为与边界无关的密度律或文献优先权主张。
+\clearpage\small\bibliographystyle{unsrtnat}\bibliography{references}
+\end{document}

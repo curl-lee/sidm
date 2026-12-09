@@ -24,3 +24,5 @@ Use number phase-space density. Use one internally consistent system for all dim
 | $u$ | Fractional position in allowed $\ell^2$ interval at fixed $x$ | $[0,1]$ |
 
 The early occupation module takes signed mechanical energy (named `eps` or `E` in that archival API). The synthesis API and the evolution grid use positive binding. Phase I shell calculations can set $GM=Q_0=L_0=1$ and measure age in dynamical periods. A physical age in years, a multiple of the outer Kepler period and $T=t/\tau_s$ require different conversions. Phase II sometimes uses $y=\Psi/s^2$ or $v_{\rm esc}=1$ for local integrals. The late-time NPZ field `nu` is the local free density in units of $n_\infty$; `incidence` is a per-target collision frequency. [Data dictionary](../data/README.md)
+
+The Phase 1 angular threshold is $B=(V_c^2+q^2-v_{\rm esc}^2)/(2qV_c)$. The archived collision report and some figure axes use $m/(qV_c)=-B$. See Supplement B.1.
